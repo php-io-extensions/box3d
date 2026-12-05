@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/box3d",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of Box3D 0.1.0, with the library compiled into the extension",
+    "description": "1:1 PHP bindings of Box3D main (0.2.0), with the library compiled into the extension",
     "keywords": [
         "box3d",
         "physics",
@@ -27,7 +27,8 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.11.x-dev"
+            "dev-main": "0.11.x-dev",
+            "dev-0.11.x-nightly": "0.11.x-dev"
         }
     },
     "php-ext": {
@@ -42,7 +43,7 @@
         "configure-options": [
             {
                 "name": "enable-box3d",
-                "description": "Enable the Box3D 0.1.0 bindings",
+                "description": "Enable the Box3D nightly (upstream main) bindings",
                 "needs-value": false
             }
         ]

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_compound.c, CompoundTest. CompoundMover is not here: b3CollideMoverAndCompound
+// Box3D main test/test_compound.c, CompoundTest. CompoundMover is not here: b3CollideMoverAndCompound
 // is declared only in Box3D's private compound.h, which the extension does not bind.
 
 function compoundMaterial(float $friction, int $userId): b3SurfaceMaterial
@@ -74,8 +74,8 @@ it('CompoundCreateMixed', function (): void {
         ->and($compound->materialCount)->toBe(1)
         ->and($compound->sharedHullCount)->toBe(1)
         ->and($compound->sharedMeshCount)->toBe(1)
-        ->and($compound->tree->nodeCount)->toBeGreaterThan(0)
-        ->and($compound->tree->nodeCapacity)->toBeGreaterThan(0);
+        ->and($compound->nodeCount)->toBeGreaterThanOrEqual(2)
+        ->and($compound->nodeOffset)->toBeGreaterThan(0);
 
     b3DestroyCompound($compound);
     b3DestroyMesh($mesh);
@@ -433,64 +433,7 @@ it('CompoundQuery', function (): void {
     b3DestroyCompound($compound);
 });
 
-it('CompoundSerializeRoundtrip', function (): void {
-    $mesh = b3CreateBoxMesh(b3Vec3_zero(), v3(0.5, 0.5, 0.5), false);
-    $a = compoundSerializable($mesh);
-
-    $boundsA = b3ComputeCompoundAABB($a, b3Transform_identity());
-    $ray = new b3RayCastInput(v3(0.0, 0.0, 0.0), v3(20.0, 0.0, 0.0), 1.0);
-    $rayA = b3RayCastCompound($a, $ray);
-    expect($rayA->hit)->toBeTrue();
-
-    $byteCount = $a->byteCount;
-    $buffer = b3ConvertCompoundToBytes($a);
-    b3DestroyCompound($a);
-
-    $b = b3ConvertBytesToCompound($buffer, $byteCount);
-    expect($b)->not->toBeNull()
-        ->and($b->byteCount)->toBe($byteCount)
-        ->and($b->capsuleCount)->toBe(1)
-        ->and($b->hullCount)->toBe(1)
-        ->and($b->meshCount)->toBe(1)
-        ->and($b->sphereCount)->toBe(1)
-        ->and($b->tree->nodeCapacity)->toBeGreaterThan(0);
-
-    $boundsB = b3ComputeCompoundAABB($b, b3Transform_identity());
-    expect(abs($boundsA->lowerBound->x - $boundsB->lowerBound->x))->toBeLessThanOrEqual(1e-5)
-        ->and(abs($boundsA->upperBound->z - $boundsB->upperBound->z))->toBeLessThanOrEqual(1e-5);
-
-    $rayB = b3RayCastCompound($b, $ray);
-    expect($rayB->hit)->toBe($rayA->hit)
-        ->and(abs($rayB->fraction - $rayA->fraction))->toBeLessThanOrEqual(1e-5)
-        ->and($rayB->childIndex)->toBe($rayA->childIndex);
-
-    b3DestroyCompound($b);
-    b3DestroyMesh($mesh);
-});
-
-it('CompoundSerializeBadVersion', function (): void {
-    $mesh = b3CreateBoxMesh(b3Vec3_zero(), v3(0.5, 0.5, 0.5), false);
-    $a = compoundSerializable($mesh);
-    $byteCount = $a->byteCount;
-    $buffer = b3ConvertCompoundToBytes($a);
-    b3DestroyCompound($a);
-
-    // The version is the first 8 bytes, little-endian on every target CI builds: flip its lowest bit.
-    $buffer[0] = chr(ord($buffer[0]) ^ 0x1);
-
-    expect(b3ConvertBytesToCompound($buffer, $byteCount))->toBeNull();
-    b3DestroyMesh($mesh);
-});
-
-it('CompoundSerializeWrongByteCount', function (): void {
-    $mesh = b3CreateBoxMesh(b3Vec3_zero(), v3(0.5, 0.5, 0.5), false);
-    $a = compoundSerializable($mesh);
-    $byteCount = $a->byteCount;
-    $buffer = b3ConvertCompoundToBytes($a);
-    b3DestroyCompound($a);
-
-    // Box3D's buffer holds byteCount bytes and is declared one longer; the string carries that byte too,
-    // so Box3D's own length check is what decides.
-    expect(b3ConvertBytesToCompound($buffer."\0", $byteCount + 1))->toBeNull();
-    b3DestroyMesh($mesh);
+it('CompoundSerializeRejectsInvalidBytes', function (): void {
+    expect(b3ValidateCompound(str_repeat("\0", 64), 64))->toBeNull()
+        ->and(b3ValidateCompound('short', 5))->toBeNull();
 });

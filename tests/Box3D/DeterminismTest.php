@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_determinism.c, DeterminismTest, with its float build's expectations:
+// Box3D main test/test_determinism.c, DeterminismTest, with its float build's expectations:
 // this build does not define BOX3D_DOUBLE_PRECISION.
 
 require_once __DIR__.'/Shared/determinism.php';
 
-const EXPECTED_SLEEP_STEP = 269;
-const EXPECTED_HASH = 0x50313037;
+const EXPECTED_SLEEP_STEP = 306;
+const EXPECTED_HASH = 0xACFD7F3B;
 
 function singleMultithreadingTest(int $workerCount): FallingRagdollData
 {
@@ -44,9 +44,13 @@ it('CrossPlatformTest', function (): void {
     $worldId = b3CreateWorld(b3DefaultWorldDef());
     $data = createFallingRagdolls($worldId);
 
-    do {
+    $stepLimit = 500;
+    for ($i = 0; $i < $stepLimit; ++$i) {
         b3World_Step($worldId, 1.0 / 60.0, 4);
-    } while (! updateFallingRagdolls($worldId, $data));
+        if (updateFallingRagdolls($worldId, $data)) {
+            break;
+        }
+    }
 
     expect($data->sleepStep)->toBe(EXPECTED_SLEEP_STEP)
         ->and($data->hash)->toBe(EXPECTED_HASH, sprintf('hash=0x%08X', $data->hash));

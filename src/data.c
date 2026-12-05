@@ -355,6 +355,32 @@ ZEND_FUNCTION(b3GetHullPlanes)
 	}
 }
 
+ZEND_FUNCTION(b3GetHullSoaVertices)
+{
+	BOX3D_DATA_ARG(box3d_ce_b3HullData, BOX3D_HANDLE_HULL, b3HullData, hull)
+	int count = ((hull->vertexCount + 7) & ~7) * 3;
+	if (box3d_return_list(return_value, count, b3GetHullSoaVertices(hull), sizeof(float), box3d_to_slot_f32) == FAILURE) {
+		RETURN_THROWS();
+	}
+}
+
+ZEND_FUNCTION(b3GetHullSoaNormals)
+{
+	BOX3D_DATA_ARG(box3d_ce_b3HullData, BOX3D_HANDLE_HULL, b3HullData, hull)
+	int count = ((hull->faceCount + 7) & ~7) * 3;
+	if (box3d_return_list(return_value, count, b3GetHullSoaNormals(hull), sizeof(float), box3d_to_slot_f32) == FAILURE) {
+		RETURN_THROWS();
+	}
+}
+
+ZEND_FUNCTION(b3GetHullEdgeCosines)
+{
+	BOX3D_DATA_ARG(box3d_ce_b3HullData, BOX3D_HANDLE_HULL, b3HullData, hull)
+	if (box3d_return_list(return_value, hull->edgeCount / 2, b3GetHullEdgeCosines(hull), sizeof(float), box3d_to_slot_f32) == FAILURE) {
+		RETURN_THROWS();
+	}
+}
+
 /* Destroys an owned handle's data. A borrowed handle's data is not the caller's to free. */
 static zend_result box3d_destroy_owned(zval *zv, int kind, void (*destroy)(void *))
 {
@@ -437,6 +463,18 @@ ZEND_FUNCTION(b3GetMeshFlags)
 {
 	BOX3D_DATA_ARG(box3d_ce_b3MeshData, BOX3D_HANDLE_MESH, b3MeshData, mesh)
 	box3d_return_bytes(return_value, b3GetMeshFlags(mesh), mesh->triangleCount);
+}
+
+ZEND_FUNCTION(b3GetMeshEdgeAngles)
+{
+	BOX3D_DATA_ARG(box3d_ce_b3MeshData, BOX3D_HANDLE_MESH, b3MeshData, mesh)
+	box3d_return_bytes(return_value, (const uint8_t *) b3GetMeshEdgeAngles(mesh), 3 * mesh->triangleCount);
+}
+
+ZEND_FUNCTION(b3GetMeshVertexFlags)
+{
+	BOX3D_DATA_ARG(box3d_ce_b3MeshData, BOX3D_HANDLE_MESH, b3MeshData, mesh)
+	box3d_return_bytes(return_value, b3GetMeshVertexFlags(mesh), mesh->vertexCount);
 }
 
 ZEND_FUNCTION(b3CreateMesh)
@@ -706,51 +744,29 @@ ZEND_FUNCTION(b3DestroyCompound)
 	}
 }
 
-ZEND_FUNCTION(b3ConvertCompoundToBytes)
-{
-	BOX3D_DATA_ARG(box3d_ce_b3CompoundData, BOX3D_HANDLE_COMPOUND, b3CompoundData, compound)
-	if (!BOX3D_PROBE_OFF("box3d-compound-bytes-borrowed") && (!box3d_handle_from(Z_OBJ_P(compound_zv))->owned)) {
-		zend_throw_error(NULL, "b3CompoundData belongs to the data it was read from"); /* binding:box3d-compound-bytes-borrowed */
-		RETURN_THROWS();
-	}
-	if (box3d_handle_in_use(box3d_handle_from(Z_OBJ_P(compound_zv)))) {
-		RETURN_THROWS();
-	}
-	uint8_t *bytes = b3ConvertCompoundToBytes(compound);
-	if (box3d_call_failed()) {
-		RETURN_THROWS();
-	}
-	RETURN_STRINGL((const char *) bytes, (size_t) compound->byteCount);
-}
-
-ZEND_FUNCTION(b3ConvertBytesToCompound)
+ZEND_FUNCTION(b3ValidateCompound)
 {
 	zend_string *bytes_in;
 	zend_long byte_count;
-	uint8_t *bytes;
-	b3CompoundData *compound;
+	const b3CompoundData *compound;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(bytes_in)
 		Z_PARAM_LONG(byte_count)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!BOX3D_PROBE_OFF("box3d-compound-bytes-length") && (byte_count < (zend_long) sizeof(b3CompoundData) || (size_t) byte_count > ZSTR_LEN(bytes_in) || byte_count > INT32_MAX)) {
-		zend_argument_value_error(2, "must be between the size of b3CompoundData and the length of argument #1 ($bytes)"); /* binding:box3d-compound-bytes-length */
+	if (!BOX3D_PROBE_OFF("box3d-compound-bytes-length") && (byte_count < 0 || (size_t) byte_count > ZSTR_LEN(bytes_in) || byte_count > INT32_MAX)) {
+		zend_argument_value_error(2, "must be between 0 and the length of argument #1 ($bytes)"); /* binding:box3d-compound-bytes-length */
 		RETURN_THROWS();
 	}
-	/* The compound mutates its bytes in place and b3DestroyCompound frees them: Box3D's allocator owns the copy. */
-	bytes = b3Alloc((size_t) byte_count);
-	memcpy(bytes, ZSTR_VAL(bytes_in), (size_t) byte_count);
-	compound = b3ConvertBytesToCompound(bytes, (int) byte_count);
-	if (compound == NULL || box3d_call_failed()) {
-		b3Free(bytes, (size_t) byte_count);
-		if (EG(exception)) {
-			RETURN_THROWS();
-		}
+	compound = b3ValidateCompound((const uint8_t *) ZSTR_VAL(bytes_in), (int) byte_count);
+	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
+	if (compound == NULL) {
 		RETURN_NULL();
 	}
-	box3d_handle_return_owned(BOX3D_HANDLE_COMPOUND, compound, return_value);
+	box3d_handle_borrow_bytes(BOX3D_HANDLE_COMPOUND, (void *) compound, bytes_in, return_value);
 }
 
 static bool box3d_mesh_query_fcn(b3Vec3 a, b3Vec3 b, b3Vec3 c, int triangle_index, void *context)

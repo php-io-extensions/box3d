@@ -32,21 +32,9 @@ it('hashes the prefix of a string', function (): void {
         ->and(b3Hash(7, '', 0))->toBe(7);
 });
 
-it('writes a binary file and reads it back through a prefix', function (): void {
-    $dir = sys_get_temp_dir().'/';
-    $name = 'box3d-binary-'.getmypid().'.bin';
-
-    b3WriteBinaryFile("box3d\0bytes", 8, $dir.$name);
-    $size = -1;
-    $read = b3ReadBinaryFile($dir, $name, $size);
-    @unlink($dir.$name);
-    $missing_size = -1;
-    $missing = b3ReadBinaryFile($dir, $name, $missing_size);
-
-    expect($read)->toBe("box3d\0by")
-        ->and($size)->toBe(8)
-        ->and($missing)->toBeNull()
-        ->and($missing_size)->toBe(0);
+it('reports AVX2 availability as a boolean', function (): void {
+    expect(b3IsAVX2Available())->toBeBool()
+        ->and(b3GetMaxManifoldPoints())->toBeGreaterThan(0);
 });
 
 it('throws b3AssertionError from b3InternalAssert with the condition, file, and line', function (): void {

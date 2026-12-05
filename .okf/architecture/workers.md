@@ -5,7 +5,7 @@ description: The per-world pthread pool behind Box3D's task callbacks, how a cal
 resource: src/tasks.c
 tags: [box3d, threads]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: tasks
     resource: src/tasks.c

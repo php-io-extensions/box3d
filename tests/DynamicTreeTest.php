@@ -41,7 +41,7 @@ it('rebuilds a tree and validates it has no enlarged nodes left', function (): v
     b3DynamicTree_EnlargeProxy($tree, 0, cube(0.0, 2.0));
 
     $sorted = b3DynamicTree_Rebuild($tree, true);
-    b3DynamicTree_ValidateNoEnlarged($tree);
+    b3DynamicTree_ValidateNoMoved($tree);
 
     expect($sorted)->toBeGreaterThan(0);
     b3DynamicTree_Destroy($tree);

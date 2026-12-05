@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * The support list: every function the public headers of Box3D 0.1.0 declare, marked bound when a stub
+ * The support list: every function the public headers of Box3D 0.2.0 (upstream main) declare, marked bound when a stub
  * declares the PHP function of the same name.
  *
  *   php84 scripts/support.php           writes SUPPORT.md and the README badge
@@ -16,7 +16,7 @@ declare(strict_types=1);
  */
 
 const SUPPORT_LABEL = 'Box3D API';
-const SUPPORT_VERSION = '0.1.0';
+const SUPPORT_VERSION = '0.2.0';
 
 /**
  * @param array<string, string> $headers file name => source

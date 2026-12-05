@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_large_world.c, LargeWorldTest. Box3D compares a run far from the
+// Box3D main test/test_large_world.c, LargeWorldTest. Box3D compares a run far from the
 // origin with one at the origin only under BOX3D_DOUBLE_PRECISION; the port asks the build through
 // b3IsDoublePrecision().
 

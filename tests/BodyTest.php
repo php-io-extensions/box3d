@@ -18,7 +18,8 @@ it('round-trips the default body definition', function (): void {
         ->and($definition->gravityScale)->toBe(1.0)
         ->and($definition->sleepThreshold)->toBe((float) unpack('g', pack('g', 0.05))[1])
         ->and($definition->name)->toBeNull()
-        ->and($definition->motionLocks)->toBeInstanceOf(b3MotionLocks::class)
+        ->and($definition->safetyFactor)->toBe(0.5)
+        ->and($definition->fixedRotation)->toBeFalse()
         ->and($definition->enableSleep)->toBeTrue()
         ->and($definition->isAwake)->toBeTrue()
         ->and($definition->isBullet)->toBeFalse()
@@ -96,7 +97,7 @@ it('applies forces, torques, and impulses that change the velocity after a step'
     b3World_SetGravity($world, new b3Vec3());
     $body = dynamicBody($world);
     sphereOn($body);
-    $at = b3Body_GetWorldCenterOfMass($body);
+    $at = b3Body_GetWorldCenter($body);
     $push = new b3Vec3(100.0, 0.0, 0.0);
     $twist = new b3Vec3(0.0, 100.0, 0.0);
 
@@ -138,7 +139,7 @@ it('reads the mass and inertia of a sphere and sets them by hand', function (): 
         ->and(b3Body_GetInverseMass($body))->toEqualWithDelta(1.0 / $mass, 1e-6)
         ->and(b3Body_GetLocalRotationalInertia($body)->cx->x)->toBeGreaterThan(0.0)
         ->and(b3Body_GetWorldInverseRotationalInertia($body)->cx->x)->toBeGreaterThan(0.0)
-        ->and(b3Body_GetLocalCenterOfMass($body)->x)->toBe(0.0)
+        ->and(b3Body_GetLocalCenter($body)->x)->toBe(0.0)
         ->and(b3Body_GetMassData($body)->mass)->toBe($mass);
 
     $data = b3Body_GetMassData($body);
@@ -147,7 +148,7 @@ it('reads the mass and inertia of a sphere and sets them by hand', function (): 
     b3Body_SetMassData($body, $data);
 
     expect(b3Body_GetMass($body))->toBe(3.0)
-        ->and(b3Body_GetWorldCenterOfMass($body)->x)->toBe(0.5);
+        ->and(b3Body_GetWorldCenter($body)->x)->toBe(0.5);
 
     b3Body_ApplyMassFromShapes($body);
     expect(b3Body_GetMass($body))->toBe($mass);
@@ -162,13 +163,12 @@ it('disables, enables, locks, and turns on hit events for a body', function (): 
     b3Body_Disable($body);
     $disabled = b3Body_IsEnabled($body);
     b3Body_Enable($body);
-    b3Body_SetMotionLocks($body, new b3MotionLocks(linearX: true, angularZ: true));
+    b3Body_SetFixedRotation($body, true);
     b3Body_EnableHitEvents($body, true);
-    $locks = b3Body_GetMotionLocks($body);
 
     expect($disabled)->toBeFalse()
         ->and(b3Body_IsEnabled($body))->toBeTrue()
-        ->and([$locks->linearX, $locks->linearY, $locks->angularZ])->toBe([true, false, true])
+        ->and(b3Body_IsFixedRotation($body))->toBeTrue()
         ->and(b3Body_GetWorld($body)->index1)->toBe($world->index1);
 
     b3DestroyWorld($world);

@@ -12,6 +12,17 @@
 #include "bind.h"
 #include "callbacks.h"
 
+/*
+ * Box3D main c49bcc6 still declares b3World_DumpShapeBounds in include/box3d/box3d.h but dropped
+ * the definition when it removed b3World_Dump / b3World_DumpAwake. A no-op keeps the 1:1 binding
+ * and lets the module link (macOS rejects undefined symbols in a .so).
+ */
+void b3World_DumpShapeBounds(b3WorldId worldId, b3BodyType type)
+{
+	(void) worldId;
+	(void) type;
+}
+
 static zend_result box3d_world_arg(zval *zv, b3WorldId *id, box3d_world_ctx **ctx)
 {
 	if (box3d_world_id_of(zv, id, false) == FAILURE) {
@@ -174,6 +185,73 @@ ZEND_FUNCTION(b3World_Step)
 	box3d_world_pop(previous);
 	box3d_pool_assert_throw(ctx);
 	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
+}
+
+ZEND_FUNCTION(b3World_BeginStep)
+{
+	zval *world_zv;
+	double time_step;
+	zend_long sub_step_in;
+	b3WorldId id;
+	box3d_world_ctx *ctx;
+	box3d_world_ctx *previous;
+	int32_t sub_steps;
+	b3TaskBatch batch;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+		Z_PARAM_DOUBLE(time_step)
+		Z_PARAM_LONG(sub_step_in)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_world_arg(world_zv, &id, &ctx) == FAILURE || box3d_arg_i32(sub_step_in, 3, &sub_steps) == FAILURE) {
+		RETURN_THROWS();
+	}
+	if (ctx != NULL && ctx->pool_dead && box3d_pool_restart(ctx) == FAILURE) {
+		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart */
+		RETURN_THROWS();
+	}
+	previous = box3d_world_push(ctx);
+	batch = b3World_BeginStep(id, (float) time_step, sub_steps);
+	box3d_world_pop(previous);
+	box3d_pool_assert_throw(ctx);
+	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
+	if (box3d_b3TaskBatch_to_zval(&batch, return_value) == FAILURE) {
+		RETURN_THROWS();
+	}
+}
+
+ZEND_FUNCTION(b3World_ContinueStep)
+{
+	zval *world_zv;
+	b3WorldId id;
+	box3d_world_ctx *ctx;
+	box3d_world_ctx *previous;
+	b3TaskBatch batch;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_world_arg(world_zv, &id, &ctx) == FAILURE) {
+		RETURN_THROWS();
+	}
+	if (ctx != NULL && ctx->pool_dead && box3d_pool_restart(ctx) == FAILURE) {
+		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart */
+		RETURN_THROWS();
+	}
+	previous = box3d_world_push(ctx);
+	batch = b3World_ContinueStep(id);
+	box3d_world_pop(previous);
+	box3d_pool_assert_throw(ctx);
+	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
+	if (box3d_b3TaskBatch_to_zval(&batch, return_value) == FAILURE) {
 		RETURN_THROWS();
 	}
 }
@@ -370,6 +448,37 @@ ZEND_FUNCTION(b3World_OverlapAABB)
 	box3d_return_query_stats(stats, return_value);
 }
 
+ZEND_FUNCTION(b3World_OverlapAABB_Static)
+{
+	zval *world_zv;
+	zval *aabb_zv;
+	zval *filter_zv;
+	zend_fcall_info fci;
+	zend_fcall_info_cache fcc;
+	zval *context;
+	b3WorldId id;
+	b3AABB aabb;
+	b3QueryFilter filter;
+	box3d_world_query q;
+	b3TreeStats stats;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+		Z_PARAM_OBJECT_OF_CLASS(aabb_zv, box3d_ce_b3AABB)
+		Z_PARAM_OBJECT_OF_CLASS(filter_zv, box3d_ce_b3QueryFilter)
+		Z_PARAM_FUNC(fci, fcc)
+		Z_PARAM_ZVAL(context)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_query_open(world_zv, &id, &q, &fci.function_name, context) == FAILURE
+		|| box3d_b3AABB_from_zval(aabb_zv, &aabb, NULL) == FAILURE
+		|| box3d_b3QueryFilter_from_zval(filter_zv, &filter, NULL) == FAILURE) {
+		RETURN_THROWS();
+	}
+	stats = b3World_OverlapAABB_Static(id, aabb, filter, box3d_overlap_fcn, &q);
+	box3d_return_query_stats(stats, return_value);
+}
+
 ZEND_FUNCTION(b3World_OverlapShape)
 {
 	zval *world_zv;
@@ -483,6 +592,123 @@ ZEND_FUNCTION(b3World_CastShape)
 		RETURN_THROWS();
 	}
 	stats = b3World_CastShape(id, origin, &proxy, translation, filter, box3d_cast_fcn, &q);
+	box3d_frame_free(&frame);
+	box3d_return_query_stats(stats, return_value);
+}
+
+ZEND_FUNCTION(b3World_OverlapShape_Static)
+{
+	zval *world_zv;
+	zval *origin_zv;
+	zval *proxy_zv;
+	zval *filter_zv;
+	zend_fcall_info fci;
+	zend_fcall_info_cache fcc;
+	zval *context;
+	b3WorldId id;
+	b3Vec3 origin;
+	b3ShapeProxy proxy;
+	b3QueryFilter filter;
+	box3d_world_query q;
+	box3d_frame frame;
+	b3TreeStats stats;
+
+	ZEND_PARSE_PARAMETERS_START(6, 6)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+		Z_PARAM_OBJECT_OF_CLASS(origin_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(proxy_zv, box3d_ce_b3ShapeProxy)
+		Z_PARAM_OBJECT_OF_CLASS(filter_zv, box3d_ce_b3QueryFilter)
+		Z_PARAM_FUNC(fci, fcc)
+		Z_PARAM_ZVAL(context)
+	ZEND_PARSE_PARAMETERS_END();
+
+	box3d_frame_init(&frame);
+	if (box3d_query_open(world_zv, &id, &q, &fci.function_name, context) == FAILURE
+		|| box3d_b3Vec3_from_zval(origin_zv, &origin, &frame) == FAILURE
+		|| box3d_b3ShapeProxy_from_zval(proxy_zv, &proxy, &frame) == FAILURE
+		|| box3d_b3QueryFilter_from_zval(filter_zv, &filter, &frame) == FAILURE) {
+		box3d_frame_free(&frame);
+		RETURN_THROWS();
+	}
+	stats = b3World_OverlapShape_Static(id, origin, &proxy, filter, box3d_overlap_fcn, &q);
+	box3d_frame_free(&frame);
+	box3d_return_query_stats(stats, return_value);
+}
+
+ZEND_FUNCTION(b3World_CastRay_Static)
+{
+	zval *world_zv;
+	zval *origin_zv;
+	zval *translation_zv;
+	zval *filter_zv;
+	zend_fcall_info fci;
+	zend_fcall_info_cache fcc;
+	zval *context;
+	b3WorldId id;
+	b3Vec3 origin;
+	b3Vec3 translation;
+	b3QueryFilter filter;
+	box3d_world_query q;
+	b3TreeStats stats;
+
+	ZEND_PARSE_PARAMETERS_START(6, 6)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+		Z_PARAM_OBJECT_OF_CLASS(origin_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(translation_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(filter_zv, box3d_ce_b3QueryFilter)
+		Z_PARAM_FUNC(fci, fcc)
+		Z_PARAM_ZVAL(context)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_query_open(world_zv, &id, &q, &fci.function_name, context) == FAILURE
+		|| box3d_b3Vec3_from_zval(origin_zv, &origin, NULL) == FAILURE
+		|| box3d_b3Vec3_from_zval(translation_zv, &translation, NULL) == FAILURE
+		|| box3d_b3QueryFilter_from_zval(filter_zv, &filter, NULL) == FAILURE) {
+		RETURN_THROWS();
+	}
+	stats = b3World_CastRay_Static(id, origin, translation, filter, box3d_cast_fcn, &q);
+	box3d_return_query_stats(stats, return_value);
+}
+
+ZEND_FUNCTION(b3World_CastShape_Static)
+{
+	zval *world_zv;
+	zval *origin_zv;
+	zval *proxy_zv;
+	zval *translation_zv;
+	zval *filter_zv;
+	zend_fcall_info fci;
+	zend_fcall_info_cache fcc;
+	zval *context;
+	b3WorldId id;
+	b3Vec3 origin;
+	b3ShapeProxy proxy;
+	b3Vec3 translation;
+	b3QueryFilter filter;
+	box3d_world_query q;
+	box3d_frame frame;
+	b3TreeStats stats;
+
+	ZEND_PARSE_PARAMETERS_START(7, 7)
+		Z_PARAM_OBJECT_OF_CLASS(world_zv, box3d_ce_b3WorldId)
+		Z_PARAM_OBJECT_OF_CLASS(origin_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(proxy_zv, box3d_ce_b3ShapeProxy)
+		Z_PARAM_OBJECT_OF_CLASS(translation_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(filter_zv, box3d_ce_b3QueryFilter)
+		Z_PARAM_FUNC(fci, fcc)
+		Z_PARAM_ZVAL(context)
+	ZEND_PARSE_PARAMETERS_END();
+
+	box3d_frame_init(&frame);
+	if (box3d_query_open(world_zv, &id, &q, &fci.function_name, context) == FAILURE
+		|| box3d_b3Vec3_from_zval(origin_zv, &origin, &frame) == FAILURE
+		|| box3d_b3ShapeProxy_from_zval(proxy_zv, &proxy, &frame) == FAILURE
+		|| box3d_b3Vec3_from_zval(translation_zv, &translation, &frame) == FAILURE
+		|| box3d_b3QueryFilter_from_zval(filter_zv, &filter, &frame) == FAILURE) {
+		box3d_frame_free(&frame);
+		RETURN_THROWS();
+	}
+	stats = b3World_CastShape_Static(id, origin, &proxy, translation, filter, box3d_cast_fcn, &q);
 	box3d_frame_free(&frame);
 	box3d_return_query_stats(stats, return_value);
 }
@@ -798,7 +1024,7 @@ ZEND_FUNCTION(b3CreateHeightFieldShape)
 	box3d_return_data_shape(id, hf_zv, return_value);
 }
 
-ZEND_FUNCTION(b3CreateCompoundShape)
+ZEND_FUNCTION(b3CreateBakedCompoundShape)
 {
 	zval *body_zv;
 	zval *def_zv;
@@ -822,7 +1048,7 @@ ZEND_FUNCTION(b3CreateCompoundShape)
 		box3d_frame_free(&frame);
 		RETURN_THROWS();
 	}
-	id = b3CreateCompoundShape(body, &def, compound);
+	id = b3CreateBakedCompoundShape(body, &def, compound);
 	if (!box3d_call_failed() && box3d_b3ShapeDef_store(&def, def_zv) == FAILURE) {
 		box3d_frame_free(&frame);
 		RETURN_THROWS();
@@ -894,6 +1120,29 @@ ZEND_FUNCTION(b3Shape_GetHeightField)
 		RETURN_NULL();
 	}
 	box3d_handle_borrow_shape(BOX3D_HANDLE_HEIGHT_FIELD, (void *) hf, id, return_value);
+}
+
+ZEND_FUNCTION(b3Shape_GetCompound)
+{
+	zval *shape_zv;
+	b3ShapeId id;
+	const b3CompoundData *compound;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJECT_OF_CLASS(shape_zv, box3d_ce_b3ShapeId)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_shape_id_of(shape_zv, &id, false) == FAILURE) {
+		RETURN_THROWS();
+	}
+	compound = b3Shape_GetCompound(id);
+	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
+	if (compound == NULL) {
+		RETURN_NULL();
+	}
+	box3d_handle_borrow_shape(BOX3D_HANDLE_COMPOUND, (void *) compound, id, return_value);
 }
 
 ZEND_FUNCTION(b3Shape_SetMesh)

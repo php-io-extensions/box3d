@@ -123,58 +123,6 @@ ZEND_FUNCTION(b3Hash)
 	RETURN_LONG((zend_long) result);
 }
 
-ZEND_FUNCTION(b3WriteBinaryFile)
-{
-	zend_string *data;
-	zend_long size;
-	zend_string *file_name;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_STR(data)
-		Z_PARAM_LONG(size)
-		Z_PARAM_PATH_STR(file_name)
-	ZEND_PARSE_PARAMETERS_END();
-
-	if (!BOX3D_PROBE_OFF("box3d-write-file-length") && (size > (zend_long) ZSTR_LEN(data) || size > INT32_MAX)) {
-		zend_argument_value_error(2, "must not be greater than the length of argument #1 ($data)"); /* binding:box3d-write-file-length */
-		RETURN_THROWS();
-	}
-	b3WriteBinaryFile(ZSTR_VAL(data), (int) size, ZSTR_VAL(file_name));
-	if (box3d_call_failed()) {
-		RETURN_THROWS();
-	}
-}
-
-ZEND_FUNCTION(b3ReadBinaryFile)
-{
-	zend_string *prefix;
-	zend_string *file_name;
-	zval *mem_size_zv;
-	int mem_size = 0;
-	void *data;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_PATH_STR(prefix)
-		Z_PARAM_PATH_STR(file_name)
-		Z_PARAM_ZVAL(mem_size_zv)
-	ZEND_PARSE_PARAMETERS_END();
-
-	data = b3ReadBinaryFile(ZSTR_VAL(prefix), ZSTR_VAL(file_name), &mem_size);
-	ZEND_TRY_ASSIGN_REF_LONG(mem_size_zv, (zend_long) mem_size);
-	if (data == NULL) {
-		if (box3d_call_failed()) {
-			RETURN_THROWS();
-		}
-		RETURN_NULL();
-	}
-	RETVAL_STRINGL(data, (size_t) mem_size);
-	b3Free(data, (size_t) mem_size);
-	if (box3d_call_failed()) {
-		zval_ptr_dtor(return_value);
-		RETURN_THROWS();
-	}
-}
-
 /*
  * The fields B3_IS_NULL, B3_IS_NON_NULL and B3_ID_EQUALS read, from the id classes their arginfo names. The
  * macros compare the fields as they are and check no id is live, so neither does this. A b3WorldId has no

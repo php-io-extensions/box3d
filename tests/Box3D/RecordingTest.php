@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_recording.c, RecordingTest. ScrubBackward and GeometryHashCollision are not
+// Box3D main test/test_recording.c, RecordingTest. ScrubBackward and GeometryHashCollision are not
 // here: they call b3HashWorldState, b3GetWorldFromId, b3InternGeometry and b3Hash64Blob, which Box3D
 // declares only in its private recording.h and physics_world.h. TaggedQuery's keys come from the private
 // b3HashQueryTag, so its port tells the two tagged queries apart by their ids and checks that their keys
@@ -65,7 +65,7 @@ function recordingValidates(b3Recording $recording, int $workerCount = 1): bool
 
 function recordingPlayer(b3Recording $recording): b3RecPlayer
 {
-    return b3RecPlayer_Create(b3Recording_GetData($recording), b3Recording_GetSize($recording), 1);
+    return b3CreatePlayer(b3Recording_GetData($recording), b3Recording_GetSize($recording), 1);
 }
 
 /** RecTestDrawWorld: a draw over every shape, which builds the debug shapes the player's callbacks make. */
@@ -262,7 +262,7 @@ it('SeekWithHull', function (): void {
     b3RecPlayer_SeekFrame($player, 0);
     expect(b3RecPlayer_GetFrame($player))->toBe(0);
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($recording);
 });
 
@@ -309,7 +309,7 @@ it('DebugShapeCallbacks', function (): void {
     recordingDrawWorld(b3RecPlayer_GetWorldId($player));
     expect($counters['created'])->toBeGreaterThan($createdBefore);
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     expect($counters['created'])->toBe($counters['destroyed']);
 
     b3DestroyRecording($loaded);
@@ -375,7 +375,7 @@ it('PlayerAccessors', function (): void {
         ->and(b3RecPlayer_GetKeyframeBudget($player))->toBe(256 * 1024 * 1024)
         ->and(b3RecPlayer_GetKeyframeBytes($player))->toBe(0);
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($recording);
 });
 
@@ -418,7 +418,7 @@ it('KeyframeHandleReuse', function (): void {
     }
     expect($counters['created'])->toBe($createdAfterFirstDraw);
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     expect($counters['created'])->toBe($counters['destroyed']);
 
     b3DestroyRecording($recording);
@@ -463,7 +463,7 @@ it('QueryReplay', function (): void {
     }
     expect($sawCastRay)->toBeTrue();
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($recording);
 });
 
@@ -521,7 +521,7 @@ it('TaggedQuery', function (): void {
         ->and($keys[53])->not->toBe($keys[54])
         ->and($sawUntagged)->toBeTrue();
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($loaded);
     b3DestroyRecording($recording);
     unlink($path);
@@ -542,7 +542,7 @@ it('EmptyWorldRoundTrip', function (): void {
     expect(recordingHeaderU64($data, 24))->toBeGreaterThan(0)
         ->and(b3ValidateReplay($data, $size, 1))->toBeTrue();
 
-    $player = b3RecPlayer_Create($data, $size, 1);
+    $player = b3CreatePlayer($data, $size, 1);
     expect($player)->not->toBeNull();
 
     $worldKey = b3StoreWorldId(b3RecPlayer_GetWorldId($player));
@@ -554,7 +554,7 @@ it('EmptyWorldRoundTrip', function (): void {
         ->and(b3RecPlayer_GetFrame($player))->toBe(0)
         ->and(b3RecPlayer_HasDiverged($player))->toBeFalse();
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($recording);
 });
 
@@ -612,7 +612,7 @@ it('AllOps', function (): void {
         sphereCount: 1,
     ));
     expect($compound)->not->toBeNull();
-    b3CreateCompoundShape(recordingBody($world, b3_staticBody, v3(30.0, 0.0, 0.0)), b3DefaultShapeDef(), $compound);
+    b3CreateBakedCompoundShape(recordingBody($world, b3_staticBody, v3(30.0, 0.0, 0.0)), b3DefaultShapeDef(), $compound);
 
     b3DestroyShape(b3CreateSphereShape($capsuleBody, $capsuleShapeDef, new b3Sphere(v3(0.0, 0.0, 0.0), 0.1)), true);
 
@@ -646,7 +646,15 @@ it('AllOps', function (): void {
     b3Body_SetBullet($body, true);
     b3Body_EnableContactRecycling($body, false);
     b3Body_EnableHitEvents($body, true);
-    b3Body_SetMotionLocks($body, new b3MotionLocks(false, false, false, false, false, true));
+    $motionLockDef = b3DefaultMotionLockJointDef();
+    $motionLockDef->base->bodyIdA = $ground;
+    $motionLockDef->base->bodyIdB = $body;
+    $motionLockDef->lockLinearZ = true;
+    $motionLockDef->lockAngularXY = true;
+    $motionLockId = b3CreateMotionLockJoint($world, $motionLockDef);
+    b3MotionLockJoint_EnableLinearLock($motionLockId, 0, true);
+    b3MotionLockJoint_EnableAngularLock($motionLockId, false);
+    b3MotionLockJoint_EnableAngularLock($motionLockId, true);
     b3Body_SetMassData($body, new b3MassData(2.0, v3(0.0, 0.0, 0.0), b3Mat3_identity()));
     b3Body_ApplyMassFromShapes($body);
     b3Body_SetType($capsuleBody, b3_kinematicBody);
@@ -818,7 +826,16 @@ it('AllOps', function (): void {
     b3World_SetContactTuning($world, 30.0, 10.0, 3.0);
     b3World_SetContactRecycleDistance($world, 0.05);
     b3World_SetMaximumLinearSpeed($world, 100.0);
-    b3World_RebuildStaticTree($world);
+    b3World_SetRestitutionIterations($world, 3);
+    b3World_EnableRestitutionPropagation($world, true);
+    b3World_SetIsotropicInertiaTolerance($world, 1.0);
+    $rodDef = b3DefaultBodyDef();
+    $rodDef->type = b3_dynamicBody;
+    $rodDef->position = v3(40.0, 10.0, 0.0);
+    $rodDef->gravityScale = 0.0;
+    $rodDef->angularVelocity = v3(1.0, 5.0, 0.5);
+    $rod = b3CreateBody($world, $rodDef);
+    b3CreateHullShape($rod, b3DefaultShapeDef(), b3MakeBoxHull(0.1, 1.0, 0.1));
 
     $explosion = b3DefaultExplosionDef();
     $explosion->position = v3(0.0, 5.0, 0.0);
@@ -865,7 +882,7 @@ it('AllOps', function (): void {
         ->and(recordingValidates($loaded))->toBeTrue();
     b3DestroyRecording($loaded);
 
-    $player = b3RecPlayer_Create($data, $size, 1);
+    $player = b3CreatePlayer($data, $size, 1);
     expect($player)->not->toBeNull();
 
     $info = b3RecPlayer_GetInfo($player);
@@ -898,7 +915,7 @@ it('AllOps', function (): void {
     expect($frames)->toBe(12)
         ->and(b3RecPlayer_HasDiverged($player))->toBeFalse();
 
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
     b3DestroyRecording($recording);
     unlink($path);
 });

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_body.c, BodyTest.
+// Box3D main test/test_body.c, BodyTest.
 
 /** @param list<b3Vec3> $centers */
 function sphereBodyMass(array $centers, float $radius, float $density): b3MassData

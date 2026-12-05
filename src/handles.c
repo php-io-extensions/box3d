@@ -346,6 +346,14 @@ void box3d_handle_borrow_parent(int kind, void *ptr, zend_object *parent, zval *
 	ZVAL_OBJ(&h->parent, parent);
 }
 
+void box3d_handle_borrow_bytes(int kind, void *ptr, zend_string *bytes, zval *out)
+{
+	box3d_handle *h;
+
+	box3d_handle_new(kind, ptr, out, &h);
+	ZVAL_STR_COPY(&h->parent, bytes);
+}
+
 static void box3d_handle_add_shape(box3d_handle *h, b3ShapeId shape)
 {
 	zval seen;
@@ -407,6 +415,8 @@ static const void *box3d_shape_holds(b3ShapeId shape, int kind)
 			return type == b3_meshShape ? (const void *) b3Shape_GetMesh(shape).data : NULL;
 		case BOX3D_HANDLE_HEIGHT_FIELD:
 			return type == b3_heightShape ? (const void *) b3Shape_GetHeightField(shape) : NULL;
+		case BOX3D_HANDLE_COMPOUND:
+			return type == b3_compoundShape ? (const void *) b3Shape_GetCompound(shape) : NULL;
 		default:
 			return NULL;
 	}
@@ -427,12 +437,7 @@ static bool box3d_handle_live(box3d_handle *h)
 		zend_ulong key;
 		ZEND_HASH_FOREACH_NUM_KEY(h->shapes, key) {
 			b3ShapeId shape = b3LoadShapeId((uint64_t) key);
-			if (h->kind == BOX3D_HANDLE_COMPOUND) {
-				/* Box3D has no getter for a shape's compound, and no setter keeps a shape a compound shape. */
-				if (b3Shape_IsValid(shape) && b3Shape_GetType(shape) == b3_compoundShape) {
-					return true;
-				}
-			} else if (box3d_shape_holds(shape, h->kind) == h->ptr) {
+			if (box3d_shape_holds(shape, h->kind) == h->ptr) {
 				return true;
 			}
 		} ZEND_HASH_FOREACH_END();
@@ -496,9 +501,6 @@ static bool box3d_user_current(box3d_shape_user *user)
 	box3d_handle *h = box3d_handle_from(Z_OBJ(user->handle));
 	if (h->ptr == NULL || !b3Shape_IsValid(user->shape)) {
 		return false;
-	}
-	if (h->kind == BOX3D_HANDLE_COMPOUND) {
-		return b3Shape_GetType(user->shape) == b3_compoundShape;
 	}
 	return box3d_shape_holds(user->shape, h->kind) == h->ptr;
 }

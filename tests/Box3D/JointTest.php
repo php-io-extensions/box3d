@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_joint.c, JointTest. Box3D's user data is a pointer; ext-box3d carries it
+// Box3D main test/test_joint.c, JointTest. Box3D's user data is a pointer; ext-box3d carries it
 // as an int, so the round trip uses one.
 
 /** @return array{0: b3WorldId, 1: b3BodyId, 2: b3BodyId} world, ground, body */
@@ -410,5 +410,56 @@ it('TestWheelJoint', function (): void {
     b3WheelJoint_GetSteeringAngle($jointId);
     b3WheelJoint_GetSteeringTorque($jointId);
 
+    finishJoint($jointId, $worldId);
+});
+
+it('TestMotionLockJoint', function (): void {
+    [$worldId, $groundId, $bodyId] = createJointFixture();
+
+    $def = b3DefaultMotionLockJointDef();
+    setCommonFrames($def->base, $groundId, $bodyId);
+    $def->lockLinearY = true;
+    $def->lockAngularXY = true;
+    $jointId = b3CreateMotionLockJoint($worldId, $def);
+
+    exerciseJointBase($jointId, $worldId, $groundId, $bodyId, b3_motionLockJoint);
+
+    expect(b3MotionLockJoint_IsLinearLockEnabled($jointId, 0))->toBeFalse()
+        ->and(b3MotionLockJoint_IsLinearLockEnabled($jointId, 1))->toBeTrue()
+        ->and(b3MotionLockJoint_IsLinearLockEnabled($jointId, 2))->toBeFalse()
+        ->and(b3MotionLockJoint_IsAngularLockEnabled($jointId))->toBeTrue();
+
+    b3MotionLockJoint_EnableLinearLock($jointId, 0, true);
+    b3MotionLockJoint_EnableLinearLock($jointId, 2, true);
+    expect(b3MotionLockJoint_IsLinearLockEnabled($jointId, 0))->toBeTrue()
+        ->and(b3MotionLockJoint_IsLinearLockEnabled($jointId, 2))->toBeTrue();
+
+    b3MotionLockJoint_EnableAngularLock($jointId, false);
+    expect(b3MotionLockJoint_IsAngularLockEnabled($jointId))->toBeFalse();
+
+    finishJoint($jointId, $worldId);
+});
+
+it('TestMoverJoint', function (): void {
+    [$worldId, $groundId, $bodyId] = createJointFixture();
+
+    $def = b3DefaultMoverJointDef();
+    setCommonFrames($def->base, $groundId, $bodyId);
+    $def->linearVelocity = v3(1.0, 0.0, 0.0);
+    $def->maxForce = 10.0;
+    $jointId = b3CreateMoverJoint($worldId, $def);
+
+    exerciseJointBase($jointId, $worldId, $groundId, $bodyId, b3_moverJoint);
+    finishJoint($jointId, $worldId);
+});
+
+it('TestPogoJoint', function (): void {
+    [$worldId, $groundId, $bodyId] = createJointFixture();
+
+    $def = b3DefaultPogoJointDef();
+    setCommonFrames($def->base, $groundId, $bodyId);
+    $jointId = b3CreatePogoJoint($worldId, $def);
+
+    exerciseJointBase($jointId, $worldId, $groundId, $bodyId, b3_pogoJoint);
     finishJoint($jointId, $worldId);
 });

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 89720c8e5cd0f6ccedd81e9816ff09d30a00c707 */
+ * Stub hash: b02415325bb7054d398949ffd0b4bf34b695076e */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Vec3_zero, 0, 0, b3Vec3, 0)
 ZEND_END_ARG_INFO()
@@ -38,10 +38,6 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3ClampInt, 0, 3, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, a, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, lower, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, upper, IS_LONG, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3IsValidFloat, 0, 1, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, a, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3AbsFloat, 0, 1, IS_DOUBLE, 0)
@@ -287,12 +283,12 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3InvTransformWorldPoint arginfo_b3TransformWorldPoint
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3InvMulWorldTransforms, 0, 2, b3Transform, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3MulWorldTransforms, 0, 2, b3Transform, 0)
 	ZEND_ARG_OBJ_INFO(0, A, b3Transform, 0)
 	ZEND_ARG_OBJ_INFO(0, B, b3Transform, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3MulWorldTransforms arginfo_b3InvMulWorldTransforms
+#define arginfo_b3InvMulWorldTransforms arginfo_b3MulWorldTransforms
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3ToRelativeTransform, 0, 2, b3Transform, 0)
 	ZEND_ARG_OBJ_INFO(0, t, b3Transform, 0)
@@ -397,6 +393,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3ClosestPointToAABB, 0, 2, b3Vec
 	ZEND_ARG_OBJ_INFO(0, a, b3AABB, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3SpringDamper, 0, 5, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, hertz, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, dampingRatio, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, position, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, velocity, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, timeStep, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3PointToSegmentDistance, 0, 3, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, a, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, b, b3Vec3, 0)
@@ -415,6 +419,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3SegmentDistance, 0, 4, b3Segmen
 	ZEND_ARG_OBJ_INFO(0, q1, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, p2, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, q2, b3Vec3, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3IsValidFloat, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, a, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_b3IsValidVec3 arginfo_b3IsNormalized
@@ -512,7 +520,6 @@ ZEND_FUNCTION(b3WorldTransform_identity);
 ZEND_FUNCTION(b3MinInt);
 ZEND_FUNCTION(b3MaxInt);
 ZEND_FUNCTION(b3ClampInt);
-ZEND_FUNCTION(b3IsValidFloat);
 ZEND_FUNCTION(b3AbsFloat);
 ZEND_FUNCTION(b3MinFloat);
 ZEND_FUNCTION(b3MaxFloat);
@@ -579,8 +586,8 @@ ZEND_FUNCTION(b3OffsetPos);
 ZEND_FUNCTION(b3LerpPosition);
 ZEND_FUNCTION(b3TransformWorldPoint);
 ZEND_FUNCTION(b3InvTransformWorldPoint);
-ZEND_FUNCTION(b3InvMulWorldTransforms);
 ZEND_FUNCTION(b3MulWorldTransforms);
+ZEND_FUNCTION(b3InvMulWorldTransforms);
 ZEND_FUNCTION(b3ToRelativeTransform);
 ZEND_FUNCTION(b3MakeWorldTransform);
 ZEND_FUNCTION(b3OffsetAABB);
@@ -608,9 +615,11 @@ ZEND_FUNCTION(b3AABB_Inflate);
 ZEND_FUNCTION(b3AABB_Overlaps);
 ZEND_FUNCTION(b3AABB_Transform);
 ZEND_FUNCTION(b3ClosestPointToAABB);
+ZEND_FUNCTION(b3SpringDamper);
 ZEND_FUNCTION(b3PointToSegmentDistance);
 ZEND_FUNCTION(b3LineDistance);
 ZEND_FUNCTION(b3SegmentDistance);
+ZEND_FUNCTION(b3IsValidFloat);
 ZEND_FUNCTION(b3IsValidVec3);
 ZEND_FUNCTION(b3IsValidQuat);
 ZEND_FUNCTION(b3IsValidTransform);
@@ -646,7 +655,6 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3MinInt, arginfo_b3MinInt)
 	ZEND_FE(b3MaxInt, arginfo_b3MaxInt)
 	ZEND_FE(b3ClampInt, arginfo_b3ClampInt)
-	ZEND_FE(b3IsValidFloat, arginfo_b3IsValidFloat)
 	ZEND_FE(b3AbsFloat, arginfo_b3AbsFloat)
 	ZEND_FE(b3MinFloat, arginfo_b3MinFloat)
 	ZEND_FE(b3MaxFloat, arginfo_b3MaxFloat)
@@ -713,8 +721,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3LerpPosition, arginfo_b3LerpPosition)
 	ZEND_FE(b3TransformWorldPoint, arginfo_b3TransformWorldPoint)
 	ZEND_FE(b3InvTransformWorldPoint, arginfo_b3InvTransformWorldPoint)
-	ZEND_FE(b3InvMulWorldTransforms, arginfo_b3InvMulWorldTransforms)
 	ZEND_FE(b3MulWorldTransforms, arginfo_b3MulWorldTransforms)
+	ZEND_FE(b3InvMulWorldTransforms, arginfo_b3InvMulWorldTransforms)
 	ZEND_FE(b3ToRelativeTransform, arginfo_b3ToRelativeTransform)
 	ZEND_FE(b3MakeWorldTransform, arginfo_b3MakeWorldTransform)
 	ZEND_FE(b3OffsetAABB, arginfo_b3OffsetAABB)
@@ -742,9 +750,11 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3AABB_Overlaps, arginfo_b3AABB_Overlaps)
 	ZEND_FE(b3AABB_Transform, arginfo_b3AABB_Transform)
 	ZEND_FE(b3ClosestPointToAABB, arginfo_b3ClosestPointToAABB)
+	ZEND_FE(b3SpringDamper, arginfo_b3SpringDamper)
 	ZEND_FE(b3PointToSegmentDistance, arginfo_b3PointToSegmentDistance)
 	ZEND_FE(b3LineDistance, arginfo_b3LineDistance)
 	ZEND_FE(b3SegmentDistance, arginfo_b3SegmentDistance)
+	ZEND_FE(b3IsValidFloat, arginfo_b3IsValidFloat)
 	ZEND_FE(b3IsValidVec3, arginfo_b3IsValidVec3)
 	ZEND_FE(b3IsValidQuat, arginfo_b3IsValidQuat)
 	ZEND_FE(b3IsValidTransform, arginfo_b3IsValidTransform)

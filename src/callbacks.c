@@ -256,13 +256,11 @@ static void box3d_draw_void(int index, zval *args, uint32_t argc)
 	}
 }
 
-static bool box3d_draw_shape(void *user_shape, b3WorldTransform transform, b3HexColor color, void *context)
+static void box3d_draw_shape(void *user_shape, b3WorldTransform transform, b3HexColor color, void *context)
 {
 	zval args[4];
-	zval retval;
 	zval *held = box3d_draw_current->shapes != NULL
 		? zend_hash_index_find(&box3d_draw_current->shapes->shapes, (zend_ulong) (uintptr_t) user_shape) : NULL;
-	bool keep = true;
 
 	(void) context;
 	if (held != NULL) {
@@ -272,14 +270,10 @@ static bool box3d_draw_shape(void *user_shape, b3WorldTransform transform, b3Hex
 	}
 	if (box3d_b3Transform_to_zval(&transform, &args[1]) == FAILURE) {
 		zval_ptr_dtor(&args[0]);
-		return false;
+		return;
 	}
 	ZVAL_LONG(&args[2], (zend_long) color);
-	if (box3d_draw_call(BOX3D_DRAW_SHAPE, args, 3, &retval)) {
-		keep = box3d_bool_result(&retval, true);
-		zval_ptr_dtor(&retval);
-	}
-	return keep && !EG(exception);
+	box3d_draw_void(BOX3D_DRAW_SHAPE, args, 3);
 }
 
 static void box3d_draw_segment(b3Pos p1, b3Pos p2, b3HexColor color, void *context)

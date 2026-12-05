@@ -156,7 +156,7 @@ if ! "$PHP_BIN_REAL" build/gen_stub.php stubs >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "gen_stub.php failed. See ${LOG_FILE}."
 fi
-# Box3D 0.1.0 is vendored under lib/ and compiled into the module: no system library.
+# Box3D is vendored under lib/ and compiled into the module: no system library.
 if ! ./configure --enable-box3d "--with-php-config=${RESOLVED_PHP_CONFIG}" >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "configure failed. See ${LOG_FILE}."

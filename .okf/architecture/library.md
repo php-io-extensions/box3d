@@ -1,11 +1,11 @@
 ---
 type: Module
 title: The compiled-in library
-description: Which Box3D v0.1.0 sources the module compiles, the flags it compiles them with, what Linux links, and what Box3D's compile-time options are left at.
+description: Which Box3D main sources the module compiles, the flags it compiles them with, what Linux links, and what Box3D's compile-time options are left at.
 resource: config.m4
 tags: [box3d, build]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: m4
     resource: config.m4
@@ -20,7 +20,9 @@ sources:
 
 # Sources
 
-`lib/box3d/` is tag `v0.1.0` (commit `8441b4a06d6d09dcfb0b0f704df4d847d1437b92`): `LICENSE`, `include/`, `src/`, byte for byte. `config.m4` compiles all 49 `.c` files of its `src/` with the module's 20 under the repo's `src/`. `--enable-box3d-probes` defines `BOX3D_PROBES`, the switch `tests/Probes` uses to turn one refusal off; never for a release build. `src/CMakeLists.txt`, `src/recording_ops.inl` (included by `recording.h`, `recording.c` and `recording_replay.c`) and `src/box3d.natvis` are not compiled.[^m4]
+`lib/box3d/` on `0.11.x-nightly` is Box3D **main** at `c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3` (`b3GetVersion()` 0.2.0): `LICENSE`, `include/`, `src/`, byte for byte. `config.m4` compiles all 56 `.c` files of its `src/` (including `motion_lock_joint.c`, `mover_joint.c`, `pogo_joint.c`, `tire_joint.c`, `name_cache.c`, `replay.c`, `wide4.c`, `wide8.c`) with the module's sources under the repo's `src/`. `--enable-box3d-probes` defines `BOX3D_PROBES`, the switch `tests/Probes` uses to turn one refusal off; never for a release build. `src/CMakeLists.txt`, `src/recording_ops.inl` and `src/box3d.natvis` are not compiled.[^m4]
+
+`b3World_DumpShapeBounds` is still declared in `include/box3d/box3d.h` but has no definition in this commit of `src/`. The extension provides a no-op in `src/world.c` so the module links (macOS rejects undefined symbols in a `.so`). `b3World_Dump` and `b3World_DumpAwake` were removed from the public header.
 
 # Flags
 

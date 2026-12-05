@@ -5,7 +5,7 @@ description: What ext-box3d checks before a Box3D call, how Box3D's assertions b
 resource: src/runtime.c
 tags: [box3d, errors]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: runtime
     resource: src/runtime.c
@@ -26,7 +26,7 @@ sources:
 - Id live: world, body, shape, joint and contact ids go through Box3D's own `*_IsValid` → else `ValueError` (`box3d-id-live`).[^runtime]
 - Counts inside their lists, for def properties (`box3d-prop-list-count`) and arguments (`box3d-arg-list-count`).
 - Index inside what it indexes (`box3d-index-range`); row counts not negative for `b3CreateGrid`, `b3CreateWave` (`box3d-index-min`); a proxy id the tree made (`box3d-tree-proxy`).
-- Byte counts inside their string: compound bytes, `b3Hash`, `b3WriteBinaryFile`, `b3RecPlayer_Create` (`box3d-*-length`).
+- Byte counts inside their string: compound bytes, `b3Hash`, `b3WriteBinaryFile`, `b3CreatePlayer` (`box3d-*-length`).
 - A world a `b3RecPlayer` replays into is the player's: destroying it, setting its callbacks, or recording it → `Error` (`box3d-*-player-world`).
 - Handles: see [handles](handles.md).
 

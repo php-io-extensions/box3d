@@ -28,13 +28,14 @@ guard against it.
 ## Security model
 
 ext-box3d runs a physics simulation in the PHP process. It opens no sockets and links no system
-library beyond the C runtime: Box3D 0.1.0 is compiled into the module.
+library beyond the C runtime: Box3D (vendored under `lib/box3d/`) is compiled into the module.
 
 - **Files.** Box3D reads and writes the files a caller names: `b3ReadBinaryFile()`,
   `b3WriteBinaryFile()`, `b3DynamicTree_Save()`, `b3DynamicTree_Load()`, `b3DumpHeightData()`,
   `b3LoadHeightField()`, `b3SaveRecordingToFile()`, `b3LoadRecordingFromFile()`.
-  `b3World_DumpShapeBounds()`, `b3World_DumpAwake()` and `b3World_Dump()` write `box3d_bounds.txt`
-  or `box3d_dump.inl` into the current directory. Box3D checks the header of a recording (magic,
+  `b3World_DumpMemoryStats()` logs through `b3SetLogFcn`. `b3World_DumpShapeBounds()` is still
+  declared in `box3d.h` on this main; the vendored sources do not define it, so the extension
+  supplies a no-op to keep the module linkable. Box3D checks the header of a recording (magic,
   version, pointer width, sizes) and of compound bytes (version, sizes); data from a source you
   do not trust is outside what ext-box3d guards against.
 - **Ids.** Every world, body, shape, joint and contact id is checked live before Box3D sees it; a

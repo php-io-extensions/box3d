@@ -207,16 +207,13 @@ it('checks vectors, quaternions, matrices, boxes, planes, and transforms for val
         ->and(b3IsValidWorldTransform(b3WorldTransform_identity()))->toBeTrue();
 });
 
-it('sets the process-global length units and stall threshold and restores them', function (): void {
+it('sets the process-global length units and restores them', function (): void {
     $units = b3GetLengthUnitsPerMeter();
-    $stall = b3GetStallThreshold();
 
     b3SetLengthUnitsPerMeter(100.0);
-    b3SetStallThreshold(2.5);
-    $set = [b3GetLengthUnitsPerMeter(), b3GetStallThreshold()];
+    $set = b3GetLengthUnitsPerMeter();
     b3SetLengthUnitsPerMeter($units);
-    b3SetStallThreshold($stall);
 
-    expect($set)->toBe([100.0, 2.5])
+    expect($set)->toBe(100.0)
         ->and(b3GetLengthUnitsPerMeter())->toBe($units);
 });

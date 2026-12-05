@@ -7,11 +7,14 @@ it('round-trips b3DefaultWorldDef field by field', function (): void {
 
     expect([$definition->gravity->x, $definition->gravity->y, $definition->gravity->z])->toBe([0.0, -10.0, 0.0])
         ->and($definition->restitutionThreshold)->toBe(1.0)
+        ->and($definition->restitutionIterations)->toBe(2)
+        ->and($definition->enableRestitutionPropagation)->toBeFalse()
         ->and($definition->hitEventThreshold)->toBe(1.0)
         ->and($definition->contactHertz)->toBe(30.0)
         ->and($definition->contactDampingRatio)->toBe(10.0)
         ->and($definition->contactSpeed)->toBe(3.0)
         ->and($definition->maximumLinearSpeed)->toBe(400.0)
+        ->and($definition->isotropicInertiaTolerance)->toEqualWithDelta(0.2, 1e-6)
         ->and($definition->frictionCallback)->toBeNull()
         ->and($definition->restitutionCallback)->toBeNull()
         ->and($definition->enableSleep)->toBeTrue()
@@ -78,7 +81,6 @@ it('stores every world setter and reads profile, counters, capacity, and bounds'
     b3World_SetUserData($world, 77);
     b3World_SetWorkerCount($world, 2);
     b3World_Step($world, 1.0 / 60.0, 4);
-    b3World_RebuildStaticTree($world);
 
     $gravity = b3World_GetGravity($world);
     $bounds = b3World_GetBounds($world);
@@ -102,42 +104,27 @@ it('stores every world setter and reads profile, counters, capacity, and bounds'
     b3DestroyWorld($world);
 });
 
-it('logs the memory stats through b3SetLogFcn and dumps the world, its awake bodies, and its shape bounds', function (): void {
-    $dir = sys_get_temp_dir().'/box3d-dump-'.getmypid();
-    @mkdir($dir);
+it('logs the memory stats through b3SetLogFcn', function (): void {
+    $child = box3dChild(<<<'PHP'
+        $world = b3CreateWorld(b3DefaultWorldDef());
+        $def = b3DefaultBodyDef();
+        $def->type = b3_dynamicBody;
+        $body = b3CreateBody($world, $def);
+        b3CreateSphereShape($body, b3DefaultShapeDef(), new b3Sphere(new b3Vec3(), 0.5));
+        b3World_Step($world, 1.0 / 60.0, 4);
 
-    try {
-        $child = box3dChild(<<<'PHP'
-            $world = b3CreateWorld(b3DefaultWorldDef());
-            $def = b3DefaultBodyDef();
-            $def->type = b3_dynamicBody;
-            $body = b3CreateBody($world, $def);
-            b3CreateSphereShape($body, b3DefaultShapeDef(), new b3Sphere(new b3Vec3(), 0.5));
-            b3World_Step($world, 1.0 / 60.0, 4);
-
-            b3SetLogFcn(function (string $message): void {
-                echo $message;
-            });
-            b3World_DumpMemoryStats($world);
-            b3World_Dump($world);
-            b3World_DumpAwake($world);
-            b3World_DumpShapeBounds($world, b3_dynamicBody);
-            echo b3World_IsValid($world) ? "\nVALID\n" : "\nINVALID\n";
-            PHP, [], $dir);
-
-        $dump = (string) @file_get_contents($dir.'/box3d_dump.inl');
-        $bounds = (string) @file_get_contents($dir.'/box3d_bounds.txt');
-    } finally {
-        array_map('unlink', glob($dir.'/*') ?: []);
-        @rmdir($dir);
-    }
+        b3SetLogFcn(function (string $message): void {
+            echo $message;
+        });
+        b3World_DumpMemoryStats($world);
+        b3World_DumpShapeBounds($world, b3_dynamicBody);
+        echo b3World_IsValid($world) ? "\nVALID\n" : "\nINVALID\n";
+        PHP);
 
     expect($child['signal'])->toBeNull()
         ->and($child['stdout'])->toContain('stack allocator')
         ->and($child['stdout'])->toContain('total')
-        ->and($child['stdout'])->toContain("VALID\n")
-        ->and($dump)->toContain('b3World_SetGravity(m_worldId, gravity);')
-        ->and(preg_split('/\s+/', trim($bounds)))->toHaveCount(6);
+        ->and($child['stdout'])->toContain("VALID\n");
 });
 
 it('pushes bodies away from an explosion', function (): void {
@@ -154,5 +141,30 @@ it('pushes bodies away from an explosion', function (): void {
     b3World_Explode($world, $explosion);
 
     expect(b3Body_GetLinearVelocity($body)->x)->toBeGreaterThan(0.0);
+    b3DestroyWorld($world);
+});
+
+it('steps a world through the pull-model task batches', function (): void {
+    $world = world();
+    $ground = b3CreateBody($world, b3DefaultBodyDef());
+    b3CreateHullShape($ground, b3DefaultShapeDef(), b3MakeBoxHull(20.0, 0.5, 20.0));
+    $ball = dynamicBody($world, new b3Vec3(0.0, 4.0, 0.0));
+    sphereOn($ball);
+
+    $batch = b3World_BeginStep($world, 1.0 / 60.0, 4);
+    $stages = 0;
+    while ($stages < 1024 && ($batch->count > 0 || $batch->joinCount > 0)) {
+        $stages++;
+        foreach ($batch->joinTasks as $task) {
+            ($task->fcn)($task->context);
+        }
+        foreach ($batch->tasks as $task) {
+            ($task->fcn)($task->context);
+        }
+        $batch = b3World_ContinueStep($world);
+    }
+
+    expect($stages)->toBeGreaterThan(0)
+        ->and(b3Body_GetPosition($ball)->y)->toBeLessThan(4.0);
     b3DestroyWorld($world);
 });

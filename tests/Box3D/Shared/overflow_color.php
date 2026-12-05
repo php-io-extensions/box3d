@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/shared/overflow_color.c: a heavy hub ringed by more dynamic neighbors than
+// Box3D main shared/overflow_color.c: a heavy hub ringed by more dynamic neighbors than
 // B3_DYNAMIC_COLOR_COUNT, so some of its contacts land in the overflow color.
 
 const OVERFLOW_PILE_RING_COUNT = 5;

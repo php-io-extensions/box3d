@@ -1,6 +1,6 @@
 PHP_ARG_ENABLE([box3d],
   [whether to enable box3d support],
-  [AS_HELP_STRING([--enable-box3d], [Enable the Box3D 0.1.0 bindings])],
+  [AS_HELP_STRING([--enable-box3d], [Enable the Box3D nightly (upstream main) bindings])],
   [no])
 
 PHP_ARG_ENABLE([box3d-probes],
@@ -63,14 +63,18 @@ if test "$PHP_BOX3D" != "no"; then
     lib/box3d/src/math_functions.c \
     lib/box3d/src/mesh.c \
     lib/box3d/src/mesh_contact.c \
+    lib/box3d/src/motion_lock_joint.c \
     lib/box3d/src/motor_joint.c \
     lib/box3d/src/mover.c \
+    lib/box3d/src/mover_joint.c \
+    lib/box3d/src/name_cache.c \
     lib/box3d/src/parallel_for.c \
     lib/box3d/src/parallel_joint.c \
     lib/box3d/src/physics_world.c \
+    lib/box3d/src/pogo_joint.c \
     lib/box3d/src/prismatic_joint.c \
     lib/box3d/src/recording.c \
-    lib/box3d/src/recording_replay.c \
+    lib/box3d/src/replay.c \
     lib/box3d/src/revolute_joint.c \
     lib/box3d/src/scheduler.c \
     lib/box3d/src/sensor.c \
@@ -82,10 +86,13 @@ if test "$PHP_BOX3D" != "no"; then
     lib/box3d/src/spherical_joint.c \
     lib/box3d/src/table.c \
     lib/box3d/src/timer.c \
+    lib/box3d/src/tire_joint.c \
     lib/box3d/src/triangle_manifold.c \
     lib/box3d/src/types.c \
     lib/box3d/src/weld_joint.c \
     lib/box3d/src/wheel_joint.c \
+    lib/box3d/src/wide4.c \
+    lib/box3d/src/wide8.c \
     lib/box3d/src/world_snapshot.c"
 
   PHP_NEW_EXTENSION([box3d],

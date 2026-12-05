@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_distance.c, DistanceTest.
+// Box3D main test/test_distance.c, DistanceTest.
 
 /** @return list<b3Vec3> */
 function distanceSquare(): array

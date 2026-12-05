@@ -5,7 +5,7 @@ description: Every function, class and constant ext-box3d binds, by Box3D header
 resource: stubs/
 tags: [box3d, api]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -17,9 +17,9 @@ sources:
 
 # Counts
 
-box3d.h 415, collision.h 122, math_functions.h 112, types.h 19, id.h 10, constants.h 4, base.h 13 of 15, values and macros 20 = 715 functions. 110 classes, `b3AssertionError` among them; 247 constants. One stub per header.[^stubs]
+box3d.h 481, collision.h 131, math_functions.h 113, types.h 24, id.h 10, constants.h 2, base.h 13 of 15, values and macros 20 = 794 functions. 119 classes, `b3AssertionError` among them; 278 constants. One stub per header.[^stubs]
 
-SUPPORT.md reads 695 / 697. A member is a `B3_API` declaration or a `B3_INLINE`, `B3_FORCE_INLINE` or `B3_ID_INLINE` definition with a `b3` name, in any header under `lib/box3d/include/box3d`; a name defined twice (one per precision branch) counts once. The C++ operators the headers define for C++ callers are not counted. The 20 static values and id macros are listed apart and not counted.[^support]
+SUPPORT.md reads 774 / 776. A member is a `B3_API` declaration or a `B3_INLINE`, `B3_FORCE_INLINE` or `B3_ID_INLINE` definition with a `b3` name, in any header under `lib/box3d/include/box3d`; a name defined twice (one per precision branch) counts once. The C++ operators the headers define for C++ callers are not counted. The 20 static values and id macros are listed apart and not counted.[^support]
 
 Not bound: `b3SetAllocator` and `b3SetAssertFcn`. The extension installs both hooks, and Box3D calls them on worker threads.
 

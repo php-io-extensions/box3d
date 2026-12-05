@@ -75,44 +75,24 @@ it('refuses to destroy a hull borrowed from a shape, which frees memory the shap
         ->and($off['signal'])->toBeIn([PROBE_SIGSEGV, PROBE_SIGBUS]);
 });
 
-it('refuses to convert a borrowed compound to bytes, which nulls pointers its world still follows (SIGSEGV) without the refusal', function (): void {
+it('refuses to destroy a compound a live shape uses, which the step reads after it was freed (SIGSEGV) without the refusal', function (): void {
+    requireGuardPages();
     $code = <<<'PHP'
         $world = b3CreateWorld(b3DefaultWorldDef());
-        $recording = b3CreateRecording(1 << 16);
-        b3World_StartRecording($world, $recording);
         $compound = b3CreateCompound(new b3CompoundDef(spheres: [
             new b3CompoundSphereDef(new b3Sphere(new b3Vec3(), 1.0)),
-            new b3CompoundSphereDef(new b3Sphere(new b3Vec3(2, 0, 0), 1.0)),
-        ], sphereCount: 2));
-        b3CreateCompoundShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), $compound);
-        for ($i = 0; $i < 5; $i++) {
-            b3World_Step($world, 1 / 60, 4);
-        }
-        b3World_StopRecording($world);
-        $data = b3Recording_GetData($recording);
-        $player = b3RecPlayer_Create($data, strlen($data), 0);
-        $borrowed = null;
-        b3RecPlayer_SetDebugShapeCallbacks($player, function (b3DebugShape $shape, mixed $context) use (&$borrowed): int {
-            $borrowed ??= $shape->compound;
-
-            return 1;
-        }, fn (int $id, mixed $context) => null, null);
-        b3RecPlayer_StepFrame($player);
-        $draw = b3DefaultDebugDraw();
-        $draw->drawShapes = true;
-        $draw->drawingBounds = new b3AABB(new b3Vec3(-100, -100, -100), new b3Vec3(100, 100, 100));
-        b3World_Draw(b3RecPlayer_GetWorldId($player), $draw, -1);
-        b3ConvertCompoundToBytes($borrowed);
-        while (b3RecPlayer_StepFrame($player)) {
-        }
-        b3World_CastRay(b3RecPlayer_GetWorldId($player), new b3Vec3(-10, 0, 0), new b3Vec3(20, 0, 0), b3DefaultQueryFilter(), fn () => 1.0, null);
+        ], sphereCount: 1));
+        $shape = b3CreateBakedCompoundShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), $compound);
+        b3DestroyCompound(b3Shape_GetCompound($shape));
+        b3World_Step($world, 1 / 60, 4);
+        b3DestroyWorld($world);
         PHP;
 
-    $kept = box3dProbe($code, null);
-    $off = box3dProbe($code, 'box3d-compound-bytes-borrowed');
+    $kept = box3dProbe($code, null, freedFaults: true);
+    $off = box3dProbe($code, 'box3d-handle-in-use', freedFaults: true);
 
     expect($kept['signal'])->toBeNull()
-        ->and($kept['stdout'])->toContain('REFUSED Error: b3CompoundData belongs to the data it was read from')
+        ->and($kept['stdout'])->toContain('REFUSED Error: b3CompoundData is still used by a live shape')
         ->and($off['signal'])->toBeIn([PROBE_SIGSEGV, PROBE_SIGBUS]);
 });
 

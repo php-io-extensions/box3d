@@ -1,7 +1,7 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 19404f4b27f21d41e1883664dfcd43999a38538a */
+ * Stub hash: e7cad8be6c7860586f07a4b9fc0c8317be36cf10 */
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DynamicTree_Create, 0, 1, b3DynamicTree, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DynamicTree_Create, 0, 1, b3DynamicTree, 1)
 	ZEND_ARG_TYPE_INFO(0, proxyCapacity, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
@@ -77,8 +77,6 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DynamicTree_BoxCast, 0, 6, b3Tr
 	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3DynamicTree_Validate arginfo_b3DynamicTree_Destroy
-
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3DynamicTree_GetHeight, 0, 1, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, tree, b3DynamicTree, 0)
 ZEND_END_ARG_INFO()
@@ -100,14 +98,16 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3DynamicTree_GetByteCount arginfo_b3DynamicTree_GetHeight
 
-#define arginfo_b3DynamicTree_ValidateNoEnlarged arginfo_b3DynamicTree_Destroy
+#define arginfo_b3DynamicTree_Validate arginfo_b3DynamicTree_Destroy
+
+#define arginfo_b3DynamicTree_ValidateNoMoved arginfo_b3DynamicTree_Destroy
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3DynamicTree_Save, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, tree, b3DynamicTree, 0)
 	ZEND_ARG_TYPE_INFO(0, fileName, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DynamicTree_Load, 0, 2, b3DynamicTree, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DynamicTree_Load, 0, 2, b3DynamicTree, 1)
 	ZEND_ARG_TYPE_INFO(0, fileName, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, scale, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
@@ -127,9 +127,15 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3GetHullEdges arginfo_b3GetHullVertices
 
+#define arginfo_b3GetHullPlanes arginfo_b3GetHullVertices
+
 #define arginfo_b3GetHullFaces arginfo_b3GetHullVertices
 
-#define arginfo_b3GetHullPlanes arginfo_b3GetHullVertices
+#define arginfo_b3GetHullSoaVertices arginfo_b3GetHullVertices
+
+#define arginfo_b3GetHullSoaNormals arginfo_b3GetHullVertices
+
+#define arginfo_b3GetHullEdgeCosines arginfo_b3GetHullVertices
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateCylinder, 0, 4, b3HullData, 1)
 	ZEND_ARG_TYPE_INFO(0, height, IS_DOUBLE, 0)
@@ -148,6 +154,8 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateRock, 0, 1, b3HullData, 1)
 	ZEND_ARG_TYPE_INFO(0, radius, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_b3CreateComplexHull arginfo_b3CreateRock
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateHull, 0, 3, b3HullData, 1)
 	ZEND_ARG_TYPE_INFO(0, points, IS_ARRAY, 0)
@@ -220,6 +228,10 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3GetMeshFlags arginfo_b3GetMeshMaterialIndices
 
+#define arginfo_b3GetMeshEdgeAngles arginfo_b3GetMeshMaterialIndices
+
+#define arginfo_b3GetMeshVertexFlags arginfo_b3GetMeshMaterialIndices
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateGridMesh, 0, 5, b3MeshData, 1)
 	ZEND_ARG_TYPE_INFO(0, xCount, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, zCount, IS_LONG, 0)
@@ -264,7 +276,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateMesh, 0, 3, b3MeshData, 1)
 	ZEND_ARG_OBJ_INFO(0, def, b3MeshDef, 0)
-	ZEND_ARG_TYPE_INFO(1, degenerateTriangleIndices, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(1, degenerateTriangleIndices, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, degenerateCapacity, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
@@ -280,7 +292,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetHeightFieldCompressedHeight
 	ZEND_ARG_OBJ_INFO(0, hf, b3HeightFieldData, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetHeightFieldMaterialIndices, 0, 1, IS_STRING, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetHeightFieldMaterialIndices, 0, 1, IS_STRING, 1)
 	ZEND_ARG_OBJ_INFO(0, hf, b3HeightFieldData, 0)
 ZEND_END_ARG_INFO()
 
@@ -363,11 +375,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3DestroyCompound, 0, 1, IS_VOID
 	ZEND_ARG_OBJ_INFO(0, compound, b3CompoundData, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3ConvertCompoundToBytes, 0, 1, IS_STRING, 0)
-	ZEND_ARG_OBJ_INFO(0, compound, b3CompoundData, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3ConvertBytesToCompound, 0, 2, b3CompoundData, 1)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3ValidateCompound, 0, 2, b3CompoundData, 1)
 	ZEND_ARG_TYPE_INFO(0, bytes, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, byteCount, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -605,35 +613,68 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideHulls, 0, 6, IS_VOID, 0
 	ZEND_ARG_OBJ_INFO(0, cache, b3SATCache, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideCapsuleAndTriangle, 0, 5, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideTriangleAndCapsule, 0, 5, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, manifold, b3LocalManifold, 0)
 	ZEND_ARG_TYPE_INFO(0, capacity, IS_LONG, 0)
-	ZEND_ARG_OBJ_INFO(0, capsuleA, b3Capsule, 0)
-	ZEND_ARG_TYPE_INFO(0, triangleB, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, triangleA, IS_ARRAY, 0)
+	ZEND_ARG_OBJ_INFO(0, capsuleB, b3Capsule, 0)
 	ZEND_ARG_OBJ_INFO(0, cache, b3SimplexCache, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideHullAndTriangle, 0, 8, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideTriangleAndHull, 0, 8, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, manifold, b3LocalManifold, 0)
 	ZEND_ARG_TYPE_INFO(0, capacity, IS_LONG, 0)
-	ZEND_ARG_OBJ_INFO(0, hullA, b3HullData, 0)
 	ZEND_ARG_OBJ_INFO(0, v1, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, v2, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, v3, b3Vec3, 0)
-	ZEND_ARG_TYPE_INFO(0, triangleFlags, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, hullB, b3HullData, 0)
 	ZEND_ARG_OBJ_INFO(0, cache, b3SATCache, 0)
+	ZEND_ARG_TYPE_INFO(0, enableSpeculative, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideSphereAndTriangle, 0, 4, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideTriangleAndSphere, 0, 4, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, manifold, b3LocalManifold, 0)
 	ZEND_ARG_TYPE_INFO(0, capacity, IS_LONG, 0)
-	ZEND_ARG_OBJ_INFO(0, sphereA, b3Sphere, 0)
-	ZEND_ARG_TYPE_INFO(0, triangleB, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, triangleA, IS_ARRAY, 0)
+	ZEND_ARG_OBJ_INFO(0, sphereB, b3Sphere, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideMeshAndHull, 0, 7, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, manifolds, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(0, capacity, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, mesh, b3Mesh, 0)
+	ZEND_ARG_OBJ_INFO(0, hull, b3HullData, 0)
+	ZEND_ARG_OBJ_INFO(0, transformBtoA, b3Transform, 0)
+	ZEND_ARG_TYPE_INFO(0, enableSpeculative, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, handleGhosts, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3CollideMeshAndSphere, 0, 7, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, manifolds, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(0, capacity, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, mesh, b3Mesh, 0)
+	ZEND_ARG_OBJ_INFO(0, sphere, b3Sphere, 0)
+	ZEND_ARG_OBJ_INFO(0, transformBtoA, b3Transform, 0)
+	ZEND_ARG_TYPE_INFO(0, enableSpeculative, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, handleGhosts, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Hull2D, 0, 4, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, pts, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, hull, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(0, flags, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3SimplifyHull2D, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, hull, IS_ARRAY, 1)
+	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, target, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3SolvePlanes, 0, 3, b3PlaneSolverResult, 0)
 	ZEND_ARG_OBJ_INFO(0, targetDelta, b3Vec3, 0)
-	ZEND_ARG_TYPE_INFO(0, planes, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(1, planes, IS_ARRAY, 1)
 	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
@@ -641,6 +682,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3ClipVector, 0, 3, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, vector, b3Vec3, 0)
 	ZEND_ARG_TYPE_INFO(0, planes, IS_ARRAY, 0)
 	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3Point2D___construct, 0, 0, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, p, b3Vec2, 0, "new b3Vec2()")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, separation, IS_DOUBLE, 0, "0.0")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, originalIndex, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(b3DynamicTree_Create);
@@ -655,14 +702,14 @@ ZEND_FUNCTION(b3DynamicTree_Query);
 ZEND_FUNCTION(b3DynamicTree_QueryClosest);
 ZEND_FUNCTION(b3DynamicTree_RayCast);
 ZEND_FUNCTION(b3DynamicTree_BoxCast);
-ZEND_FUNCTION(b3DynamicTree_Validate);
 ZEND_FUNCTION(b3DynamicTree_GetHeight);
 ZEND_FUNCTION(b3DynamicTree_GetAreaRatio);
 ZEND_FUNCTION(b3DynamicTree_GetRootBounds);
 ZEND_FUNCTION(b3DynamicTree_GetProxyCount);
 ZEND_FUNCTION(b3DynamicTree_Rebuild);
 ZEND_FUNCTION(b3DynamicTree_GetByteCount);
-ZEND_FUNCTION(b3DynamicTree_ValidateNoEnlarged);
+ZEND_FUNCTION(b3DynamicTree_Validate);
+ZEND_FUNCTION(b3DynamicTree_ValidateNoMoved);
 ZEND_FUNCTION(b3DynamicTree_Save);
 ZEND_FUNCTION(b3DynamicTree_Load);
 ZEND_FUNCTION(b3DynamicTree_GetUserData);
@@ -670,11 +717,15 @@ ZEND_FUNCTION(b3DynamicTree_GetAABB);
 ZEND_FUNCTION(b3GetHullVertices);
 ZEND_FUNCTION(b3GetHullPoints);
 ZEND_FUNCTION(b3GetHullEdges);
-ZEND_FUNCTION(b3GetHullFaces);
 ZEND_FUNCTION(b3GetHullPlanes);
+ZEND_FUNCTION(b3GetHullFaces);
+ZEND_FUNCTION(b3GetHullSoaVertices);
+ZEND_FUNCTION(b3GetHullSoaNormals);
+ZEND_FUNCTION(b3GetHullEdgeCosines);
 ZEND_FUNCTION(b3CreateCylinder);
 ZEND_FUNCTION(b3CreateCone);
 ZEND_FUNCTION(b3CreateRock);
+ZEND_FUNCTION(b3CreateComplexHull);
 ZEND_FUNCTION(b3CreateHull);
 ZEND_FUNCTION(b3CloneHull);
 ZEND_FUNCTION(b3CloneAndTransformHull);
@@ -690,6 +741,8 @@ ZEND_FUNCTION(b3GetMeshVertices);
 ZEND_FUNCTION(b3GetMeshTriangles);
 ZEND_FUNCTION(b3GetMeshMaterialIndices);
 ZEND_FUNCTION(b3GetMeshFlags);
+ZEND_FUNCTION(b3GetMeshEdgeAngles);
+ZEND_FUNCTION(b3GetMeshVertexFlags);
 ZEND_FUNCTION(b3CreateGridMesh);
 ZEND_FUNCTION(b3CreateWaveMesh);
 ZEND_FUNCTION(b3CreateTorusMesh);
@@ -717,8 +770,7 @@ ZEND_FUNCTION(b3GetCompoundSphere);
 ZEND_FUNCTION(b3GetCompoundMaterials);
 ZEND_FUNCTION(b3CreateCompound);
 ZEND_FUNCTION(b3DestroyCompound);
-ZEND_FUNCTION(b3ConvertCompoundToBytes);
-ZEND_FUNCTION(b3ConvertBytesToCompound);
+ZEND_FUNCTION(b3ValidateCompound);
 ZEND_FUNCTION(b3ComputeSphereMass);
 ZEND_FUNCTION(b3ComputeCapsuleMass);
 ZEND_FUNCTION(b3ComputeHullMass);
@@ -760,11 +812,16 @@ ZEND_FUNCTION(b3CollideHullAndSphere);
 ZEND_FUNCTION(b3CollideCapsules);
 ZEND_FUNCTION(b3CollideHullAndCapsule);
 ZEND_FUNCTION(b3CollideHulls);
-ZEND_FUNCTION(b3CollideCapsuleAndTriangle);
-ZEND_FUNCTION(b3CollideHullAndTriangle);
-ZEND_FUNCTION(b3CollideSphereAndTriangle);
+ZEND_FUNCTION(b3CollideTriangleAndCapsule);
+ZEND_FUNCTION(b3CollideTriangleAndHull);
+ZEND_FUNCTION(b3CollideTriangleAndSphere);
+ZEND_FUNCTION(b3CollideMeshAndHull);
+ZEND_FUNCTION(b3CollideMeshAndSphere);
+ZEND_FUNCTION(b3Hull2D);
+ZEND_FUNCTION(b3SimplifyHull2D);
 ZEND_FUNCTION(b3SolvePlanes);
 ZEND_FUNCTION(b3ClipVector);
+ZEND_METHOD(b3Point2D, __construct);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3DynamicTree_Create, arginfo_b3DynamicTree_Create)
@@ -779,14 +836,14 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3DynamicTree_QueryClosest, arginfo_b3DynamicTree_QueryClosest)
 	ZEND_FE(b3DynamicTree_RayCast, arginfo_b3DynamicTree_RayCast)
 	ZEND_FE(b3DynamicTree_BoxCast, arginfo_b3DynamicTree_BoxCast)
-	ZEND_FE(b3DynamicTree_Validate, arginfo_b3DynamicTree_Validate)
 	ZEND_FE(b3DynamicTree_GetHeight, arginfo_b3DynamicTree_GetHeight)
 	ZEND_FE(b3DynamicTree_GetAreaRatio, arginfo_b3DynamicTree_GetAreaRatio)
 	ZEND_FE(b3DynamicTree_GetRootBounds, arginfo_b3DynamicTree_GetRootBounds)
 	ZEND_FE(b3DynamicTree_GetProxyCount, arginfo_b3DynamicTree_GetProxyCount)
 	ZEND_FE(b3DynamicTree_Rebuild, arginfo_b3DynamicTree_Rebuild)
 	ZEND_FE(b3DynamicTree_GetByteCount, arginfo_b3DynamicTree_GetByteCount)
-	ZEND_FE(b3DynamicTree_ValidateNoEnlarged, arginfo_b3DynamicTree_ValidateNoEnlarged)
+	ZEND_FE(b3DynamicTree_Validate, arginfo_b3DynamicTree_Validate)
+	ZEND_FE(b3DynamicTree_ValidateNoMoved, arginfo_b3DynamicTree_ValidateNoMoved)
 	ZEND_FE(b3DynamicTree_Save, arginfo_b3DynamicTree_Save)
 	ZEND_FE(b3DynamicTree_Load, arginfo_b3DynamicTree_Load)
 	ZEND_FE(b3DynamicTree_GetUserData, arginfo_b3DynamicTree_GetUserData)
@@ -794,11 +851,15 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3GetHullVertices, arginfo_b3GetHullVertices)
 	ZEND_FE(b3GetHullPoints, arginfo_b3GetHullPoints)
 	ZEND_FE(b3GetHullEdges, arginfo_b3GetHullEdges)
-	ZEND_FE(b3GetHullFaces, arginfo_b3GetHullFaces)
 	ZEND_FE(b3GetHullPlanes, arginfo_b3GetHullPlanes)
+	ZEND_FE(b3GetHullFaces, arginfo_b3GetHullFaces)
+	ZEND_FE(b3GetHullSoaVertices, arginfo_b3GetHullSoaVertices)
+	ZEND_FE(b3GetHullSoaNormals, arginfo_b3GetHullSoaNormals)
+	ZEND_FE(b3GetHullEdgeCosines, arginfo_b3GetHullEdgeCosines)
 	ZEND_FE(b3CreateCylinder, arginfo_b3CreateCylinder)
 	ZEND_FE(b3CreateCone, arginfo_b3CreateCone)
 	ZEND_FE(b3CreateRock, arginfo_b3CreateRock)
+	ZEND_FE(b3CreateComplexHull, arginfo_b3CreateComplexHull)
 	ZEND_FE(b3CreateHull, arginfo_b3CreateHull)
 	ZEND_FE(b3CloneHull, arginfo_b3CloneHull)
 	ZEND_FE(b3CloneAndTransformHull, arginfo_b3CloneAndTransformHull)
@@ -814,6 +875,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3GetMeshTriangles, arginfo_b3GetMeshTriangles)
 	ZEND_FE(b3GetMeshMaterialIndices, arginfo_b3GetMeshMaterialIndices)
 	ZEND_FE(b3GetMeshFlags, arginfo_b3GetMeshFlags)
+	ZEND_FE(b3GetMeshEdgeAngles, arginfo_b3GetMeshEdgeAngles)
+	ZEND_FE(b3GetMeshVertexFlags, arginfo_b3GetMeshVertexFlags)
 	ZEND_FE(b3CreateGridMesh, arginfo_b3CreateGridMesh)
 	ZEND_FE(b3CreateWaveMesh, arginfo_b3CreateWaveMesh)
 	ZEND_FE(b3CreateTorusMesh, arginfo_b3CreateTorusMesh)
@@ -841,8 +904,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3GetCompoundMaterials, arginfo_b3GetCompoundMaterials)
 	ZEND_FE(b3CreateCompound, arginfo_b3CreateCompound)
 	ZEND_FE(b3DestroyCompound, arginfo_b3DestroyCompound)
-	ZEND_FE(b3ConvertCompoundToBytes, arginfo_b3ConvertCompoundToBytes)
-	ZEND_FE(b3ConvertBytesToCompound, arginfo_b3ConvertBytesToCompound)
+	ZEND_FE(b3ValidateCompound, arginfo_b3ValidateCompound)
 	ZEND_FE(b3ComputeSphereMass, arginfo_b3ComputeSphereMass)
 	ZEND_FE(b3ComputeCapsuleMass, arginfo_b3ComputeCapsuleMass)
 	ZEND_FE(b3ComputeHullMass, arginfo_b3ComputeHullMass)
@@ -884,10 +946,55 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3CollideCapsules, arginfo_b3CollideCapsules)
 	ZEND_FE(b3CollideHullAndCapsule, arginfo_b3CollideHullAndCapsule)
 	ZEND_FE(b3CollideHulls, arginfo_b3CollideHulls)
-	ZEND_FE(b3CollideCapsuleAndTriangle, arginfo_b3CollideCapsuleAndTriangle)
-	ZEND_FE(b3CollideHullAndTriangle, arginfo_b3CollideHullAndTriangle)
-	ZEND_FE(b3CollideSphereAndTriangle, arginfo_b3CollideSphereAndTriangle)
+	ZEND_FE(b3CollideTriangleAndCapsule, arginfo_b3CollideTriangleAndCapsule)
+	ZEND_FE(b3CollideTriangleAndHull, arginfo_b3CollideTriangleAndHull)
+	ZEND_FE(b3CollideTriangleAndSphere, arginfo_b3CollideTriangleAndSphere)
+	ZEND_FE(b3CollideMeshAndHull, arginfo_b3CollideMeshAndHull)
+	ZEND_FE(b3CollideMeshAndSphere, arginfo_b3CollideMeshAndSphere)
+	ZEND_FE(b3Hull2D, arginfo_b3Hull2D)
+	ZEND_FE(b3SimplifyHull2D, arginfo_b3SimplifyHull2D)
 	ZEND_FE(b3SolvePlanes, arginfo_b3SolvePlanes)
 	ZEND_FE(b3ClipVector, arginfo_b3ClipVector)
 	ZEND_FE_END
 };
+
+static const zend_function_entry class_b3Point2D_methods[] = {
+	ZEND_ME(b3Point2D, __construct, arginfo_class_b3Point2D___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static void register_collision_symbols(int module_number)
+{
+	REGISTER_LONG_CONSTANT("b3_hull2DKeepCollinear", b3_hull2DKeepCollinear, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("b3_hull2DExactMerge", b3_hull2DExactMerge, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("b3_hull2DIndexOrder", b3_hull2DIndexOrder, CONST_PERSISTENT);
+}
+
+static zend_class_entry *register_class_b3Point2D(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "b3Point2D", class_b3Point2D_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+
+	zval property_p_default_value;
+	ZVAL_UNDEF(&property_p_default_value);
+	zend_string *property_p_name = zend_string_init("p", sizeof("p") - 1, 1);
+	zend_string *property_p_class_b3Vec2 = zend_string_init("b3Vec2", sizeof("b3Vec2")-1, 1);
+	zend_declare_typed_property(class_entry, property_p_name, &property_p_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_p_class_b3Vec2, 0, 0));
+	zend_string_release(property_p_name);
+
+	zval property_separation_default_value;
+	ZVAL_DOUBLE(&property_separation_default_value, 0.0);
+	zend_string *property_separation_name = zend_string_init("separation", sizeof("separation") - 1, 1);
+	zend_declare_typed_property(class_entry, property_separation_name, &property_separation_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_DOUBLE));
+	zend_string_release(property_separation_name);
+
+	zval property_originalIndex_default_value;
+	ZVAL_LONG(&property_originalIndex_default_value, 0);
+	zend_string *property_originalIndex_name = zend_string_init("originalIndex", sizeof("originalIndex") - 1, 1);
+	zend_declare_typed_property(class_entry, property_originalIndex_name, &property_originalIndex_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_originalIndex_name);
+
+	return class_entry;
+}

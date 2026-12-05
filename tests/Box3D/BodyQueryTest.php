@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_body_query.c, BodyQueryTest.
+// Box3D main test/test_body_query.c, BodyQueryTest.
 
 /** @return array{0: b3WorldId, 1: b3BodyId} */
 function createQueryWorld(): array

@@ -32,7 +32,7 @@ function refusalPlayer(): b3RecPlayer
     $data = b3Recording_GetData($recording);
     b3DestroyRecording($recording);
 
-    return b3RecPlayer_Create($data, strlen($data), 0);
+    return b3CreatePlayer($data, strlen($data), 0);
 }
 
 it('refuses an id whose index is past its world (box3d-id-live)', function (): void {
@@ -117,42 +117,13 @@ it('refuses to destroy a hull borrowed from a shape (box3d-destroy-borrowed)', f
     b3DestroyHull($hull);
 });
 
-it('refuses to convert a borrowed compound to bytes (box3d-compound-bytes-borrowed)', function (): void {
+it('refuses to destroy a compound borrowed from a shape (box3d-destroy-borrowed)', function (): void {
     $world = b3CreateWorld(b3DefaultWorldDef());
-    $recording = b3CreateRecording(1 << 16);
-    b3World_StartRecording($world, $recording);
     $compound = b3CreateCompound(new b3CompoundDef(spheres: [new b3CompoundSphereDef(new b3Sphere(v3(0.0, 0.0, 0.0), 1.0))], sphereCount: 1));
-    b3CreateCompoundShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), $compound);
-    b3World_Step($world, 1.0 / 60.0, 4);
-    b3World_StopRecording($world);
+    $shape = b3CreateBakedCompoundShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), $compound);
+
+    expect(fn () => b3DestroyCompound(b3Shape_GetCompound($shape)))->toThrow(Error::class, 'b3CompoundData is still used by a live shape');
     b3DestroyWorld($world);
-
-    $data = b3Recording_GetData($recording);
-    $player = b3RecPlayer_Create($data, strlen($data), 0);
-    $borrowed = null;
-    b3RecPlayer_SetDebugShapeCallbacks($player, function (b3DebugShape $shape, mixed $context) use (&$borrowed): int {
-        $borrowed ??= $shape->compound;
-
-        return 1;
-    }, fn (mixed $userShape, mixed $context) => null, null);
-    b3RecPlayer_StepFrame($player);
-    $draw = b3DefaultDebugDraw();
-    $draw->drawShapes = true;
-    $draw->drawingBounds = new b3AABB(v3(-100.0, -100.0, -100.0), v3(100.0, 100.0, 100.0));
-    b3World_Draw(b3RecPlayer_GetWorldId($player), $draw, B3_DEFAULT_MASK_BITS);
-
-    expect($borrowed)->toBeInstanceOf(b3CompoundData::class)
-        ->and(fn () => b3ConvertCompoundToBytes($borrowed))->toThrow(Error::class, 'b3CompoundData belongs to the data it was read from');
-    b3RecPlayer_Destroy($player);
-    b3DestroyRecording($recording);
-    b3DestroyCompound($compound);
-});
-
-it('refuses a write to a compound\'s tree (box3d-tree-borrowed)', function (): void {
-    $compound = b3CreateCompound(new b3CompoundDef(spheres: [new b3CompoundSphereDef(new b3Sphere(v3(0.0, 0.0, 0.0), 1.0))], sphereCount: 1));
-
-    expect(fn () => b3DynamicTree_CreateProxy($compound->tree, new b3AABB(v3(0.0, 0.0, 0.0), v3(1.0, 1.0, 1.0)), 1, 1))
-        ->toThrow(Error::class, 'b3DynamicTree belongs to the data it was read from');
     b3DestroyCompound($compound);
 });
 
@@ -165,20 +136,16 @@ it('refuses a byte count past its string', function (Closure $call, string $mess
     expect($call)->toThrow(ValueError::class, $message);
 })->with([
     'box3d-compound-bytes-length' => [
-        fn () => b3ConvertBytesToCompound(str_repeat("\0", 8), 9),
-        'b3ConvertBytesToCompound(): Argument #2 ($byteCount) must be between the size of b3CompoundData and the length of argument #1 ($bytes)',
+        fn () => b3ValidateCompound(str_repeat("\0", 8), 9),
+        'b3ValidateCompound(): Argument #2 ($byteCount) must be between 0 and the length of argument #1 ($bytes)',
     ],
     'box3d-hash-length' => [
         fn () => b3Hash(0, 'ab', 3),
         'b3Hash(): Argument #3 ($count) must be between 0 and the length of argument #2 ($data)',
     ],
     'box3d-replay-length' => [
-        fn () => b3RecPlayer_Create('ab', 3, 0),
-        'b3RecPlayer_Create(): Argument #2 ($size) must be between 0 and the length of argument #1 ($data)',
-    ],
-    'box3d-write-file-length' => [
-        fn () => b3WriteBinaryFile('ab', 3, sys_get_temp_dir().'/box3d-refusal-'.getmypid().'.bin'),
-        'b3WriteBinaryFile(): Argument #2 ($size) must not be greater than the length of argument #1 ($data)',
+        fn () => b3CreatePlayer('ab', 3, 0),
+        'b3CreatePlayer(): Argument #2 ($size) must be between 0 and the length of argument #1 ($data)',
     ],
 ]);
 
@@ -188,7 +155,7 @@ it('refuses a call that changes the world a player replays into', function (Clos
 
     expect(fn () => $call($replayed))->toThrow(Error::class, 'the world belongs to a b3RecPlayer')
         ->and(b3RecPlayer_StepFrame($player))->toBeBool();
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
 })->with([
     'box3d-destroy-player-world' => [fn (b3WorldId $world) => b3DestroyWorld($world)],
     'box3d-callback-player-world' => [fn (b3WorldId $world) => b3World_SetCustomFilterCallback($world, fn () => true, null)],

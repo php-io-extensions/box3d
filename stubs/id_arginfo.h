@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5005b360da1a175e2f9c039daf5814b4fff8ca6d */
+ * Stub hash: 23ca33a23342e3e06386b190d9e18bedda35616b */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_nullWorldId, 0, 0, b3WorldId, 0)
 ZEND_END_ARG_INFO()
@@ -14,17 +14,6 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_nullJointId, 0, 0, b3JointId, 
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_nullContactId, 0, 0, b3ContactId, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_B3_IS_NULL, 0, 1, _IS_BOOL, 0)
-	ZEND_ARG_OBJ_TYPE_MASK(0, id, b3WorldId|b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
-ZEND_END_ARG_INFO()
-
-#define arginfo_B3_IS_NON_NULL arginfo_B3_IS_NULL
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_B3_ID_EQUALS, 0, 2, _IS_BOOL, 0)
-	ZEND_ARG_OBJ_TYPE_MASK(0, id1, b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
-	ZEND_ARG_OBJ_TYPE_MASK(0, id2, b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3StoreWorldId, 0, 1, IS_LONG, 0)
@@ -57,6 +46,17 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3LoadJointId, 0, 1, b3JointId, 0)
 	ZEND_ARG_TYPE_INFO(0, x, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_B3_IS_NULL, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, id, b3WorldId|b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
+ZEND_END_ARG_INFO()
+
+#define arginfo_B3_IS_NON_NULL arginfo_B3_IS_NULL
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_B3_ID_EQUALS, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, id1, b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
+	ZEND_ARG_OBJ_TYPE_MASK(0, id2, b3BodyId|b3ShapeId|b3JointId|b3ContactId, 0, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3StoreContactId, 0, 2, IS_VOID, 0)
@@ -95,9 +95,6 @@ ZEND_FUNCTION(b3_nullBodyId);
 ZEND_FUNCTION(b3_nullShapeId);
 ZEND_FUNCTION(b3_nullJointId);
 ZEND_FUNCTION(b3_nullContactId);
-ZEND_FUNCTION(B3_IS_NULL);
-ZEND_FUNCTION(B3_IS_NON_NULL);
-ZEND_FUNCTION(B3_ID_EQUALS);
 ZEND_FUNCTION(b3StoreWorldId);
 ZEND_FUNCTION(b3LoadWorldId);
 ZEND_FUNCTION(b3StoreBodyId);
@@ -106,6 +103,9 @@ ZEND_FUNCTION(b3StoreShapeId);
 ZEND_FUNCTION(b3LoadShapeId);
 ZEND_FUNCTION(b3StoreJointId);
 ZEND_FUNCTION(b3LoadJointId);
+ZEND_FUNCTION(B3_IS_NULL);
+ZEND_FUNCTION(B3_IS_NON_NULL);
+ZEND_FUNCTION(B3_ID_EQUALS);
 ZEND_FUNCTION(b3StoreContactId);
 ZEND_FUNCTION(b3LoadContactId);
 ZEND_METHOD(b3WorldId, __construct);
@@ -120,9 +120,6 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3_nullShapeId, arginfo_b3_nullShapeId)
 	ZEND_FE(b3_nullJointId, arginfo_b3_nullJointId)
 	ZEND_FE(b3_nullContactId, arginfo_b3_nullContactId)
-	ZEND_FE(B3_IS_NULL, arginfo_B3_IS_NULL)
-	ZEND_FE(B3_IS_NON_NULL, arginfo_B3_IS_NON_NULL)
-	ZEND_FE(B3_ID_EQUALS, arginfo_B3_ID_EQUALS)
 	ZEND_FE(b3StoreWorldId, arginfo_b3StoreWorldId)
 	ZEND_FE(b3LoadWorldId, arginfo_b3LoadWorldId)
 	ZEND_FE(b3StoreBodyId, arginfo_b3StoreBodyId)
@@ -131,6 +128,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3LoadShapeId, arginfo_b3LoadShapeId)
 	ZEND_FE(b3StoreJointId, arginfo_b3StoreJointId)
 	ZEND_FE(b3LoadJointId, arginfo_b3LoadJointId)
+	ZEND_FE(B3_IS_NULL, arginfo_B3_IS_NULL)
+	ZEND_FE(B3_IS_NON_NULL, arginfo_B3_IS_NON_NULL)
+	ZEND_FE(B3_ID_EQUALS, arginfo_B3_ID_EQUALS)
 	ZEND_FE(b3StoreContactId, arginfo_b3StoreContactId)
 	ZEND_FE(b3LoadContactId, arginfo_b3LoadContactId)
 	ZEND_FE_END

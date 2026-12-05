@@ -54,7 +54,7 @@ it('records a world, saves it to a file, loads it back, and validates the replay
 
 it('replays a recording frame by frame, seeks, restarts, and reports where it is', function (): void {
     $bytes = box3d_recorded_with_queries();
-    $player = b3RecPlayer_Create($bytes, strlen($bytes), 0);
+    $player = b3CreatePlayer($bytes, strlen($bytes), 0);
     $info = b3RecPlayer_GetInfo($player);
 
     $frames = 0;
@@ -78,12 +78,12 @@ it('replays a recording frame by frame, seeks, restarts, and reports where it is
 
     expect($sought)->toBe(5)
         ->and(b3RecPlayer_GetFrame($player))->toBe(0);
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
 });
 
 it('sets the player workers and keyframe policy and reads them back', function (): void {
     $bytes = box3d_recorded_with_queries();
-    $player = b3RecPlayer_Create($bytes, strlen($bytes), 0);
+    $player = b3CreatePlayer($bytes, strlen($bytes), 0);
 
     b3RecPlayer_SetWorkerCount($player, 2);
     b3RecPlayer_SetKeyframePolicy($player, 1 << 20, 4);
@@ -94,12 +94,12 @@ it('sets the player workers and keyframe policy and reads them back', function (
         ->and(b3RecPlayer_GetKeyframeMinInterval($player))->toBe(4)
         ->and(b3RecPlayer_GetKeyframeInterval($player))->toBeGreaterThanOrEqual(4)
         ->and(b3RecPlayer_GetKeyframeBytes($player))->toBeGreaterThan(0);
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
 });
 
 it('reads and draws the world queries recorded in a frame', function (): void {
     $bytes = box3d_recorded_with_queries();
-    $player = b3RecPlayer_Create($bytes, strlen($bytes), 0);
+    $player = b3CreatePlayer($bytes, strlen($bytes), 0);
     // Box3D files a query under the step after it: the cast after the first step belongs to frame 2.
     b3RecPlayer_StepFrame($player);
     b3RecPlayer_StepFrame($player);
@@ -123,5 +123,5 @@ it('reads and draws the world queries recorded in a frame', function (): void {
         ->and($query->hitCount)->toBe(1)
         ->and($hit)->toBeInstanceOf(b3RecQueryHit::class)
         ->and($drawn)->toBeGreaterThan(0);
-    b3RecPlayer_Destroy($player);
+    b3DestroyPlayer($player);
 });

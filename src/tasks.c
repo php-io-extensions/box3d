@@ -128,12 +128,12 @@ void box3d_pool_stop(box3d_world_ctx *ctx)
 	ctx->worker_count = 0;
 }
 
-void *box3d_enqueue_task(b3TaskCallback *task, void *task_context, void *user_context, const char *task_name)
+void *box3d_enqueue_task(b3TaskCallback *task, void *task_context, void *user_context, b3TaskType task_type)
 {
 	box3d_world_ctx *ctx = user_context;
 	box3d_task *queued = calloc(1, sizeof(*queued));
 
-	(void) task_name;
+	(void) task_type;
 	if (queued == NULL) {
 		/* No memory for the task: run it here, and Box3D skips finishTask for a NULL handle. */
 		task(task_context);

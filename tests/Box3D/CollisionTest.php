@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_collision.c, CollisionTest. TestRayAABBIntersection calls
+// Box3D main test/test_collision.c, CollisionTest. TestRayAABBIntersection calls
 // b3RayCastAABB from the private src/aabb.h and has no public equivalent. The BOX3D_DOUBLE_PRECISION
 // blocks are left out with that macro, which this build does not define.
 

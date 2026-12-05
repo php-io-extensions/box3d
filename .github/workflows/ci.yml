@@ -28,7 +28,7 @@ jobs:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
       - name: Build
-        # Box3D 0.1.0 is vendored under lib/box3d/ and compiled into the module.
+        # Box3D is vendored under lib/box3d/ (nightly: upstream main) and compiled into the module.
         run: |
           phpize
           ./configure --enable-box3d

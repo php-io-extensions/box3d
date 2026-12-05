@@ -314,8 +314,7 @@ zend_result box3d_check_min(int64_t value, int64_t min, uint32_t argn)
 
 zend_result box3d_check_proxy(const b3DynamicTree *tree, int32_t proxy_id, uint32_t argn)
 {
-	const uint16_t live = b3_allocatedNode | b3_leafNode;
-	if (!BOX3D_PROBE_OFF("box3d-tree-proxy") && (proxy_id < 0 || proxy_id >= tree->nodeCapacity || (tree->nodes[proxy_id].flags & live) != live)) {
+	if (!BOX3D_PROBE_OFF("box3d-tree-proxy") && (proxy_id < 0 || proxy_id >= tree->proxyCapacity || tree->proxies[proxy_id].node == B3_NULL_INDEX)) {
 		zend_argument_value_error(argn, "is not a proxy of the tree"); /* binding:box3d-tree-proxy */
 		return FAILURE;
 	}

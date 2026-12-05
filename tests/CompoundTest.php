@@ -57,34 +57,16 @@ it('queries the children of a compound in a box', function (): void {
     b3DestroyCompound($compound);
 });
 
-it('converts a compound to bytes and back into a compound that holds the same children', function (): void {
+it('hands a baked compound back from its shape and refuses to destroy it while the shape holds it', function (): void {
+    $world = world();
     $compound = box3d_compound();
-    $count = $compound->sphereCount;
+    $shape = b3CreateBakedCompoundShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), $compound);
+    $held = b3Shape_GetCompound($shape);
 
-    $bytes = b3ConvertCompoundToBytes($compound);
-    $restored = b3ConvertBytesToCompound($bytes, strlen($bytes));
-
-    expect(strlen($bytes))->toBe($restored->byteCount)
-        ->and($restored->sphereCount)->toBe($count)
-        ->and(b3GetCompoundSphere($restored, 0)->sphere->center->x)->toBe(-3.0);
-    b3DestroyCompound($restored);
-});
-
-it('queries the tree a compound holds and refuses a change to it', function (): void {
-    $compound = box3d_compound();
-    $tree = $compound->tree;
-    $box = new b3AABB(new b3Vec3(-10.0, -10.0, -10.0), new b3Vec3(10.0, 10.0, 10.0));
-
-    $hits = 0;
-    b3DynamicTree_Query($tree, $box, -1, false, function (int $proxyId, int $userData, mixed $context) use (&$hits): bool {
-        $hits++;
-
-        return true;
-    }, null);
-
-    expect($hits)->toBe(4)
-        ->and($tree->proxyCount)->toBe(4)
-        ->and(fn () => b3DynamicTree_CreateProxy($tree, $box, 1, 1))
-        ->toThrow(Error::class, 'b3DynamicTree belongs to the data it was read from');
+    expect($held)->toBeInstanceOf(b3CompoundData::class)
+        ->and($held->sphereCount)->toBe($compound->sphereCount)
+        ->and($held)->toBe($compound)
+        ->and(fn () => b3DestroyCompound($held))->toThrow(Error::class, 'b3CompoundData is still used by a live shape');
+    b3DestroyWorld($world);
     b3DestroyCompound($compound);
 });

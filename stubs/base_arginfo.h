@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 35a5df7bb578d18d83d30b9c50a2dc1de8c92cbc */
+ * Stub hash: 992904259e87afb5fe2e9f194cecf49074690c4f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetByteCount, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -19,6 +19,10 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3IsDoublePrecision, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_b3GetMaxManifoldPoints arginfo_b3GetByteCount
+
+#define arginfo_b3IsAVX2Available arginfo_b3IsDoublePrecision
 
 #define arginfo_b3GetTicks arginfo_b3GetByteCount
 
@@ -43,18 +47,6 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Hash, 0, 3, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3WriteBinaryFile, 0, 3, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, fileName, IS_STRING, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3ReadBinaryFile, 0, 3, IS_STRING, 1)
-	ZEND_ARG_TYPE_INFO(0, prefix, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(0, fileName, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(1, memSize, IS_LONG, 0)
-ZEND_END_ARG_INFO()
-
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3Version___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, major, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, minor, IS_LONG, 0, "0")
@@ -66,14 +58,14 @@ ZEND_FUNCTION(b3InternalAssert);
 ZEND_FUNCTION(b3SetLogFcn);
 ZEND_FUNCTION(b3GetVersion);
 ZEND_FUNCTION(b3IsDoublePrecision);
+ZEND_FUNCTION(b3GetMaxManifoldPoints);
+ZEND_FUNCTION(b3IsAVX2Available);
 ZEND_FUNCTION(b3GetTicks);
 ZEND_FUNCTION(b3GetMilliseconds);
 ZEND_FUNCTION(b3GetMillisecondsAndReset);
 ZEND_FUNCTION(b3Yield);
 ZEND_FUNCTION(b3Sleep);
 ZEND_FUNCTION(b3Hash);
-ZEND_FUNCTION(b3WriteBinaryFile);
-ZEND_FUNCTION(b3ReadBinaryFile);
 ZEND_METHOD(b3Version, __construct);
 
 static const zend_function_entry ext_functions[] = {
@@ -82,14 +74,14 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3SetLogFcn, arginfo_b3SetLogFcn)
 	ZEND_FE(b3GetVersion, arginfo_b3GetVersion)
 	ZEND_FE(b3IsDoublePrecision, arginfo_b3IsDoublePrecision)
+	ZEND_FE(b3GetMaxManifoldPoints, arginfo_b3GetMaxManifoldPoints)
+	ZEND_FE(b3IsAVX2Available, arginfo_b3IsAVX2Available)
 	ZEND_FE(b3GetTicks, arginfo_b3GetTicks)
 	ZEND_FE(b3GetMilliseconds, arginfo_b3GetMilliseconds)
 	ZEND_FE(b3GetMillisecondsAndReset, arginfo_b3GetMillisecondsAndReset)
 	ZEND_FE(b3Yield, arginfo_b3Yield)
 	ZEND_FE(b3Sleep, arginfo_b3Sleep)
 	ZEND_FE(b3Hash, arginfo_b3Hash)
-	ZEND_FE(b3WriteBinaryFile, arginfo_b3WriteBinaryFile)
-	ZEND_FE(b3ReadBinaryFile, arginfo_b3ReadBinaryFile)
 	ZEND_FE_END
 };
 

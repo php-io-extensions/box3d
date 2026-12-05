@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/shared/benchmarks.c, CreateJunkyard and StepJunkyard, as a release build
+// Box3D main shared/benchmarks.c, CreateJunkyard and StepJunkyard, as a release build
 // (NDEBUG, BENCHMARK_DEBUG 0) compiles them. StepJunkyard moves the pusher and does not step the world.
 
 final class JunkyardData

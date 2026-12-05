@@ -10,6 +10,8 @@
 #include "gen_convert.h"
 #include "handles.h"
 
+#include "zend_closures.h"
+
 #include <string.h>
 
 /* b3MeshNode.data: the union's 32 bits as one int. */
@@ -75,10 +77,13 @@ zend_result box3d_b3ChildShape_from_zval(zval *zv, b3ChildShape *s, box3d_frame 
 	memset(s, 0, sizeof(*s));
 	if (box3d_prop_i32(o, ZEND_STRL("type"), &type) == FAILURE
 		|| box3d_prop_struct(o, ZEND_STRL("transform"), box3d_from_slot_b3Transform, &s->transform, frame) == FAILURE
-		|| box3d_prop_array(o, ZEND_STRL("materialIndices"), B3_MAX_COMPOUND_MESH_MATERIALS, s->materialIndices, sizeof(int), box3d_from_slot_i32, frame) == FAILURE) {
+		|| box3d_prop_i32(o, ZEND_STRL("materialCount"), &s->materialCount) == FAILURE) {
 		return FAILURE;
 	}
 	s->type = (b3ShapeType) type;
+	if (box3d_prop_list(o, ZEND_STRL("materialIndices"), s->materialCount, (void **) &s->materialIndices, sizeof(uint16_t), box3d_from_slot_u16, frame) == FAILURE) {
+		return FAILURE;
+	}
 	switch (s->type) {
 		case b3_capsuleShape:
 			return box3d_prop_struct(o, ZEND_STRL("capsule"), box3d_from_slot_b3Capsule, &s->capsule, frame);
@@ -121,7 +126,7 @@ zend_result box3d_b3ChildShape_to_zval(const b3ChildShape *s, zval *zv)
 		result = box3d_put_struct(o, ZEND_STRL("transform"), box3d_to_slot_b3Transform, &s->transform);
 	}
 	if (result == SUCCESS) {
-		result = box3d_put_list(o, ZEND_STRL("materialIndices"), B3_MAX_COMPOUND_MESH_MATERIALS, s->materialIndices, sizeof(int), box3d_to_slot_i32);
+		result = box3d_put_list(o, ZEND_STRL("materialIndices"), s->materialIndices == NULL ? 0 : s->materialCount, s->materialIndices, sizeof(uint16_t), box3d_to_slot_u16);
 	}
 	if (result == FAILURE) {
 		zval_ptr_dtor(zv);
@@ -129,6 +134,7 @@ zend_result box3d_b3ChildShape_to_zval(const b3ChildShape *s, zval *zv)
 		return FAILURE;
 	}
 	box3d_put_i32(o, ZEND_STRL("type"), (int32_t) s->type);
+	box3d_put_i32(o, ZEND_STRL("materialCount"), s->materialCount);
 	return SUCCESS;
 }
 
@@ -243,5 +249,86 @@ zend_result box3d_b3Mesh_to_zval_for_shape(const b3Mesh *mesh, b3ShapeId shape, 
 	}
 	zend_update_property(box3d_ce_b3Mesh, Z_OBJ_P(zv), ZEND_STRL("data"), &data);
 	zval_ptr_dtor(&data);
+	return SUCCESS;
+}
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_box3d_task_invoke, 0, 0, 1)
+	ZEND_ARG_INFO(0, context)
+ZEND_END_ARG_INFO()
+
+static ZEND_FUNCTION(box3d_task_invoke)
+{
+	zval *context;
+	b3TaskCallback *fcn;
+	void *ctx = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_ZVAL(context)
+	ZEND_PARSE_PARAMETERS_END();
+
+	fcn = (b3TaskCallback *) execute_data->func->internal_function.reserved[0];
+	if (Z_TYPE_P(context) == IS_LONG) {
+		ctx = (void *) (uintptr_t) Z_LVAL_P(context);
+	}
+	if (fcn != NULL) {
+		fcn(ctx);
+	}
+}
+
+static zend_function box3d_task_invoke_fn;
+static bool box3d_task_invoke_ready = false;
+
+static void box3d_task_invoke_init(void)
+{
+	if (box3d_task_invoke_ready) {
+		return;
+	}
+	memset(&box3d_task_invoke_fn, 0, sizeof(box3d_task_invoke_fn));
+	box3d_task_invoke_fn.type = ZEND_INTERNAL_FUNCTION;
+	box3d_task_invoke_fn.common.fn_flags = ZEND_ACC_CLOSURE | ZEND_ACC_PUBLIC;
+	box3d_task_invoke_fn.common.function_name = zend_string_init_interned("b3TaskCallback", sizeof("b3TaskCallback") - 1, 1);
+	box3d_task_invoke_fn.common.num_args = 1;
+	box3d_task_invoke_fn.common.required_num_args = 1;
+	box3d_task_invoke_fn.internal_function.arg_info = (zend_internal_arg_info *) arginfo_box3d_task_invoke;
+	box3d_task_invoke_fn.internal_function.handler = ZEND_FN(box3d_task_invoke);
+	box3d_task_invoke_ready = true;
+}
+
+zend_result box3d_b3Task_from_zval(zval *zv, b3Task *s, box3d_frame *frame)
+{
+	zend_object *o;
+	int32_t type;
+
+	if (box3d_expect(zv, box3d_ce_b3Task) == FAILURE) {
+		return FAILURE;
+	}
+	o = Z_OBJ_P(zv);
+	memset(s, 0, sizeof(*s));
+	(void) frame;
+	if (box3d_prop_userdata(o, ZEND_STRL("context"), &s->context) == FAILURE
+		|| box3d_prop_i32(o, ZEND_STRL("type"), &type) == FAILURE
+		|| box3d_prop_bool(o, ZEND_STRL("deferred"), &s->deferred) == FAILURE) {
+		return FAILURE;
+	}
+	s->type = (b3TaskType) type;
+	s->fcn = NULL;
+	return SUCCESS;
+}
+
+zend_result box3d_b3Task_to_zval(const b3Task *s, zval *zv)
+{
+	zend_object *o;
+	zval closure;
+
+	object_init_ex(zv, box3d_ce_b3Task);
+	o = Z_OBJ_P(zv);
+	box3d_task_invoke_init();
+	box3d_task_invoke_fn.internal_function.reserved[0] = (void *) s->fcn;
+	zend_create_closure(&closure, &box3d_task_invoke_fn, NULL, NULL, NULL);
+	zend_update_property(o->ce, o, ZEND_STRL("fcn"), &closure);
+	zval_ptr_dtor(&closure);
+	box3d_put_userdata(o, ZEND_STRL("context"), s->context);
+	box3d_put_i32(o, ZEND_STRL("type"), (int) s->type);
+	box3d_put_bool(o, ZEND_STRL("deferred"), s->deferred);
 	return SUCCESS;
 }

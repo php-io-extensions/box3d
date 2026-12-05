@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/shared/utils.h: the XorShift32 generator Box3D's samples and tests use in place of
+// Box3D main shared/utils.h: the XorShift32 generator Box3D's samples and tests use in place of
 // rand(), for the same sequence on every platform. Float steps round with f32() as C's float does.
 
 const RAND_LIMIT = 32767;

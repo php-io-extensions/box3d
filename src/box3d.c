@@ -1,6 +1,6 @@
 /*
- * box3d: 1:1 bindings of Box3D 0.1.0. The library is compiled into this
- * extension. Function, struct, and constant names stay the C names.
+ * box3d: 1:1 bindings of Box3D (nightly, upstream main). The library is compiled
+ * into this extension. Function, struct, and constant names stay the C names.
  */
 
 #ifdef HAVE_CONFIG_H

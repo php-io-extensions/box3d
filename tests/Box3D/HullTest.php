@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_hull.c, HullTest.
+// Box3D main test/test_hull.c, HullTest.
 
 /** @return list<b3Vec3> */
 function hullCubeCorners(): array

@@ -4,11 +4,11 @@ okf_version: "0.2"
 
 # ext-box3d
 
-1:1 PHP bindings of Box3D v0.1.0 (vendored, unchanged). Version 0.11.0. Linux, macOS. PHP 8.4 NTS + ZTS.
+1:1 PHP bindings of Box3D main (vendored, unchanged; `b3GetVersion()` 0.2.0). Version 0.11.0. Linux, macOS. PHP 8.4 NTS + ZTS. `0.11.x-nightly` follows upstream main.
 
 # API
 
-* [Bindings](api/bindings.md) — 715 functions, 110 classes, 247 constants by header (695 / 697 of the headers); translations.
+* [Bindings](api/bindings.md) — 794 functions, 119 classes, 278 constants by header (774 / 776 of the headers); translations.
 
 # Architecture
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/shared/stability.c, CreateMeshDrop: thin boxes thrown onto a wave mesh.
+// Box3D main shared/stability.c, CreateMeshDrop: thin boxes thrown onto a wave mesh.
 
 require_once __DIR__.'/utils.php';
 

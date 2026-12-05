@@ -142,7 +142,7 @@ void box3d_world_table_unlock(void);
 /* workers is 2..B3_MAX_WORKERS. FAILURE joins any thread that started. */
 zend_result box3d_pool_start(box3d_world_ctx *ctx, int workers);
 void box3d_pool_stop(box3d_world_ctx *ctx);
-void *box3d_enqueue_task(b3TaskCallback *task, void *task_context, void *user_context, const char *task_name);
+void *box3d_enqueue_task(b3TaskCallback *task, void *task_context, void *user_context, b3TaskType task_type);
 void box3d_finish_task(void *user_task, void *user_context);
 void box3d_pool_assert_throw(box3d_world_ctx *ctx);
 void box3d_atfork_install(void);

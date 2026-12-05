@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_world.c, WorldTest. Box3D's user data is a pointer; ext-box3d carries
+// Box3D main test/test_world.c, WorldTest. Box3D's user data is a pointer; ext-box3d carries
 // it as an int. Where Box3D compares hull pointers, the port compares handle objects: every shape
 // holding one copy of hull data hands back the same object.
 
@@ -420,7 +420,7 @@ it('TestCompoundHitEvents', function (): void {
         $bodyDef = b3DefaultBodyDef();
         $bodyDef->type = b3_staticBody;
         $compoundBodyId = b3CreateBody($worldId, $bodyDef);
-        b3CreateCompoundShape($compoundBodyId, b3DefaultShapeDef(), $compound);
+        b3CreateBakedCompoundShape($compoundBodyId, b3DefaultShapeDef(), $compound);
 
         // Sphere driven straight down onto the chosen child.
         $bodyDef = b3DefaultBodyDef();
@@ -517,7 +517,7 @@ it('SetBulletDriftTest', function (): void {
         b3Body_SetBullet($bodyId, ! $created);
         expect(b3Body_IsBullet($bodyId))->toBe(! $created);
 
-        b3Body_SetMotionLocks($bodyId, new b3MotionLocks(linearX: true));
+        b3Body_SetFixedRotation($bodyId, true);
         expect(b3Body_IsBullet($bodyId))->toBe(! $created);
     }
 

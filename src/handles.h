@@ -72,6 +72,9 @@ zend_object *box3d_handle_find(int kind, const void *ptr);
 /* A new borrowed handle for ptr that lives inside parent's data. */
 void box3d_handle_borrow_parent(int kind, void *ptr, zend_object *parent, zval *out);
 
+/* A borrowed handle for a compound that lives inside a PHP string of serialized bytes. */
+void box3d_handle_borrow_bytes(int kind, void *ptr, zend_string *bytes, zval *out);
+
 /*
  * The handle for ptr that shape holds. Shapes in a world share one copy of identical data, so every
  * shape holding ptr hands back the same object, which answers while any of them still holds ptr.

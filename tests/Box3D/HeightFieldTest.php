@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_height_field.c, HeightFieldTest. HeightFieldTriangleIndex, HeightFieldWinding,
+// Box3D main test/test_height_field.c, HeightFieldTest. HeightFieldTriangleIndex, HeightFieldWinding,
 // ShapeCastBruteForce and RayCastBruteForce are not here: they call b3GetHeightFieldTriangle, and the ray
 // cast b3IntersectRayTriangle, which Box3D declares only in its private shape.h and simd.h.
 
@@ -21,7 +21,7 @@ it('HeightFieldCreate', function (): void {
 
     expect($field->rowCount)->toBe(4)
         ->and($field->columnCount)->toBe(4)
-        ->and($field->clockwise)->toBeFalse()
+        ->and($field->clockwise)->toBe(0)
         ->and($field->version)->toBe(B3_HEIGHT_FIELD_VERSION)
         ->and(abs($field->aabb->lowerBound->x))->toBeLessThanOrEqual(FLT_EPSILON)
         ->and(abs($field->aabb->lowerBound->y))->toBeLessThanOrEqual(FLT_EPSILON)
@@ -69,7 +69,7 @@ it('FileRoundtrip', function (): void {
     expect($loaded)->not->toBeNull()
         ->and($loaded->rowCount)->toBe($def->countZ)
         ->and($loaded->columnCount)->toBe($def->countX)
-        ->and($loaded->clockwise)->toBe($def->clockwiseWinding)
+        ->and($loaded->clockwise)->toBe($def->clockwiseWinding ? 1 : 0)
         ->and(abs($loaded->scale->x - $def->scale->x))->toBeLessThanOrEqual(FLT_EPSILON)
         ->and(abs($loaded->scale->y - $def->scale->y))->toBeLessThanOrEqual(FLT_EPSILON)
         ->and(abs($loaded->scale->z - $def->scale->z))->toBeLessThanOrEqual(FLT_EPSILON)

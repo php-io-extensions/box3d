@@ -129,16 +129,17 @@ it('writes a manifold point for every colliding pair', function (string $label, 
     ['capsules', fn (b3LocalManifold $m) => b3CollideCapsules($m, 4, new b3Capsule(v3(-1.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), 0.5), new b3Capsule(v3(-1.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), 0.5), at(0.0, 0.75))],
     ['hull and capsule', fn (b3LocalManifold $m) => b3CollideHullAndCapsule($m, 4, b3MakeCubeHull(0.5), new b3Capsule(v3(-0.25, 0.0, 0.0), v3(0.25, 0.0, 0.0), 0.5), at(0.0, 0.75), b3_emptyDistanceCache())],
     ['hulls', fn (b3LocalManifold $m) => b3CollideHulls($m, 4, b3MakeCubeHull(0.5), b3MakeCubeHull(0.5), at(0.0, 0.95), new b3SATCache())],
-    ['capsule and triangle', fn (b3LocalManifold $m) => b3CollideCapsuleAndTriangle($m, 4, new b3Capsule(v3(-0.25, 0.25, 0.25), v3(0.25, 0.25, 0.25), 0.5), [v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0)], b3_emptyDistanceCache())],
-    ['hull and triangle', fn (b3LocalManifold $m) => b3CollideHullAndTriangle($m, 4, b3MakeOffsetBoxHull(0.5, 0.5, 0.5, v3(0.0, 0.45, 0.0)), v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0), 0, new b3SATCache())],
-    ['sphere and triangle', fn (b3LocalManifold $m) => b3CollideSphereAndTriangle($m, 4, new b3Sphere(v3(0.0, 0.25, 0.0), 0.5), [v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0)])],
+    ['triangle and capsule', fn (b3LocalManifold $m) => b3CollideTriangleAndCapsule($m, 4, [v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0)], new b3Capsule(v3(-0.25, 0.25, 0.25), v3(0.25, 0.25, 0.25), 0.5), b3_emptyDistanceCache())],
+    ['triangle and hull', fn (b3LocalManifold $m) => b3CollideTriangleAndHull($m, 4, v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0), b3MakeOffsetBoxHull(0.5, 0.5, 0.5, v3(0.0, 0.45, 0.0)), new b3SATCache(), false)],
+    ['triangle and sphere', fn (b3LocalManifold $m) => b3CollideTriangleAndSphere($m, 4, [v3(-1.0, 0.0, -1.0), v3(-1.0, 0.0, 2.0), v3(2.0, 0.0, -1.0)], new b3Sphere(v3(0.0, 0.25, 0.0), 0.5))],
 ]);
 
 it('solves a move against planes and clips a vector to them', function (): void {
     $floor = new b3CollisionPlane(new b3Plane(b3Vec3_axisY(), 0.0), PHP_FLOAT_MAX, 0.0, true);
 
-    $solved = b3SolvePlanes(v3(1.0, -1.0, 0.0), [$floor], 1);
-    $clipped = b3ClipVector(v3(1.0, -1.0, 0.0), [$floor], 1);
+    $planes = [$floor];
+    $solved = b3SolvePlanes(v3(1.0, -1.0, 0.0), $planes, 1);
+    $clipped = b3ClipVector(v3(1.0, -1.0, 0.0), $planes, 1);
 
     // Box3D adds its linear slop, 0.005 m, to each plane's separation.
     expect($solved->delta->y)->toEqualWithDelta(-0.005, 1e-5)

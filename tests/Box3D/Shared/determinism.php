@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/shared/determinism.c: falling ragdolls on a grid of meshes, hashed once every
+// Box3D main shared/determinism.c: falling ragdolls on a grid of meshes, hashed once every
 // body sleeps.
 
 require_once __DIR__.'/human.php';

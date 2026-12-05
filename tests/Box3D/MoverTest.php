@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_mover.c, MoverTest. b3CollideMoverAndSphere, Capsule and Hull are
+// Box3D main test/test_mover.c, MoverTest. b3CollideMoverAndSphere, Capsule and Hull are
 // internal; b3World_CollideMover runs the same collide for a shape on a static body at the origin,
 // and reports its planes only when there are any.
 

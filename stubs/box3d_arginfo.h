@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 55d765890ee6da2fa93d2a583dbf29c099d0f9a1 */
+ * Stub hash: f5758d76525dbb396ad2eb5881d29fc1292d0170 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateWorld, 0, 1, b3WorldId, 0)
 	ZEND_ARG_OBJ_INFO(0, def, b3WorldDef, 0)
@@ -22,6 +22,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_Step, 0, 3, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
 	ZEND_ARG_TYPE_INFO(0, timeStep, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, subStepCount, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3World_BeginStep, 0, 3, b3TaskBatch, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_TYPE_INFO(0, timeStep, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, subStepCount, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3World_ContinueStep, 0, 1, b3TaskBatch, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_Draw, 0, 3, IS_VOID, 0)
@@ -93,13 +103,21 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3World_CastShape, 0, 7, b3TreeSt
 	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_b3World_OverlapAABB_Static arginfo_b3World_OverlapAABB
+
+#define arginfo_b3World_OverlapShape_Static arginfo_b3World_OverlapShape
+
+#define arginfo_b3World_CastRay_Static arginfo_b3World_CastRay
+
+#define arginfo_b3World_CastShape_Static arginfo_b3World_CastShape
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_CastMover, 0, 7, IS_DOUBLE, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
 	ZEND_ARG_OBJ_INFO(0, origin, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, mover, b3Capsule, 0)
 	ZEND_ARG_OBJ_INFO(0, translation, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, filter, b3QueryFilter, 0)
-	ZEND_ARG_TYPE_INFO(0, fcn, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, fcn, IS_CALLABLE, 0)
 	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
@@ -134,13 +152,26 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_GetRestitutionThreshold,
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetRestitutionIterations, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_TYPE_INFO(0, iterations, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_GetRestitutionIterations, 0, 1, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3World_EnableRestitutionPropagation arginfo_b3World_EnableSleeping
+
+#define arginfo_b3World_IsRestitutionPropagationEnabled arginfo_b3World_IsSleepingEnabled
+
 #define arginfo_b3World_SetHitEventThreshold arginfo_b3World_SetRestitutionThreshold
 
 #define arginfo_b3World_GetHitEventThreshold arginfo_b3World_GetRestitutionThreshold
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetCustomFilterCallback, 0, 3, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
-	ZEND_ARG_TYPE_INFO(0, fcn, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, fcn, IS_CALLABLE, 0)
 	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
@@ -181,13 +212,20 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3World_GetMaximumLinearSpeed arginfo_b3World_GetRestitutionThreshold
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetIsotropicInertiaTolerance, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_TYPE_INFO(0, tolerance, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3World_GetIsotropicInertiaTolerance arginfo_b3World_GetRestitutionThreshold
+
 #define arginfo_b3World_EnableWarmStarting arginfo_b3World_EnableSleeping
 
 #define arginfo_b3World_IsWarmStartingEnabled arginfo_b3World_IsSleepingEnabled
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_GetAwakeBodyCount, 0, 1, IS_LONG, 0)
-	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_b3World_EnableSSE2Fallback arginfo_b3World_EnableSleeping
+
+#define arginfo_b3World_GetAwakeBodyCount arginfo_b3World_GetRestitutionIterations
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3World_GetProfile, 0, 1, b3Profile, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
@@ -206,11 +244,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetUserData, 0, 2, IS_VO
 	ZEND_ARG_TYPE_INFO(0, userData, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3World_GetUserData arginfo_b3World_GetAwakeBodyCount
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_GetUserData, 0, 1, IS_MIXED, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetFrictionCallback, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
-	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_b3World_SetRestitutionCallback arginfo_b3World_SetFrictionCallback
@@ -220,7 +260,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_SetWorkerCount, 0, 2, IS
 	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3World_GetWorkerCount arginfo_b3World_GetAwakeBodyCount
+#define arginfo_b3World_GetWorkerCount arginfo_b3World_GetRestitutionIterations
 
 #define arginfo_b3World_DumpMemoryStats arginfo_b3DestroyWorld
 
@@ -229,15 +269,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3World_DumpShapeBounds, 0, 2, I
 	ZEND_ARG_TYPE_INFO(0, type, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3World_RebuildStaticTree arginfo_b3DestroyWorld
-
 #define arginfo_b3World_EnableSpeculative arginfo_b3World_EnableSleeping
 
-#define arginfo_b3World_DumpAwake arginfo_b3DestroyWorld
-
-#define arginfo_b3World_Dump arginfo_b3DestroyWorld
-
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateRecording, 0, 1, b3Recording, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateRecording, 0, 1, b3Recording, 1)
 	ZEND_ARG_TYPE_INFO(0, byteCapacity, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
@@ -245,7 +279,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3DestroyRecording, 0, 1, IS_VOI
 	ZEND_ARG_OBJ_INFO(0, recording, b3Recording, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Recording_GetData, 0, 1, IS_STRING, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Recording_GetData, 0, 1, IS_STRING, 1)
 	ZEND_ARG_OBJ_INFO(0, recording, b3Recording, 0)
 ZEND_END_ARG_INFO()
 
@@ -275,13 +309,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3ValidateReplay, 0, 3, _IS_BOOL
 	ZEND_ARG_TYPE_INFO(0, workerCount, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3RecPlayer_Create, 0, 3, b3RecPlayer, 1)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreatePlayer, 0, 3, b3RecPlayer, 1)
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, workerCount, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RecPlayer_Destroy, 0, 1, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3DestroyPlayer, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, player, b3RecPlayer, 0)
 ZEND_END_ARG_INFO()
 
@@ -289,7 +323,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RecPlayer_StepFrame, 0, 1, _IS
 	ZEND_ARG_OBJ_INFO(0, player, b3RecPlayer, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3RecPlayer_Restart arginfo_b3RecPlayer_Destroy
+#define arginfo_b3RecPlayer_SubStepFrame arginfo_b3DestroyPlayer
+
+#define arginfo_b3RecPlayer_Restart arginfo_b3DestroyPlayer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RecPlayer_SeekFrame, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, player, b3RecPlayer, 0)
@@ -307,6 +343,8 @@ ZEND_END_ARG_INFO()
 #define arginfo_b3RecPlayer_GetFrameCount arginfo_b3RecPlayer_GetFrame
 
 #define arginfo_b3RecPlayer_IsAtEnd arginfo_b3RecPlayer_StepFrame
+
+#define arginfo_b3RecPlayer_IsAtPreStep arginfo_b3RecPlayer_StepFrame
 
 #define arginfo_b3RecPlayer_HasDiverged arginfo_b3RecPlayer_StepFrame
 
@@ -344,8 +382,8 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RecPlayer_SetDebugShapeCallbacks, 0, 4, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, player, b3RecPlayer, 0)
-	ZEND_ARG_TYPE_INFO(0, createDebugShape, IS_CALLABLE, 1)
-	ZEND_ARG_TYPE_INFO(0, destroyDebugShape, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, createDebugShape, IS_CALLABLE, 0)
+	ZEND_ARG_TYPE_INFO(0, destroyDebugShape, IS_CALLABLE, 0)
 	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
@@ -405,7 +443,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetUserData, 0, 2, IS_VOI
 	ZEND_ARG_TYPE_INFO(0, userData, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3Body_GetUserData arginfo_b3Body_GetType
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_GetUserData, 0, 1, IS_MIXED, 0)
+	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Body_GetPosition, 0, 1, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
@@ -516,9 +556,9 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3Body_GetWorldInverseRotationalInertia arginfo_b3Body_GetLocalRotationalInertia
 
-#define arginfo_b3Body_GetLocalCenterOfMass arginfo_b3Body_GetPosition
+#define arginfo_b3Body_GetLocalCenter arginfo_b3Body_GetPosition
 
-#define arginfo_b3Body_GetWorldCenterOfMass arginfo_b3Body_GetPosition
+#define arginfo_b3Body_GetWorldCenter arginfo_b3Body_GetPosition
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetMassData, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
@@ -575,36 +615,39 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3Body_GetSleepThreshold arginfo_b3Body_GetMass
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetSafetyFactor, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
+	ZEND_ARG_TYPE_INFO(0, safetyFactor, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3Body_GetSafetyFactor arginfo_b3Body_GetMass
+
 #define arginfo_b3Body_IsEnabled arginfo_b3Body_IsAwake
 
 #define arginfo_b3Body_Disable arginfo_b3DestroyBody
 
 #define arginfo_b3Body_Enable arginfo_b3DestroyBody
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetMotionLocks, 0, 2, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
-	ZEND_ARG_OBJ_INFO(0, locks, b3MotionLocks, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Body_GetMotionLocks, 0, 1, b3MotionLocks, 0)
-	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetBullet, 0, 2, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_SetFixedRotation, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
 	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_b3Body_IsFixedRotation arginfo_b3Body_IsAwake
+
+#define arginfo_b3Body_SetBullet arginfo_b3Body_SetFixedRotation
+
 #define arginfo_b3Body_IsBullet arginfo_b3Body_IsAwake
 
-#define arginfo_b3Body_EnableContactRecycling arginfo_b3Body_SetBullet
+#define arginfo_b3Body_AllowFastRotation arginfo_b3Body_SetFixedRotation
+
+#define arginfo_b3Body_IsFastRotationAllowed arginfo_b3Body_IsAwake
+
+#define arginfo_b3Body_EnableContactRecycling arginfo_b3Body_SetFixedRotation
 
 #define arginfo_b3Body_IsContactRecyclingEnabled arginfo_b3Body_IsAwake
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_EnableHitEvents, 0, 2, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
-	ZEND_ARG_TYPE_INFO(0, enableHitEvents, _IS_BOOL, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_b3Body_EnableHitEvents arginfo_b3Body_SetFixedRotation
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Body_GetWorld, 0, 1, b3WorldId, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
@@ -637,6 +680,12 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Body_ComputeAABB, 0, 1, b3AABB, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_b3Body_GetMinExtent arginfo_b3Body_GetMass
+
+#define arginfo_b3Body_GetMaxExtent arginfo_b3Body_GetPosition
+
+#define arginfo_b3Body_GetMaxExtentOrigin arginfo_b3Body_GetPosition
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_GetClosestPoint, 0, 3, IS_DOUBLE, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
@@ -682,6 +731,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Body_CollideMover, 0, 7, IS_LO
 	ZEND_ARG_OBJ_INFO(0, bodyTransform, b3Transform, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Body_TimeOfImpactMover, 0, 7, b3BodyTOIResult, 0)
+	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
+	ZEND_ARG_OBJ_INFO(0, origin, b3Vec3, 0)
+	ZEND_ARG_OBJ_INFO(0, mover, b3Capsule, 0)
+	ZEND_ARG_OBJ_INFO(0, moverTranslation, b3Vec3, 0)
+	ZEND_ARG_OBJ_INFO(0, filter, b3QueryFilter, 0)
+	ZEND_ARG_OBJ_INFO(0, bodyTransform1, b3Transform, 0)
+	ZEND_ARG_OBJ_INFO(0, bodyTransform2, b3Transform, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateSphereShape, 0, 3, b3ShapeId, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
 	ZEND_ARG_OBJ_INFO(0, def, b3ShapeDef, 0)
@@ -721,7 +780,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateHeightFieldShape, 0, 3, b
 	ZEND_ARG_OBJ_INFO(0, heightField, b3HeightFieldData, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateCompoundShape, 0, 3, b3ShapeId, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateBakedCompoundShape, 0, 3, b3ShapeId, 0)
 	ZEND_ARG_OBJ_INFO(0, bodyId, b3BodyId, 0)
 	ZEND_ARG_OBJ_INFO(0, def, b3ShapeDef, 0)
 	ZEND_ARG_OBJ_INFO(0, compound, b3CompoundData, 0)
@@ -752,12 +811,23 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_IsSensor, 0, 1, _IS_BOOL
 	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_SetName, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_GetName, 0, 1, IS_STRING, 1)
+	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_SetUserData, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
 	ZEND_ARG_TYPE_INFO(0, userData, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3Shape_GetUserData arginfo_b3Shape_GetType
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_GetUserData, 0, 1, IS_MIXED, 0)
+	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_SetDensity, 0, 3, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
@@ -857,6 +927,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Shape_GetMesh, 0, 1, b3Mesh, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Shape_GetHeightField, 0, 1, b3HeightFieldData, 1)
+	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Shape_GetCompound, 0, 1, b3CompoundData, 1)
 	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
 ZEND_END_ARG_INFO()
 
@@ -969,11 +1043,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Joint_SetUserData, 0, 2, IS_VO
 	ZEND_ARG_TYPE_INFO(0, userData, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_b3Joint_GetUserData arginfo_b3Joint_GetType
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Joint_GetUserData, 0, 1, IS_MIXED, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Joint_WakeBodies, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_b3Joint_IsAwake arginfo_b3Joint_GetCollideConnected
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Joint_GetConstraintForce, 0, 1, b3Vec3, 0)
 	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
@@ -1035,6 +1113,29 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3ParallelJoint_SetMaxTorque, 0,
 ZEND_END_ARG_INFO()
 
 #define arginfo_b3ParallelJoint_GetMaxTorque arginfo_b3Joint_GetLinearSeparation
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateMotionLockJoint, 0, 2, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_OBJ_INFO(0, def, b3MotionLockJointDef, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3MotionLockJoint_EnableLinearLock, 0, 3, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_TYPE_INFO(0, axis, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3MotionLockJoint_IsLinearLockEnabled, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_TYPE_INFO(0, axis, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3MotionLockJoint_EnableAngularLock, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3MotionLockJoint_IsAngularLockEnabled arginfo_b3Joint_GetCollideConnected
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateDistanceJoint, 0, 2, b3JointId, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
@@ -1171,6 +1272,57 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3MotorJoint_GetMaxSpringTorque arginfo_b3Joint_GetLinearSeparation
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateMoverJoint, 0, 2, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_OBJ_INFO(0, def, b3MoverJointDef, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3MoverJoint_SetLinearVelocity arginfo_b3MotorJoint_SetLinearVelocity
+
+#define arginfo_b3MoverJoint_GetLinearVelocity arginfo_b3Joint_GetConstraintForce
+
+#define arginfo_b3MoverJoint_SetMaxVelocityForce arginfo_b3MotorJoint_SetMaxVelocityForce
+
+#define arginfo_b3MoverJoint_GetMaxVelocityForce arginfo_b3Joint_GetLinearSeparation
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreatePogoJoint, 0, 2, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_OBJ_INFO(0, def, b3PogoJointDef, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3PogoJoint_SetRestLength arginfo_b3DistanceJoint_SetLength
+
+#define arginfo_b3PogoJoint_GetRestLength arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_SetSpringHertz arginfo_b3ParallelJoint_SetSpringHertz
+
+#define arginfo_b3PogoJoint_GetSpringHertz arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_SetSpringDampingRatio arginfo_b3ParallelJoint_SetSpringDampingRatio
+
+#define arginfo_b3PogoJoint_GetSpringDampingRatio arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_SetMaxTensionForce arginfo_b3ParallelJoint_SetMaxTorque
+
+#define arginfo_b3PogoJoint_GetMaxTensionForce arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_SetMaxCompressionForce arginfo_b3ParallelJoint_SetMaxTorque
+
+#define arginfo_b3PogoJoint_GetMaxCompressionForce arginfo_b3Joint_GetLinearSeparation
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3PogoJoint_SetNormal, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, normal, b3Vec3, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3PogoJoint_GetNormal arginfo_b3Joint_GetConstraintForce
+
+#define arginfo_b3PogoJoint_GetCurrentLength arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_GetCurrentSpeed arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3PogoJoint_GetImpulse arginfo_b3Joint_GetLinearSeparation
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateFilterJoint, 0, 2, b3JointId, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
 	ZEND_ARG_OBJ_INFO(0, def, b3FilterJointDef, 0)
@@ -1249,6 +1401,13 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3RevoluteJoint_GetSpringDampingRatio arginfo_b3Joint_GetLinearSeparation
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RevoluteJoint_SetMaxSpringTorque, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_TYPE_INFO(0, torque, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3RevoluteJoint_GetMaxSpringTorque arginfo_b3Joint_GetLinearSeparation
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RevoluteJoint_SetTargetAngle, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
 	ZEND_ARG_TYPE_INFO(0, targetRadians, IS_DOUBLE, 0)
@@ -1282,10 +1441,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3RevoluteJoint_GetMotorTorque arginfo_b3Joint_GetLinearSeparation
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3RevoluteJoint_SetMaxMotorTorque, 0, 2, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
-	ZEND_ARG_TYPE_INFO(0, torque, IS_DOUBLE, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_b3RevoluteJoint_SetMaxMotorTorque arginfo_b3RevoluteJoint_SetMaxSpringTorque
 
 #define arginfo_b3RevoluteJoint_GetMaxMotorTorque arginfo_b3Joint_GetLinearSeparation
 
@@ -1353,9 +1509,44 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3SphericalJoint_GetMotorTorque arginfo_b3Joint_GetConstraintForce
 
-#define arginfo_b3SphericalJoint_SetMaxMotorTorque arginfo_b3RevoluteJoint_SetMaxMotorTorque
+#define arginfo_b3SphericalJoint_SetMaxMotorTorque arginfo_b3RevoluteJoint_SetMaxSpringTorque
 
 #define arginfo_b3SphericalJoint_GetMaxMotorTorque arginfo_b3Joint_GetLinearSeparation
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateTireJoint, 0, 2, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
+	ZEND_ARG_OBJ_INFO(0, def, b3TireJointDef, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3TireJoint_SetContact, 0, 3, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
+	ZEND_ARG_OBJ_INFO(0, localPointA, b3Vec3, 0)
+	ZEND_ARG_OBJ_INFO(0, normal, b3Vec3, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_b3TireJoint_GetNormal arginfo_b3Joint_GetConstraintForce
+
+#define arginfo_b3TireJoint_SetBrakeForce arginfo_b3ParallelJoint_SetMaxTorque
+
+#define arginfo_b3TireJoint_GetBrakeForce arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetSuspensionLength arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetNormalForce arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetLateralForce arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetRollingForce arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_IsSaturated arginfo_b3Joint_GetCollideConnected
+
+#define arginfo_b3TireJoint_GetSuspensionImpulse arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetStopImpulse arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetLateralImpulse arginfo_b3Joint_GetLinearSeparation
+
+#define arginfo_b3TireJoint_GetRollingImpulse arginfo_b3Joint_GetLinearSeparation
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateWeldJoint, 0, 2, b3JointId, 0)
 	ZEND_ARG_OBJ_INFO(0, worldId, b3WorldId, 0)
@@ -1383,10 +1574,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateWheelJoint, 0, 2, b3Joint
 	ZEND_ARG_OBJ_INFO(0, def, b3WheelJointDef, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3WheelJoint_EnableSuspension, 0, 2, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, jointId, b3JointId, 0)
-	ZEND_ARG_TYPE_INFO(0, flag, _IS_BOOL, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_b3WheelJoint_EnableSuspension arginfo_b3MotionLockJoint_EnableAngularLock
 
 #define arginfo_b3WheelJoint_IsSuspensionEnabled arginfo_b3Joint_GetCollideConnected
 
@@ -1398,7 +1586,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3WheelJoint_GetSuspensionDampingRatio arginfo_b3Joint_GetLinearSeparation
 
-#define arginfo_b3WheelJoint_EnableSuspensionLimit arginfo_b3WheelJoint_EnableSuspension
+#define arginfo_b3WheelJoint_EnableSuspensionLimit arginfo_b3MotionLockJoint_EnableAngularLock
 
 #define arginfo_b3WheelJoint_IsSuspensionLimitEnabled arginfo_b3Joint_GetCollideConnected
 
@@ -1408,7 +1596,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3WheelJoint_SetSuspensionLimits arginfo_b3PrismaticJoint_SetLimits
 
-#define arginfo_b3WheelJoint_EnableSpinMotor arginfo_b3WheelJoint_EnableSuspension
+#define arginfo_b3WheelJoint_EnableSpinMotor arginfo_b3MotionLockJoint_EnableAngularLock
 
 #define arginfo_b3WheelJoint_IsSpinMotorEnabled arginfo_b3Joint_GetCollideConnected
 
@@ -1419,7 +1607,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3WheelJoint_GetSpinMotorSpeed arginfo_b3Joint_GetLinearSeparation
 
-#define arginfo_b3WheelJoint_SetMaxSpinTorque arginfo_b3RevoluteJoint_SetMaxMotorTorque
+#define arginfo_b3WheelJoint_SetMaxSpinTorque arginfo_b3RevoluteJoint_SetMaxSpringTorque
 
 #define arginfo_b3WheelJoint_GetMaxSpinTorque arginfo_b3Joint_GetLinearSeparation
 
@@ -1427,7 +1615,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3WheelJoint_GetSpinTorque arginfo_b3Joint_GetLinearSeparation
 
-#define arginfo_b3WheelJoint_EnableSteering arginfo_b3WheelJoint_EnableSuspension
+#define arginfo_b3WheelJoint_EnableSteering arginfo_b3MotionLockJoint_EnableAngularLock
 
 #define arginfo_b3WheelJoint_IsSteeringEnabled arginfo_b3Joint_GetCollideConnected
 
@@ -1439,11 +1627,11 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3WheelJoint_GetSteeringDampingRatio arginfo_b3Joint_GetLinearSeparation
 
-#define arginfo_b3WheelJoint_SetMaxSteeringTorque arginfo_b3RevoluteJoint_SetMaxMotorTorque
+#define arginfo_b3WheelJoint_SetMaxSteeringTorque arginfo_b3RevoluteJoint_SetMaxSpringTorque
 
 #define arginfo_b3WheelJoint_GetMaxSteeringTorque arginfo_b3Joint_GetLinearSeparation
 
-#define arginfo_b3WheelJoint_EnableSteeringLimit arginfo_b3WheelJoint_EnableSuspension
+#define arginfo_b3WheelJoint_EnableSteeringLimit arginfo_b3MotionLockJoint_EnableAngularLock
 
 #define arginfo_b3WheelJoint_IsSteeringLimitEnabled arginfo_b3Joint_GetCollideConnected
 
@@ -1515,6 +1703,8 @@ ZEND_FUNCTION(b3GetWorldCount);
 ZEND_FUNCTION(b3GetMaxWorldCount);
 ZEND_FUNCTION(b3World_IsValid);
 ZEND_FUNCTION(b3World_Step);
+ZEND_FUNCTION(b3World_BeginStep);
+ZEND_FUNCTION(b3World_ContinueStep);
 ZEND_FUNCTION(b3World_Draw);
 ZEND_FUNCTION(b3World_GetBounds);
 ZEND_FUNCTION(b3World_GetBodyEvents);
@@ -1526,6 +1716,10 @@ ZEND_FUNCTION(b3World_OverlapShape);
 ZEND_FUNCTION(b3World_CastRay);
 ZEND_FUNCTION(b3World_CastRayClosest);
 ZEND_FUNCTION(b3World_CastShape);
+ZEND_FUNCTION(b3World_OverlapAABB_Static);
+ZEND_FUNCTION(b3World_OverlapShape_Static);
+ZEND_FUNCTION(b3World_CastRay_Static);
+ZEND_FUNCTION(b3World_CastShape_Static);
 ZEND_FUNCTION(b3World_CastMover);
 ZEND_FUNCTION(b3World_CollideMover);
 ZEND_FUNCTION(b3World_EnableSleeping);
@@ -1534,6 +1728,10 @@ ZEND_FUNCTION(b3World_EnableContinuous);
 ZEND_FUNCTION(b3World_IsContinuousEnabled);
 ZEND_FUNCTION(b3World_SetRestitutionThreshold);
 ZEND_FUNCTION(b3World_GetRestitutionThreshold);
+ZEND_FUNCTION(b3World_SetRestitutionIterations);
+ZEND_FUNCTION(b3World_GetRestitutionIterations);
+ZEND_FUNCTION(b3World_EnableRestitutionPropagation);
+ZEND_FUNCTION(b3World_IsRestitutionPropagationEnabled);
 ZEND_FUNCTION(b3World_SetHitEventThreshold);
 ZEND_FUNCTION(b3World_GetHitEventThreshold);
 ZEND_FUNCTION(b3World_SetCustomFilterCallback);
@@ -1546,8 +1744,11 @@ ZEND_FUNCTION(b3World_SetContactRecycleDistance);
 ZEND_FUNCTION(b3World_GetContactRecycleDistance);
 ZEND_FUNCTION(b3World_SetMaximumLinearSpeed);
 ZEND_FUNCTION(b3World_GetMaximumLinearSpeed);
+ZEND_FUNCTION(b3World_SetIsotropicInertiaTolerance);
+ZEND_FUNCTION(b3World_GetIsotropicInertiaTolerance);
 ZEND_FUNCTION(b3World_EnableWarmStarting);
 ZEND_FUNCTION(b3World_IsWarmStartingEnabled);
+ZEND_FUNCTION(b3World_EnableSSE2Fallback);
 ZEND_FUNCTION(b3World_GetAwakeBodyCount);
 ZEND_FUNCTION(b3World_GetProfile);
 ZEND_FUNCTION(b3World_GetCounters);
@@ -1560,10 +1761,7 @@ ZEND_FUNCTION(b3World_SetWorkerCount);
 ZEND_FUNCTION(b3World_GetWorkerCount);
 ZEND_FUNCTION(b3World_DumpMemoryStats);
 ZEND_FUNCTION(b3World_DumpShapeBounds);
-ZEND_FUNCTION(b3World_RebuildStaticTree);
 ZEND_FUNCTION(b3World_EnableSpeculative);
-ZEND_FUNCTION(b3World_DumpAwake);
-ZEND_FUNCTION(b3World_Dump);
 ZEND_FUNCTION(b3CreateRecording);
 ZEND_FUNCTION(b3DestroyRecording);
 ZEND_FUNCTION(b3Recording_GetData);
@@ -1573,15 +1771,17 @@ ZEND_FUNCTION(b3World_StopRecording);
 ZEND_FUNCTION(b3SaveRecordingToFile);
 ZEND_FUNCTION(b3LoadRecordingFromFile);
 ZEND_FUNCTION(b3ValidateReplay);
-ZEND_FUNCTION(b3RecPlayer_Create);
-ZEND_FUNCTION(b3RecPlayer_Destroy);
+ZEND_FUNCTION(b3CreatePlayer);
+ZEND_FUNCTION(b3DestroyPlayer);
 ZEND_FUNCTION(b3RecPlayer_StepFrame);
+ZEND_FUNCTION(b3RecPlayer_SubStepFrame);
 ZEND_FUNCTION(b3RecPlayer_Restart);
 ZEND_FUNCTION(b3RecPlayer_SeekFrame);
 ZEND_FUNCTION(b3RecPlayer_GetWorldId);
 ZEND_FUNCTION(b3RecPlayer_GetFrame);
 ZEND_FUNCTION(b3RecPlayer_GetFrameCount);
 ZEND_FUNCTION(b3RecPlayer_IsAtEnd);
+ZEND_FUNCTION(b3RecPlayer_IsAtPreStep);
 ZEND_FUNCTION(b3RecPlayer_HasDiverged);
 ZEND_FUNCTION(b3RecPlayer_GetInfo);
 ZEND_FUNCTION(b3RecPlayer_GetDivergeFrame);
@@ -1632,8 +1832,8 @@ ZEND_FUNCTION(b3Body_GetMass);
 ZEND_FUNCTION(b3Body_GetLocalRotationalInertia);
 ZEND_FUNCTION(b3Body_GetInverseMass);
 ZEND_FUNCTION(b3Body_GetWorldInverseRotationalInertia);
-ZEND_FUNCTION(b3Body_GetLocalCenterOfMass);
-ZEND_FUNCTION(b3Body_GetWorldCenterOfMass);
+ZEND_FUNCTION(b3Body_GetLocalCenter);
+ZEND_FUNCTION(b3Body_GetWorldCenter);
 ZEND_FUNCTION(b3Body_SetMassData);
 ZEND_FUNCTION(b3Body_GetMassData);
 ZEND_FUNCTION(b3Body_ApplyMassFromShapes);
@@ -1649,13 +1849,17 @@ ZEND_FUNCTION(b3Body_EnableSleep);
 ZEND_FUNCTION(b3Body_IsSleepEnabled);
 ZEND_FUNCTION(b3Body_SetSleepThreshold);
 ZEND_FUNCTION(b3Body_GetSleepThreshold);
+ZEND_FUNCTION(b3Body_SetSafetyFactor);
+ZEND_FUNCTION(b3Body_GetSafetyFactor);
 ZEND_FUNCTION(b3Body_IsEnabled);
 ZEND_FUNCTION(b3Body_Disable);
 ZEND_FUNCTION(b3Body_Enable);
-ZEND_FUNCTION(b3Body_SetMotionLocks);
-ZEND_FUNCTION(b3Body_GetMotionLocks);
+ZEND_FUNCTION(b3Body_SetFixedRotation);
+ZEND_FUNCTION(b3Body_IsFixedRotation);
 ZEND_FUNCTION(b3Body_SetBullet);
 ZEND_FUNCTION(b3Body_IsBullet);
+ZEND_FUNCTION(b3Body_AllowFastRotation);
+ZEND_FUNCTION(b3Body_IsFastRotationAllowed);
 ZEND_FUNCTION(b3Body_EnableContactRecycling);
 ZEND_FUNCTION(b3Body_IsContactRecyclingEnabled);
 ZEND_FUNCTION(b3Body_EnableHitEvents);
@@ -1667,24 +1871,30 @@ ZEND_FUNCTION(b3Body_GetJoints);
 ZEND_FUNCTION(b3Body_GetContactCapacity);
 ZEND_FUNCTION(b3Body_GetContactData);
 ZEND_FUNCTION(b3Body_ComputeAABB);
+ZEND_FUNCTION(b3Body_GetMinExtent);
+ZEND_FUNCTION(b3Body_GetMaxExtent);
+ZEND_FUNCTION(b3Body_GetMaxExtentOrigin);
 ZEND_FUNCTION(b3Body_GetClosestPoint);
 ZEND_FUNCTION(b3Body_CastRay);
 ZEND_FUNCTION(b3Body_CastShape);
 ZEND_FUNCTION(b3Body_OverlapShape);
 ZEND_FUNCTION(b3Body_CollideMover);
+ZEND_FUNCTION(b3Body_TimeOfImpactMover);
 ZEND_FUNCTION(b3CreateSphereShape);
 ZEND_FUNCTION(b3CreateCapsuleShape);
 ZEND_FUNCTION(b3CreateHullShape);
 ZEND_FUNCTION(b3CreateTransformedHullShape);
 ZEND_FUNCTION(b3CreateMeshShape);
 ZEND_FUNCTION(b3CreateHeightFieldShape);
-ZEND_FUNCTION(b3CreateCompoundShape);
+ZEND_FUNCTION(b3CreateBakedCompoundShape);
 ZEND_FUNCTION(b3DestroyShape);
 ZEND_FUNCTION(b3Shape_IsValid);
 ZEND_FUNCTION(b3Shape_GetType);
 ZEND_FUNCTION(b3Shape_GetBody);
 ZEND_FUNCTION(b3Shape_GetWorld);
 ZEND_FUNCTION(b3Shape_IsSensor);
+ZEND_FUNCTION(b3Shape_SetName);
+ZEND_FUNCTION(b3Shape_GetName);
 ZEND_FUNCTION(b3Shape_SetUserData);
 ZEND_FUNCTION(b3Shape_GetUserData);
 ZEND_FUNCTION(b3Shape_SetDensity);
@@ -1714,6 +1924,7 @@ ZEND_FUNCTION(b3Shape_GetCapsule);
 ZEND_FUNCTION(b3Shape_GetHull);
 ZEND_FUNCTION(b3Shape_GetMesh);
 ZEND_FUNCTION(b3Shape_GetHeightField);
+ZEND_FUNCTION(b3Shape_GetCompound);
 ZEND_FUNCTION(b3Shape_SetSphere);
 ZEND_FUNCTION(b3Shape_SetCapsule);
 ZEND_FUNCTION(b3Shape_SetHull);
@@ -1741,6 +1952,7 @@ ZEND_FUNCTION(b3Joint_GetCollideConnected);
 ZEND_FUNCTION(b3Joint_SetUserData);
 ZEND_FUNCTION(b3Joint_GetUserData);
 ZEND_FUNCTION(b3Joint_WakeBodies);
+ZEND_FUNCTION(b3Joint_IsAwake);
 ZEND_FUNCTION(b3Joint_GetConstraintForce);
 ZEND_FUNCTION(b3Joint_GetConstraintTorque);
 ZEND_FUNCTION(b3Joint_GetLinearSeparation);
@@ -1758,6 +1970,11 @@ ZEND_FUNCTION(b3ParallelJoint_GetSpringHertz);
 ZEND_FUNCTION(b3ParallelJoint_GetSpringDampingRatio);
 ZEND_FUNCTION(b3ParallelJoint_SetMaxTorque);
 ZEND_FUNCTION(b3ParallelJoint_GetMaxTorque);
+ZEND_FUNCTION(b3CreateMotionLockJoint);
+ZEND_FUNCTION(b3MotionLockJoint_EnableLinearLock);
+ZEND_FUNCTION(b3MotionLockJoint_IsLinearLockEnabled);
+ZEND_FUNCTION(b3MotionLockJoint_EnableAngularLock);
+ZEND_FUNCTION(b3MotionLockJoint_IsAngularLockEnabled);
 ZEND_FUNCTION(b3CreateDistanceJoint);
 ZEND_FUNCTION(b3DistanceJoint_SetLength);
 ZEND_FUNCTION(b3DistanceJoint_GetLength);
@@ -1803,6 +2020,27 @@ ZEND_FUNCTION(b3MotorJoint_SetMaxSpringForce);
 ZEND_FUNCTION(b3MotorJoint_GetMaxSpringForce);
 ZEND_FUNCTION(b3MotorJoint_SetMaxSpringTorque);
 ZEND_FUNCTION(b3MotorJoint_GetMaxSpringTorque);
+ZEND_FUNCTION(b3CreateMoverJoint);
+ZEND_FUNCTION(b3MoverJoint_SetLinearVelocity);
+ZEND_FUNCTION(b3MoverJoint_GetLinearVelocity);
+ZEND_FUNCTION(b3MoverJoint_SetMaxVelocityForce);
+ZEND_FUNCTION(b3MoverJoint_GetMaxVelocityForce);
+ZEND_FUNCTION(b3CreatePogoJoint);
+ZEND_FUNCTION(b3PogoJoint_SetRestLength);
+ZEND_FUNCTION(b3PogoJoint_GetRestLength);
+ZEND_FUNCTION(b3PogoJoint_SetSpringHertz);
+ZEND_FUNCTION(b3PogoJoint_GetSpringHertz);
+ZEND_FUNCTION(b3PogoJoint_SetSpringDampingRatio);
+ZEND_FUNCTION(b3PogoJoint_GetSpringDampingRatio);
+ZEND_FUNCTION(b3PogoJoint_SetMaxTensionForce);
+ZEND_FUNCTION(b3PogoJoint_GetMaxTensionForce);
+ZEND_FUNCTION(b3PogoJoint_SetMaxCompressionForce);
+ZEND_FUNCTION(b3PogoJoint_GetMaxCompressionForce);
+ZEND_FUNCTION(b3PogoJoint_SetNormal);
+ZEND_FUNCTION(b3PogoJoint_GetNormal);
+ZEND_FUNCTION(b3PogoJoint_GetCurrentLength);
+ZEND_FUNCTION(b3PogoJoint_GetCurrentSpeed);
+ZEND_FUNCTION(b3PogoJoint_GetImpulse);
 ZEND_FUNCTION(b3CreateFilterJoint);
 ZEND_FUNCTION(b3CreatePrismaticJoint);
 ZEND_FUNCTION(b3PrismaticJoint_EnableSpring);
@@ -1834,6 +2072,8 @@ ZEND_FUNCTION(b3RevoluteJoint_SetSpringHertz);
 ZEND_FUNCTION(b3RevoluteJoint_GetSpringHertz);
 ZEND_FUNCTION(b3RevoluteJoint_SetSpringDampingRatio);
 ZEND_FUNCTION(b3RevoluteJoint_GetSpringDampingRatio);
+ZEND_FUNCTION(b3RevoluteJoint_SetMaxSpringTorque);
+ZEND_FUNCTION(b3RevoluteJoint_GetMaxSpringTorque);
 ZEND_FUNCTION(b3RevoluteJoint_SetTargetAngle);
 ZEND_FUNCTION(b3RevoluteJoint_GetTargetAngle);
 ZEND_FUNCTION(b3RevoluteJoint_GetAngle);
@@ -1876,6 +2116,20 @@ ZEND_FUNCTION(b3SphericalJoint_GetMotorVelocity);
 ZEND_FUNCTION(b3SphericalJoint_GetMotorTorque);
 ZEND_FUNCTION(b3SphericalJoint_SetMaxMotorTorque);
 ZEND_FUNCTION(b3SphericalJoint_GetMaxMotorTorque);
+ZEND_FUNCTION(b3CreateTireJoint);
+ZEND_FUNCTION(b3TireJoint_SetContact);
+ZEND_FUNCTION(b3TireJoint_GetNormal);
+ZEND_FUNCTION(b3TireJoint_SetBrakeForce);
+ZEND_FUNCTION(b3TireJoint_GetBrakeForce);
+ZEND_FUNCTION(b3TireJoint_GetSuspensionLength);
+ZEND_FUNCTION(b3TireJoint_GetNormalForce);
+ZEND_FUNCTION(b3TireJoint_GetLateralForce);
+ZEND_FUNCTION(b3TireJoint_GetRollingForce);
+ZEND_FUNCTION(b3TireJoint_IsSaturated);
+ZEND_FUNCTION(b3TireJoint_GetSuspensionImpulse);
+ZEND_FUNCTION(b3TireJoint_GetStopImpulse);
+ZEND_FUNCTION(b3TireJoint_GetLateralImpulse);
+ZEND_FUNCTION(b3TireJoint_GetRollingImpulse);
 ZEND_FUNCTION(b3CreateWeldJoint);
 ZEND_FUNCTION(b3WeldJoint_SetLinearHertz);
 ZEND_FUNCTION(b3WeldJoint_GetLinearHertz);
@@ -1937,6 +2191,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3GetMaxWorldCount, arginfo_b3GetMaxWorldCount)
 	ZEND_FE(b3World_IsValid, arginfo_b3World_IsValid)
 	ZEND_FE(b3World_Step, arginfo_b3World_Step)
+	ZEND_FE(b3World_BeginStep, arginfo_b3World_BeginStep)
+	ZEND_FE(b3World_ContinueStep, arginfo_b3World_ContinueStep)
 	ZEND_FE(b3World_Draw, arginfo_b3World_Draw)
 	ZEND_FE(b3World_GetBounds, arginfo_b3World_GetBounds)
 	ZEND_FE(b3World_GetBodyEvents, arginfo_b3World_GetBodyEvents)
@@ -1948,6 +2204,10 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3World_CastRay, arginfo_b3World_CastRay)
 	ZEND_FE(b3World_CastRayClosest, arginfo_b3World_CastRayClosest)
 	ZEND_FE(b3World_CastShape, arginfo_b3World_CastShape)
+	ZEND_FE(b3World_OverlapAABB_Static, arginfo_b3World_OverlapAABB_Static)
+	ZEND_FE(b3World_OverlapShape_Static, arginfo_b3World_OverlapShape_Static)
+	ZEND_FE(b3World_CastRay_Static, arginfo_b3World_CastRay_Static)
+	ZEND_FE(b3World_CastShape_Static, arginfo_b3World_CastShape_Static)
 	ZEND_FE(b3World_CastMover, arginfo_b3World_CastMover)
 	ZEND_FE(b3World_CollideMover, arginfo_b3World_CollideMover)
 	ZEND_FE(b3World_EnableSleeping, arginfo_b3World_EnableSleeping)
@@ -1956,6 +2216,10 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3World_IsContinuousEnabled, arginfo_b3World_IsContinuousEnabled)
 	ZEND_FE(b3World_SetRestitutionThreshold, arginfo_b3World_SetRestitutionThreshold)
 	ZEND_FE(b3World_GetRestitutionThreshold, arginfo_b3World_GetRestitutionThreshold)
+	ZEND_FE(b3World_SetRestitutionIterations, arginfo_b3World_SetRestitutionIterations)
+	ZEND_FE(b3World_GetRestitutionIterations, arginfo_b3World_GetRestitutionIterations)
+	ZEND_FE(b3World_EnableRestitutionPropagation, arginfo_b3World_EnableRestitutionPropagation)
+	ZEND_FE(b3World_IsRestitutionPropagationEnabled, arginfo_b3World_IsRestitutionPropagationEnabled)
 	ZEND_FE(b3World_SetHitEventThreshold, arginfo_b3World_SetHitEventThreshold)
 	ZEND_FE(b3World_GetHitEventThreshold, arginfo_b3World_GetHitEventThreshold)
 	ZEND_FE(b3World_SetCustomFilterCallback, arginfo_b3World_SetCustomFilterCallback)
@@ -1968,8 +2232,11 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3World_GetContactRecycleDistance, arginfo_b3World_GetContactRecycleDistance)
 	ZEND_FE(b3World_SetMaximumLinearSpeed, arginfo_b3World_SetMaximumLinearSpeed)
 	ZEND_FE(b3World_GetMaximumLinearSpeed, arginfo_b3World_GetMaximumLinearSpeed)
+	ZEND_FE(b3World_SetIsotropicInertiaTolerance, arginfo_b3World_SetIsotropicInertiaTolerance)
+	ZEND_FE(b3World_GetIsotropicInertiaTolerance, arginfo_b3World_GetIsotropicInertiaTolerance)
 	ZEND_FE(b3World_EnableWarmStarting, arginfo_b3World_EnableWarmStarting)
 	ZEND_FE(b3World_IsWarmStartingEnabled, arginfo_b3World_IsWarmStartingEnabled)
+	ZEND_FE(b3World_EnableSSE2Fallback, arginfo_b3World_EnableSSE2Fallback)
 	ZEND_FE(b3World_GetAwakeBodyCount, arginfo_b3World_GetAwakeBodyCount)
 	ZEND_FE(b3World_GetProfile, arginfo_b3World_GetProfile)
 	ZEND_FE(b3World_GetCounters, arginfo_b3World_GetCounters)
@@ -1982,10 +2249,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3World_GetWorkerCount, arginfo_b3World_GetWorkerCount)
 	ZEND_FE(b3World_DumpMemoryStats, arginfo_b3World_DumpMemoryStats)
 	ZEND_FE(b3World_DumpShapeBounds, arginfo_b3World_DumpShapeBounds)
-	ZEND_FE(b3World_RebuildStaticTree, arginfo_b3World_RebuildStaticTree)
 	ZEND_FE(b3World_EnableSpeculative, arginfo_b3World_EnableSpeculative)
-	ZEND_FE(b3World_DumpAwake, arginfo_b3World_DumpAwake)
-	ZEND_FE(b3World_Dump, arginfo_b3World_Dump)
 	ZEND_FE(b3CreateRecording, arginfo_b3CreateRecording)
 	ZEND_FE(b3DestroyRecording, arginfo_b3DestroyRecording)
 	ZEND_FE(b3Recording_GetData, arginfo_b3Recording_GetData)
@@ -1995,15 +2259,17 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3SaveRecordingToFile, arginfo_b3SaveRecordingToFile)
 	ZEND_FE(b3LoadRecordingFromFile, arginfo_b3LoadRecordingFromFile)
 	ZEND_FE(b3ValidateReplay, arginfo_b3ValidateReplay)
-	ZEND_FE(b3RecPlayer_Create, arginfo_b3RecPlayer_Create)
-	ZEND_FE(b3RecPlayer_Destroy, arginfo_b3RecPlayer_Destroy)
+	ZEND_FE(b3CreatePlayer, arginfo_b3CreatePlayer)
+	ZEND_FE(b3DestroyPlayer, arginfo_b3DestroyPlayer)
 	ZEND_FE(b3RecPlayer_StepFrame, arginfo_b3RecPlayer_StepFrame)
+	ZEND_FE(b3RecPlayer_SubStepFrame, arginfo_b3RecPlayer_SubStepFrame)
 	ZEND_FE(b3RecPlayer_Restart, arginfo_b3RecPlayer_Restart)
 	ZEND_FE(b3RecPlayer_SeekFrame, arginfo_b3RecPlayer_SeekFrame)
 	ZEND_FE(b3RecPlayer_GetWorldId, arginfo_b3RecPlayer_GetWorldId)
 	ZEND_FE(b3RecPlayer_GetFrame, arginfo_b3RecPlayer_GetFrame)
 	ZEND_FE(b3RecPlayer_GetFrameCount, arginfo_b3RecPlayer_GetFrameCount)
 	ZEND_FE(b3RecPlayer_IsAtEnd, arginfo_b3RecPlayer_IsAtEnd)
+	ZEND_FE(b3RecPlayer_IsAtPreStep, arginfo_b3RecPlayer_IsAtPreStep)
 	ZEND_FE(b3RecPlayer_HasDiverged, arginfo_b3RecPlayer_HasDiverged)
 	ZEND_FE(b3RecPlayer_GetInfo, arginfo_b3RecPlayer_GetInfo)
 	ZEND_FE(b3RecPlayer_GetDivergeFrame, arginfo_b3RecPlayer_GetDivergeFrame)
@@ -2054,8 +2320,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Body_GetLocalRotationalInertia, arginfo_b3Body_GetLocalRotationalInertia)
 	ZEND_FE(b3Body_GetInverseMass, arginfo_b3Body_GetInverseMass)
 	ZEND_FE(b3Body_GetWorldInverseRotationalInertia, arginfo_b3Body_GetWorldInverseRotationalInertia)
-	ZEND_FE(b3Body_GetLocalCenterOfMass, arginfo_b3Body_GetLocalCenterOfMass)
-	ZEND_FE(b3Body_GetWorldCenterOfMass, arginfo_b3Body_GetWorldCenterOfMass)
+	ZEND_FE(b3Body_GetLocalCenter, arginfo_b3Body_GetLocalCenter)
+	ZEND_FE(b3Body_GetWorldCenter, arginfo_b3Body_GetWorldCenter)
 	ZEND_FE(b3Body_SetMassData, arginfo_b3Body_SetMassData)
 	ZEND_FE(b3Body_GetMassData, arginfo_b3Body_GetMassData)
 	ZEND_FE(b3Body_ApplyMassFromShapes, arginfo_b3Body_ApplyMassFromShapes)
@@ -2071,13 +2337,17 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Body_IsSleepEnabled, arginfo_b3Body_IsSleepEnabled)
 	ZEND_FE(b3Body_SetSleepThreshold, arginfo_b3Body_SetSleepThreshold)
 	ZEND_FE(b3Body_GetSleepThreshold, arginfo_b3Body_GetSleepThreshold)
+	ZEND_FE(b3Body_SetSafetyFactor, arginfo_b3Body_SetSafetyFactor)
+	ZEND_FE(b3Body_GetSafetyFactor, arginfo_b3Body_GetSafetyFactor)
 	ZEND_FE(b3Body_IsEnabled, arginfo_b3Body_IsEnabled)
 	ZEND_FE(b3Body_Disable, arginfo_b3Body_Disable)
 	ZEND_FE(b3Body_Enable, arginfo_b3Body_Enable)
-	ZEND_FE(b3Body_SetMotionLocks, arginfo_b3Body_SetMotionLocks)
-	ZEND_FE(b3Body_GetMotionLocks, arginfo_b3Body_GetMotionLocks)
+	ZEND_FE(b3Body_SetFixedRotation, arginfo_b3Body_SetFixedRotation)
+	ZEND_FE(b3Body_IsFixedRotation, arginfo_b3Body_IsFixedRotation)
 	ZEND_FE(b3Body_SetBullet, arginfo_b3Body_SetBullet)
 	ZEND_FE(b3Body_IsBullet, arginfo_b3Body_IsBullet)
+	ZEND_FE(b3Body_AllowFastRotation, arginfo_b3Body_AllowFastRotation)
+	ZEND_FE(b3Body_IsFastRotationAllowed, arginfo_b3Body_IsFastRotationAllowed)
 	ZEND_FE(b3Body_EnableContactRecycling, arginfo_b3Body_EnableContactRecycling)
 	ZEND_FE(b3Body_IsContactRecyclingEnabled, arginfo_b3Body_IsContactRecyclingEnabled)
 	ZEND_FE(b3Body_EnableHitEvents, arginfo_b3Body_EnableHitEvents)
@@ -2089,24 +2359,30 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Body_GetContactCapacity, arginfo_b3Body_GetContactCapacity)
 	ZEND_FE(b3Body_GetContactData, arginfo_b3Body_GetContactData)
 	ZEND_FE(b3Body_ComputeAABB, arginfo_b3Body_ComputeAABB)
+	ZEND_FE(b3Body_GetMinExtent, arginfo_b3Body_GetMinExtent)
+	ZEND_FE(b3Body_GetMaxExtent, arginfo_b3Body_GetMaxExtent)
+	ZEND_FE(b3Body_GetMaxExtentOrigin, arginfo_b3Body_GetMaxExtentOrigin)
 	ZEND_FE(b3Body_GetClosestPoint, arginfo_b3Body_GetClosestPoint)
 	ZEND_FE(b3Body_CastRay, arginfo_b3Body_CastRay)
 	ZEND_FE(b3Body_CastShape, arginfo_b3Body_CastShape)
 	ZEND_FE(b3Body_OverlapShape, arginfo_b3Body_OverlapShape)
 	ZEND_FE(b3Body_CollideMover, arginfo_b3Body_CollideMover)
+	ZEND_FE(b3Body_TimeOfImpactMover, arginfo_b3Body_TimeOfImpactMover)
 	ZEND_FE(b3CreateSphereShape, arginfo_b3CreateSphereShape)
 	ZEND_FE(b3CreateCapsuleShape, arginfo_b3CreateCapsuleShape)
 	ZEND_FE(b3CreateHullShape, arginfo_b3CreateHullShape)
 	ZEND_FE(b3CreateTransformedHullShape, arginfo_b3CreateTransformedHullShape)
 	ZEND_FE(b3CreateMeshShape, arginfo_b3CreateMeshShape)
 	ZEND_FE(b3CreateHeightFieldShape, arginfo_b3CreateHeightFieldShape)
-	ZEND_FE(b3CreateCompoundShape, arginfo_b3CreateCompoundShape)
+	ZEND_FE(b3CreateBakedCompoundShape, arginfo_b3CreateBakedCompoundShape)
 	ZEND_FE(b3DestroyShape, arginfo_b3DestroyShape)
 	ZEND_FE(b3Shape_IsValid, arginfo_b3Shape_IsValid)
 	ZEND_FE(b3Shape_GetType, arginfo_b3Shape_GetType)
 	ZEND_FE(b3Shape_GetBody, arginfo_b3Shape_GetBody)
 	ZEND_FE(b3Shape_GetWorld, arginfo_b3Shape_GetWorld)
 	ZEND_FE(b3Shape_IsSensor, arginfo_b3Shape_IsSensor)
+	ZEND_FE(b3Shape_SetName, arginfo_b3Shape_SetName)
+	ZEND_FE(b3Shape_GetName, arginfo_b3Shape_GetName)
 	ZEND_FE(b3Shape_SetUserData, arginfo_b3Shape_SetUserData)
 	ZEND_FE(b3Shape_GetUserData, arginfo_b3Shape_GetUserData)
 	ZEND_FE(b3Shape_SetDensity, arginfo_b3Shape_SetDensity)
@@ -2136,6 +2412,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Shape_GetHull, arginfo_b3Shape_GetHull)
 	ZEND_FE(b3Shape_GetMesh, arginfo_b3Shape_GetMesh)
 	ZEND_FE(b3Shape_GetHeightField, arginfo_b3Shape_GetHeightField)
+	ZEND_FE(b3Shape_GetCompound, arginfo_b3Shape_GetCompound)
 	ZEND_FE(b3Shape_SetSphere, arginfo_b3Shape_SetSphere)
 	ZEND_FE(b3Shape_SetCapsule, arginfo_b3Shape_SetCapsule)
 	ZEND_FE(b3Shape_SetHull, arginfo_b3Shape_SetHull)
@@ -2163,6 +2440,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Joint_SetUserData, arginfo_b3Joint_SetUserData)
 	ZEND_FE(b3Joint_GetUserData, arginfo_b3Joint_GetUserData)
 	ZEND_FE(b3Joint_WakeBodies, arginfo_b3Joint_WakeBodies)
+	ZEND_FE(b3Joint_IsAwake, arginfo_b3Joint_IsAwake)
 	ZEND_FE(b3Joint_GetConstraintForce, arginfo_b3Joint_GetConstraintForce)
 	ZEND_FE(b3Joint_GetConstraintTorque, arginfo_b3Joint_GetConstraintTorque)
 	ZEND_FE(b3Joint_GetLinearSeparation, arginfo_b3Joint_GetLinearSeparation)
@@ -2180,6 +2458,11 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3ParallelJoint_GetSpringDampingRatio, arginfo_b3ParallelJoint_GetSpringDampingRatio)
 	ZEND_FE(b3ParallelJoint_SetMaxTorque, arginfo_b3ParallelJoint_SetMaxTorque)
 	ZEND_FE(b3ParallelJoint_GetMaxTorque, arginfo_b3ParallelJoint_GetMaxTorque)
+	ZEND_FE(b3CreateMotionLockJoint, arginfo_b3CreateMotionLockJoint)
+	ZEND_FE(b3MotionLockJoint_EnableLinearLock, arginfo_b3MotionLockJoint_EnableLinearLock)
+	ZEND_FE(b3MotionLockJoint_IsLinearLockEnabled, arginfo_b3MotionLockJoint_IsLinearLockEnabled)
+	ZEND_FE(b3MotionLockJoint_EnableAngularLock, arginfo_b3MotionLockJoint_EnableAngularLock)
+	ZEND_FE(b3MotionLockJoint_IsAngularLockEnabled, arginfo_b3MotionLockJoint_IsAngularLockEnabled)
 	ZEND_FE(b3CreateDistanceJoint, arginfo_b3CreateDistanceJoint)
 	ZEND_FE(b3DistanceJoint_SetLength, arginfo_b3DistanceJoint_SetLength)
 	ZEND_FE(b3DistanceJoint_GetLength, arginfo_b3DistanceJoint_GetLength)
@@ -2225,6 +2508,27 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3MotorJoint_GetMaxSpringForce, arginfo_b3MotorJoint_GetMaxSpringForce)
 	ZEND_FE(b3MotorJoint_SetMaxSpringTorque, arginfo_b3MotorJoint_SetMaxSpringTorque)
 	ZEND_FE(b3MotorJoint_GetMaxSpringTorque, arginfo_b3MotorJoint_GetMaxSpringTorque)
+	ZEND_FE(b3CreateMoverJoint, arginfo_b3CreateMoverJoint)
+	ZEND_FE(b3MoverJoint_SetLinearVelocity, arginfo_b3MoverJoint_SetLinearVelocity)
+	ZEND_FE(b3MoverJoint_GetLinearVelocity, arginfo_b3MoverJoint_GetLinearVelocity)
+	ZEND_FE(b3MoverJoint_SetMaxVelocityForce, arginfo_b3MoverJoint_SetMaxVelocityForce)
+	ZEND_FE(b3MoverJoint_GetMaxVelocityForce, arginfo_b3MoverJoint_GetMaxVelocityForce)
+	ZEND_FE(b3CreatePogoJoint, arginfo_b3CreatePogoJoint)
+	ZEND_FE(b3PogoJoint_SetRestLength, arginfo_b3PogoJoint_SetRestLength)
+	ZEND_FE(b3PogoJoint_GetRestLength, arginfo_b3PogoJoint_GetRestLength)
+	ZEND_FE(b3PogoJoint_SetSpringHertz, arginfo_b3PogoJoint_SetSpringHertz)
+	ZEND_FE(b3PogoJoint_GetSpringHertz, arginfo_b3PogoJoint_GetSpringHertz)
+	ZEND_FE(b3PogoJoint_SetSpringDampingRatio, arginfo_b3PogoJoint_SetSpringDampingRatio)
+	ZEND_FE(b3PogoJoint_GetSpringDampingRatio, arginfo_b3PogoJoint_GetSpringDampingRatio)
+	ZEND_FE(b3PogoJoint_SetMaxTensionForce, arginfo_b3PogoJoint_SetMaxTensionForce)
+	ZEND_FE(b3PogoJoint_GetMaxTensionForce, arginfo_b3PogoJoint_GetMaxTensionForce)
+	ZEND_FE(b3PogoJoint_SetMaxCompressionForce, arginfo_b3PogoJoint_SetMaxCompressionForce)
+	ZEND_FE(b3PogoJoint_GetMaxCompressionForce, arginfo_b3PogoJoint_GetMaxCompressionForce)
+	ZEND_FE(b3PogoJoint_SetNormal, arginfo_b3PogoJoint_SetNormal)
+	ZEND_FE(b3PogoJoint_GetNormal, arginfo_b3PogoJoint_GetNormal)
+	ZEND_FE(b3PogoJoint_GetCurrentLength, arginfo_b3PogoJoint_GetCurrentLength)
+	ZEND_FE(b3PogoJoint_GetCurrentSpeed, arginfo_b3PogoJoint_GetCurrentSpeed)
+	ZEND_FE(b3PogoJoint_GetImpulse, arginfo_b3PogoJoint_GetImpulse)
 	ZEND_FE(b3CreateFilterJoint, arginfo_b3CreateFilterJoint)
 	ZEND_FE(b3CreatePrismaticJoint, arginfo_b3CreatePrismaticJoint)
 	ZEND_FE(b3PrismaticJoint_EnableSpring, arginfo_b3PrismaticJoint_EnableSpring)
@@ -2256,6 +2560,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3RevoluteJoint_GetSpringHertz, arginfo_b3RevoluteJoint_GetSpringHertz)
 	ZEND_FE(b3RevoluteJoint_SetSpringDampingRatio, arginfo_b3RevoluteJoint_SetSpringDampingRatio)
 	ZEND_FE(b3RevoluteJoint_GetSpringDampingRatio, arginfo_b3RevoluteJoint_GetSpringDampingRatio)
+	ZEND_FE(b3RevoluteJoint_SetMaxSpringTorque, arginfo_b3RevoluteJoint_SetMaxSpringTorque)
+	ZEND_FE(b3RevoluteJoint_GetMaxSpringTorque, arginfo_b3RevoluteJoint_GetMaxSpringTorque)
 	ZEND_FE(b3RevoluteJoint_SetTargetAngle, arginfo_b3RevoluteJoint_SetTargetAngle)
 	ZEND_FE(b3RevoluteJoint_GetTargetAngle, arginfo_b3RevoluteJoint_GetTargetAngle)
 	ZEND_FE(b3RevoluteJoint_GetAngle, arginfo_b3RevoluteJoint_GetAngle)
@@ -2298,6 +2604,20 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3SphericalJoint_GetMotorTorque, arginfo_b3SphericalJoint_GetMotorTorque)
 	ZEND_FE(b3SphericalJoint_SetMaxMotorTorque, arginfo_b3SphericalJoint_SetMaxMotorTorque)
 	ZEND_FE(b3SphericalJoint_GetMaxMotorTorque, arginfo_b3SphericalJoint_GetMaxMotorTorque)
+	ZEND_FE(b3CreateTireJoint, arginfo_b3CreateTireJoint)
+	ZEND_FE(b3TireJoint_SetContact, arginfo_b3TireJoint_SetContact)
+	ZEND_FE(b3TireJoint_GetNormal, arginfo_b3TireJoint_GetNormal)
+	ZEND_FE(b3TireJoint_SetBrakeForce, arginfo_b3TireJoint_SetBrakeForce)
+	ZEND_FE(b3TireJoint_GetBrakeForce, arginfo_b3TireJoint_GetBrakeForce)
+	ZEND_FE(b3TireJoint_GetSuspensionLength, arginfo_b3TireJoint_GetSuspensionLength)
+	ZEND_FE(b3TireJoint_GetNormalForce, arginfo_b3TireJoint_GetNormalForce)
+	ZEND_FE(b3TireJoint_GetLateralForce, arginfo_b3TireJoint_GetLateralForce)
+	ZEND_FE(b3TireJoint_GetRollingForce, arginfo_b3TireJoint_GetRollingForce)
+	ZEND_FE(b3TireJoint_IsSaturated, arginfo_b3TireJoint_IsSaturated)
+	ZEND_FE(b3TireJoint_GetSuspensionImpulse, arginfo_b3TireJoint_GetSuspensionImpulse)
+	ZEND_FE(b3TireJoint_GetStopImpulse, arginfo_b3TireJoint_GetStopImpulse)
+	ZEND_FE(b3TireJoint_GetLateralImpulse, arginfo_b3TireJoint_GetLateralImpulse)
+	ZEND_FE(b3TireJoint_GetRollingImpulse, arginfo_b3TireJoint_GetRollingImpulse)
 	ZEND_FE(b3CreateWeldJoint, arginfo_b3CreateWeldJoint)
 	ZEND_FE(b3WeldJoint_SetLinearHertz, arginfo_b3WeldJoint_SetLinearHertz)
 	ZEND_FE(b3WeldJoint_GetLinearHertz, arginfo_b3WeldJoint_GetLinearHertz)

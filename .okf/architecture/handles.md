@@ -5,7 +5,7 @@ description: How ext-box3d holds data Box3D allocates (hulls, meshes, height fie
 resource: src/handles.c
 tags: [box3d, memory]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: handles
     resource: src/handles.c
@@ -27,9 +27,9 @@ A create call (`b3CreateHull`, `b3CreateMesh`, `b3ConvertBytesToCompound` …) r
 
 A handle read back from Box3D points into memory something else owns:
 
-- From a shape (`b3Shape_GetHull`, `b3Shape_GetMesh`, `b3Shape_GetHeightField`): answers while one shape it came through still holds that address.
+- From a shape (`b3Shape_GetHull`, `b3Shape_GetMesh`, `b3Shape_GetHeightField`): answers while one shape it came through still holds that address. Hull and mesh data on a shape are copies, so the borrow is a distinct address.
+- From a baked compound shape (`b3Shape_GetCompound`): the shape holds the original compound pointer, so the registry returns the owned handle. Destroying it while the shape lives is `box3d-handle-in-use`.
 - From a compound (its hulls, meshes): keeps the compound object alive and answers while the compound does.
-- A compound's tree, held by value inside it: answers while the compound object lives; never written to or destroyed.
 
 Every handle sits in a per-thread registry by address, so the same address reads back as the same object while it lives (`===` holds where C compares pointers).[^handles]
 

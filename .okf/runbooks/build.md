@@ -5,7 +5,7 @@ description: Build ext-box3d into Homebrew PHP 8.4 NTS/ZTS and on Linux, test a 
 resource: install-macos.sh
 tags: [box3d, build, test]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-05T00:00:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
 sources:
   - id: mac
     resource: install-macos.sh

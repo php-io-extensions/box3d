@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_math.c, MathTest. Left out: the b3ScalarTripleProduct check and the
+// Box3D main test/test_math.c, MathTest. Left out: the b3ScalarTripleProduct check and the
 // b3Matrix2 block (b3Invert2, b3MulMM2, b3MulMV2, b3Solve2), which call the private
 // src/math_internal.h; b3ArbitraryPerp, from the same header; and the RandomFloat round trip, which
 // tests C's float to double cast. The BOX3D_DOUBLE_PRECISION block is left out with that macro,

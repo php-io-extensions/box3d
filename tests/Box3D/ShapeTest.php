@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Box3D v0.1.0 src/test/test_shape.c, ShapeTest. Box3D computes its expected values in float; the
+// Box3D main test/test_shape.c, ShapeTest. Box3D computes its expected values in float; the
 // port rounds each step with f32() where a tolerance of FLT_EPSILON leaves no room for double.
 // PointInShapeTest is compiled out (#if 0) in Box3D and is not run there either.
 

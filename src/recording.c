@@ -209,7 +209,7 @@ ZEND_FUNCTION(b3ValidateReplay)
 	RETURN_BOOL(valid);
 }
 
-/* Frees a player: its world goes with it. Called by b3RecPlayer_Destroy and when the object is freed. */
+/* Frees a player: its world goes with it. Called by b3DestroyPlayer and when the object is freed. */
 void box3d_player_release(box3d_handle *h)
 {
 	zend_hash_index_del(&BOX3D_G(players), (zend_ulong) (uintptr_t) &h->std);
@@ -217,14 +217,14 @@ void box3d_player_release(box3d_handle *h)
 		box3d_world_table_lock();
 		/* The object is being freed: its debug-shape closures do not run while its world goes. */
 		b3RecPlayer_SetDebugShapeCallbacks(h->ptr, NULL, NULL, NULL);
-		b3RecPlayer_Destroy(h->ptr);
+		b3DestroyPlayer(h->ptr);
 		box3d_world_table_unlock();
 		box3d_assert_tls.pending = false;
 		h->ptr = NULL;
 	}
 }
 
-ZEND_FUNCTION(b3RecPlayer_Create)
+ZEND_FUNCTION(b3CreatePlayer)
 {
 	zend_string *data;
 	zend_long size;
@@ -242,12 +242,12 @@ ZEND_FUNCTION(b3RecPlayer_Create)
 		RETURN_THROWS();
 	}
 	box3d_world_table_lock();
-	player = b3RecPlayer_Create(ZSTR_VAL(data), (int) size, workers);
+	player = b3CreatePlayer(ZSTR_VAL(data), (int) size, workers);
 	box3d_world_table_unlock();
 	if (box3d_call_failed()) {
 		if (player != NULL) {
 			box3d_world_table_lock();
-			b3RecPlayer_Destroy(player);
+			b3DestroyPlayer(player);
 			box3d_world_table_unlock();
 		}
 		RETURN_THROWS();
@@ -258,7 +258,7 @@ ZEND_FUNCTION(b3RecPlayer_Create)
 	}
 }
 
-ZEND_FUNCTION(b3RecPlayer_Destroy)
+ZEND_FUNCTION(b3DestroyPlayer)
 {
 	zval *player_zv;
 	b3RecPlayer *player;
@@ -276,7 +276,7 @@ ZEND_FUNCTION(b3RecPlayer_Destroy)
 	zend_hash_index_del(&BOX3D_G(players), (zend_ulong) (uintptr_t) &h->std);
 	h->ptr = NULL;
 	box3d_world_table_lock();
-	b3RecPlayer_Destroy(player);
+	b3DestroyPlayer(player);
 	box3d_world_table_unlock();
 	if (box3d_call_failed()) {
 		RETURN_THROWS();
@@ -312,6 +312,25 @@ ZEND_FUNCTION(b3RecPlayer_StepFrame)
 		RETURN_THROWS();
 	}
 	RETURN_BOOL(stepped);
+}
+
+ZEND_FUNCTION(b3RecPlayer_SubStepFrame)
+{
+	zval *player_zv;
+	b3RecPlayer *player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJECT_OF_CLASS(player_zv, box3d_ce_b3RecPlayer)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (box3d_player_world_call(player_zv, &player) == FAILURE) {
+		RETURN_THROWS();
+	}
+	b3RecPlayer_SubStepFrame(player);
+	box3d_world_table_unlock();
+	if (box3d_call_failed()) {
+		RETURN_THROWS();
+	}
 }
 
 ZEND_FUNCTION(b3RecPlayer_Restart)
