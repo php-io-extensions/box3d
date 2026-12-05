@@ -30,9 +30,9 @@ guard against it.
 ext-box3d runs a physics simulation in the PHP process. It opens no sockets and links no system
 library beyond the C runtime: Box3D (vendored under `lib/box3d/`) is compiled into the module.
 
-- **Files.** Box3D reads and writes the files a caller names: `b3ReadBinaryFile()`,
-  `b3WriteBinaryFile()`, `b3DynamicTree_Save()`, `b3DynamicTree_Load()`, `b3DumpHeightData()`,
-  `b3LoadHeightField()`, `b3SaveRecordingToFile()`, `b3LoadRecordingFromFile()`.
+- **Files.** Box3D reads and writes the files a caller names: `b3DynamicTree_Save()`,
+  `b3DynamicTree_Load()`, `b3DumpHeightData()`, `b3LoadHeightField()`, `b3SaveRecordingToFile()`,
+  `b3LoadRecordingFromFile()`.
   `b3World_DumpMemoryStats()` logs through `b3SetLogFcn`. `b3World_DumpShapeBounds()` is still
   declared in `box3d.h` on this main; the vendored sources do not define it, so the extension
   supplies a no-op to keep the module linkable. Box3D checks the header of a recording (magic,

@@ -21,7 +21,7 @@ sources:
 
 # Owned
 
-A create call (`b3CreateHull`, `b3CreateMesh`, `b3ConvertBytesToCompound` …) returns an owned handle. Its `b3Destroy*` call frees the memory with Box3D's `b3Free`; if that never runs, freeing the object does. Memory the extension copies in for Box3D comes from `b3Alloc`, so Box3D's byte count stays right.[^handles]
+A create call (`b3CreateHull`, `b3CreateMesh`, `b3CreateCompound` …) returns an owned handle. Its `b3Destroy*` call frees the memory with Box3D's `b3Free`; if that never runs, freeing the object does. Memory the extension copies in for Box3D comes from `b3Alloc`, so Box3D's byte count stays right.[^handles]
 
 # Borrowed
 
