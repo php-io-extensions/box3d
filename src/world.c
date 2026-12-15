@@ -13,7 +13,7 @@
 #include "callbacks.h"
 
 /*
- * Box3D main c49bcc6 still declares b3World_DumpShapeBounds in include/box3d/box3d.h but dropped
+ * Box3D main acf1467 still declares b3World_DumpShapeBounds in include/box3d/box3d.h but dropped
  * the definition when it removed b3World_Dump / b3World_DumpAwake. A no-op keeps the 1:1 binding
  * and lets the module link (macOS rejects undefined symbols in a .so).
  */

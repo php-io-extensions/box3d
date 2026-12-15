@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f5758d76525dbb396ad2eb5881d29fc1292d0170 */
+ * Stub hash: 9e6e3991374adff817cf163665e0029597614192 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3CreateWorld, 0, 1, b3WorldId, 0)
 	ZEND_ARG_OBJ_INFO(0, def, b3WorldDef, 0)
@@ -984,12 +984,22 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3Shape_GetClosestPoint, 0, 2, b3
 	ZEND_ARG_OBJ_INFO(0, target, b3Vec3, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_ApplyWind, 0, 6, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_ApplyWind, 0, 5, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
 	ZEND_ARG_OBJ_INFO(0, wind, b3Vec3, 0)
 	ZEND_ARG_TYPE_INFO(0, drag, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, lift, IS_DOUBLE, 0)
-	ZEND_ARG_TYPE_INFO(0, maxSpeed, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, wake, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Shape_ApplyBuoyancy, 0, 8, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, shapeId, b3ShapeId, 0)
+	ZEND_ARG_OBJ_INFO(0, waterNormal, b3Vec3, 0)
+	ZEND_ARG_OBJ_INFO(0, waterPosition, b3Vec3, 0)
+	ZEND_ARG_TYPE_INFO(0, density, IS_DOUBLE, 0)
+	ZEND_ARG_OBJ_INFO(0, waterVelocity, b3Vec3, 0)
+	ZEND_ARG_TYPE_INFO(0, linearDrag, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, angularDrag, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, wake, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
@@ -1937,6 +1947,7 @@ ZEND_FUNCTION(b3Shape_GetAABB);
 ZEND_FUNCTION(b3Shape_ComputeMassData);
 ZEND_FUNCTION(b3Shape_GetClosestPoint);
 ZEND_FUNCTION(b3Shape_ApplyWind);
+ZEND_FUNCTION(b3Shape_ApplyBuoyancy);
 ZEND_FUNCTION(b3DestroyJoint);
 ZEND_FUNCTION(b3Joint_IsValid);
 ZEND_FUNCTION(b3Joint_GetType);
@@ -2425,6 +2436,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3Shape_ComputeMassData, arginfo_b3Shape_ComputeMassData)
 	ZEND_FE(b3Shape_GetClosestPoint, arginfo_b3Shape_GetClosestPoint)
 	ZEND_FE(b3Shape_ApplyWind, arginfo_b3Shape_ApplyWind)
+	ZEND_FE(b3Shape_ApplyBuoyancy, arginfo_b3Shape_ApplyBuoyancy)
 	ZEND_FE(b3DestroyJoint, arginfo_b3DestroyJoint)
 	ZEND_FE(b3Joint_IsValid, arginfo_b3Joint_IsValid)
 	ZEND_FE(b3Joint_GetType, arginfo_b3Joint_GetType)

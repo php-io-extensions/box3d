@@ -6,7 +6,7 @@
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/box3d/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/box3d/actions/workflows/ci.yml)
-[![Box3D API](https://img.shields.io/badge/Box3D_API-99.7%25_%28774%2F776%29-blue?style=flat-square)](SUPPORT.md)
+[![Box3D API](https://img.shields.io/badge/Box3D_API-99.7%25_%28775%2F777%29-blue?style=flat-square)](SUPPORT.md)
 [![Packagist](https://img.shields.io/packagist/v/php-io-extensions/box3d?style=flat-square)](https://packagist.org/packages/php-io-extensions/box3d)
 [![PHP](https://img.shields.io/packagist/dependency-v/php-io-extensions/box3d/php?style=flat-square&label=PHP)](https://packagist.org/packages/php-io-extensions/box3d)
 [![License](https://img.shields.io/github/license/php-io-extensions/box3d?style=flat-square)](LICENSE)
@@ -20,7 +20,7 @@ A 3D scene that has things fall, roll, stack and collide needs the same machiner
 
 <b>Box3D</b> is that solver. It's Erin Catto's 3D engine, from the author of Box2D and written the same way, in portable C17: a world holds bodies, bodies carry shapes (spheres, capsules, convex hulls, triangle meshes, height fields), joints tie bodies together, and one step per frame moves everything forward with continuous collision, contact events, sensors and island sleep. It spreads that step across threads and SIMD lanes.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.11.x-nightly` that copy is Box3D **main** (currently `c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.11.x-nightly` that copy is Box3D **main** (currently `acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
 
 ## Basic usage
 
@@ -67,7 +67,7 @@ $ php falling-box.php
 |---|---|
 | OS | Linux or macOS. `composer.json` lists those two families. |
 | PHP | 8.4 or newer, NTS or ZTS. |
-| Libraries | None. Box3D ships inside the extension. Nightly vendors upstream **main** (commit `c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3`) into `lib/box3d/` unchanged and compiles it into the module. On Linux the module links `pthread` for Box3D's scheduler and `m` for its math. |
+| Libraries | None. Box3D ships inside the extension. Nightly vendors upstream **main** (commit `acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a`) into `lib/box3d/` unchanged and compiles it into the module. On Linux the module links `pthread` for Box3D's scheduler and `m` for its math. |
 
 To build it you need a C compiler and the development files of the PHP you intend to load it into:
 
@@ -126,16 +126,16 @@ box3d
 box3d support => enabled
 Version => 0.11.0
 Box3D version => 0.2.0
-Box3D commit => c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3
+Box3D commit => acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a
 ```
 
 ## API
 
-Function, struct, enum and constant names are the C names, so [Box3D's documentation](https://github.com/erincatto/box3d/tree/main/docs) is the reference: 794 functions, 119 classes and 278 constants, one stub per Box3D header in [`stubs/`](stubs) (`base`, `id`, `math_functions`, `collision`, `types`, `constants`, `box3d`), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists all 776 functions the headers declare and which are bound.
+Function, struct, enum and constant names are the C names, so [Box3D's documentation](https://github.com/erincatto/box3d/tree/main/docs) is the reference: 795 functions, 119 classes and 278 constants, one stub per Box3D header in [`stubs/`](stubs) (`base`, `id`, `math_functions`, `collision`, `types`, `constants`, `box3d`), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists all 777 functions the headers declare and which are bound.
 
 | Header | Functions | What it covers |
 |---|---|---|
-| `box3d.h` | 481 | Worlds, bodies, shapes, joints (including mover, pogo, motion-lock and tire), events, queries, casts, movers, recording and replay, debug draw, BeginStep/ContinueStep. |
+| `box3d.h` | 482 | Worlds, bodies, shapes, joints (including mover, pogo, motion-lock and tire), events, queries, casts, movers, recording and replay, debug draw, BeginStep/ContinueStep, wind and buoyancy. |
 | `collision.h` | 131 | Shapes as geometry: hulls, meshes, height fields, compounds, rays, shape casts, distance, time of impact, manifolds, the dynamic tree. |
 | `math_functions.h` | 113 | `b3Vec3`, `b3Quat`, `b3Transform`, `b3Matrix3`, `b3AABB` and the math on them. |
 | `types.h` | 24 | The `b3Default*Def()` constructors: world, body, shape, surface material, filters, every joint, explosion, debug draw. |
@@ -188,7 +188,7 @@ Point your agent at the repo and it has the same context the maintainer has. Poi
 ## Resources
 
 * [Box3D documentation](https://github.com/erincatto/box3d/tree/main/docs): the manual for every call this extension binds, in the upstream repository; this README only adds what PHP changes.
-* [Box3D main](https://github.com/erincatto/box3d/tree/c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3): the upstream commit vendored in [`lib/box3d/`](lib/box3d), unchanged. Release branches vendor a published tag.
+* [Box3D main](https://github.com/erincatto/box3d/tree/acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a): the upstream commit vendored in [`lib/box3d/`](lib/box3d), unchanged. Release branches vendor a published tag.
 * [PIE](https://github.com/php/pie): the PHP Foundation's extension installer.
 * [`gen_stub.php`](https://github.com/php/php-src/blob/master/build/gen_stub.php): the php-src stub format. [`stubs/`](stubs) holds the API declarations; each `*_arginfo.h` is generated from its stub.
 * [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md): the spec the [`.okf/`](.okf/) bundle follows.

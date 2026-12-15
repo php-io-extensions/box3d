@@ -585,7 +585,9 @@ function b3Shape_ComputeMassData(b3ShapeId $shapeId): b3MassData {}
 
 function b3Shape_GetClosestPoint(b3ShapeId $shapeId, b3Vec3 $target): b3Vec3 {}
 
-function b3Shape_ApplyWind(b3ShapeId $shapeId, b3Vec3 $wind, float $drag, float $lift, float $maxSpeed, bool $wake): void {}
+function b3Shape_ApplyWind(b3ShapeId $shapeId, b3Vec3 $wind, float $drag, float $lift, bool $wake): void {}
+
+function b3Shape_ApplyBuoyancy(b3ShapeId $shapeId, b3Vec3 $waterNormal, b3Vec3 $waterPosition, float $density, b3Vec3 $waterVelocity, float $linearDrag, float $angularDrag, bool $wake): void {}
 
 function b3DestroyJoint(b3JointId $jointId, bool $wakeAttached): void {}
 

@@ -6,7 +6,7 @@ declare(strict_types=1);
 // here: they call b3HashWorldState, b3GetWorldFromId, b3InternGeometry and b3Hash64Blob, which Box3D
 // declares only in its private recording.h and physics_world.h. TaggedQuery's keys come from the private
 // b3HashQueryTag, so its port tells the two tagged queries apart by their ids and checks that their keys
-// are set and distinct.
+// are set and distinct. ThreadedBuoyancy is not here: it drives Box3D's private b3Scheduler.
 
 const RECORDING_STEP = 1.0 / 60.0;
 
@@ -630,7 +630,6 @@ it('AllOps', function (): void {
     b3Shape_EnableContactEvents($capsuleShape, true);
     b3Shape_EnableHitEvents($boxShape, true);
     b3Shape_EnablePreSolveEvents($boxShape, true);
-    b3Shape_ApplyWind($capsuleShape, v3(1.0, 0.0, 0.0), 0.1, 0.0, 10.0, true);
     b3Shape_SetSphere($sphereShape, new b3Sphere(v3(0.0, 0.0, 0.0), 0.45));
     b3Shape_SetCapsule($capsuleShape, new b3Capsule(v3(0.0, -0.3, 0.0), v3(0.0, 0.3, 0.0), 0.3));
 
@@ -854,6 +853,8 @@ it('AllOps', function (): void {
         if ($i === 6) {
             b3Body_ApplyLinearImpulseToCenter($capsuleBody, v3(2.0, 0.0, 0.0), true);
             b3Body_SetGravityScale($body, 1.0);
+            b3Shape_ApplyWind($capsuleShape, v3(1.0, 0.0, 0.0), 0.1, 0.0, true);
+            b3Shape_ApplyBuoyancy($capsuleShape, v3(0.0, 1.0, 0.0), v3(0.0, 100.0, 0.0), 2.0, v3(0.5, 0.0, 0.0), 1.0, 0.5, true);
         }
         if ($i === 3) {
             b3World_OverlapAABB($world, $box, $filter, recordingOverlap(), null);

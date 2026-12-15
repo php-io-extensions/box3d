@@ -8,7 +8,7 @@ okf_version: "0.2"
 
 # API
 
-* [Bindings](api/bindings.md) — 794 functions, 119 classes, 278 constants by header (774 / 776 of the headers); translations.
+* [Bindings](api/bindings.md) — 795 functions, 119 classes, 278 constants by header (775 / 777 of the headers); translations.
 
 # Architecture
 

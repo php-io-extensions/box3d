@@ -5605,15 +5605,13 @@ ZEND_FUNCTION(b3Shape_ApplyWind)
 	b3Vec3 wind;
 	double drag_in;
 	double lift_in;
-	double maxSpeed_in;
 	bool wake;
 
-	ZEND_PARSE_PARAMETERS_START(6, 6)
+	ZEND_PARSE_PARAMETERS_START(5, 5)
 		Z_PARAM_OBJECT_OF_CLASS(shapeId_zv, box3d_ce_b3ShapeId)
 		Z_PARAM_OBJECT_OF_CLASS(wind_zv, box3d_ce_b3Vec3)
 		Z_PARAM_DOUBLE(drag_in)
 		Z_PARAM_DOUBLE(lift_in)
-		Z_PARAM_DOUBLE(maxSpeed_in)
 		Z_PARAM_BOOL(wake)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -5621,7 +5619,52 @@ ZEND_FUNCTION(b3Shape_ApplyWind)
 	if (box3d_shape_id_of(shapeId_zv, &shapeId, false) == FAILURE) goto fail;
 	if (box3d_b3Vec3_from_zval(wind_zv, &wind, &frame) == FAILURE) goto fail;
 	box3d_world_ctx *box3d_prev = box3d_world_push(box3d_world_of_index((uint16_t) (shapeId.world0 + 1)));
-	b3Shape_ApplyWind(shapeId, wind, (float) drag_in, (float) lift_in, (float) maxSpeed_in, wake);
+	b3Shape_ApplyWind(shapeId, wind, (float) drag_in, (float) lift_in, wake);
+	box3d_world_pop(box3d_prev);
+	if (box3d_call_failed()) goto fail;
+	box3d_frame_free(&frame);
+	return;
+
+fail:
+	box3d_frame_free(&frame);
+	RETURN_THROWS();
+}
+
+
+ZEND_FUNCTION(b3Shape_ApplyBuoyancy)
+{
+	box3d_frame frame;
+	zval *shapeId_zv;
+	b3ShapeId shapeId;
+	zval *waterNormal_zv;
+	b3Vec3 waterNormal;
+	zval *waterPosition_zv;
+	b3Pos waterPosition;
+	double density_in;
+	zval *waterVelocity_zv;
+	b3Vec3 waterVelocity;
+	double linearDrag_in;
+	double angularDrag_in;
+	bool wake;
+
+	ZEND_PARSE_PARAMETERS_START(8, 8)
+		Z_PARAM_OBJECT_OF_CLASS(shapeId_zv, box3d_ce_b3ShapeId)
+		Z_PARAM_OBJECT_OF_CLASS(waterNormal_zv, box3d_ce_b3Vec3)
+		Z_PARAM_OBJECT_OF_CLASS(waterPosition_zv, box3d_ce_b3Vec3)
+		Z_PARAM_DOUBLE(density_in)
+		Z_PARAM_OBJECT_OF_CLASS(waterVelocity_zv, box3d_ce_b3Vec3)
+		Z_PARAM_DOUBLE(linearDrag_in)
+		Z_PARAM_DOUBLE(angularDrag_in)
+		Z_PARAM_BOOL(wake)
+	ZEND_PARSE_PARAMETERS_END();
+
+	box3d_frame_init(&frame);
+	if (box3d_shape_id_of(shapeId_zv, &shapeId, false) == FAILURE) goto fail;
+	if (box3d_b3Vec3_from_zval(waterNormal_zv, &waterNormal, &frame) == FAILURE) goto fail;
+	if (box3d_b3Vec3_from_zval(waterPosition_zv, &waterPosition, &frame) == FAILURE) goto fail;
+	if (box3d_b3Vec3_from_zval(waterVelocity_zv, &waterVelocity, &frame) == FAILURE) goto fail;
+	box3d_world_ctx *box3d_prev = box3d_world_push(box3d_world_of_index((uint16_t) (shapeId.world0 + 1)));
+	b3Shape_ApplyBuoyancy(shapeId, waterNormal, waterPosition, (float) density_in, waterVelocity, (float) linearDrag_in, (float) angularDrag_in, wake);
 	box3d_world_pop(box3d_prev);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);

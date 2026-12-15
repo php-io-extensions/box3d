@@ -175,7 +175,8 @@ it('pushes a shape downwind', function (): void {
     $body = dynamicBody($world);
     $shape = sphereOn($body);
 
-    b3Shape_ApplyWind($shape, new b3Vec3(20.0, 0.0, 0.0), 1.0, 0.0, 100.0, true);
+    b3World_Step($world, 1.0 / 60.0, 4);
+    b3Shape_ApplyWind($shape, new b3Vec3(20.0, 0.0, 0.0), 1.0, 0.0, true);
     b3World_Step($world, 1.0 / 60.0, 4);
 
     expect(b3Body_GetLinearVelocity($body)->x)->toBeGreaterThan(0.0);

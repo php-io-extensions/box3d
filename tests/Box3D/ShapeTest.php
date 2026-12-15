@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 // Box3D main test/test_shape.c, ShapeTest. Box3D computes its expected values in float; the
 // port rounds each step with f32() where a tolerance of FLT_EPSILON leaves no room for double.
-// PointInShapeTest is compiled out (#if 0) in Box3D and is not run there either.
+// PointInShapeTest is compiled out (#if 0) in Box3D and is not run there either. SubmergedCapsuleTest
+// and SubmergedHullTest call private b3ComputeSubmerged*; ShapeSetGeometryCentroidTest reads private
+// shape internals.
 
 function shapeCapsule(): b3Capsule
 {
@@ -171,6 +173,299 @@ it('ShapeAABBTest', function (): void {
 
     $b = b3ComputeHullAABB(shapeBox(), b3Transform_identity());
     expect([...xyz($b->lowerBound), ...xyz($b->upperBound)])->toEqualWithDelta([-1.0, -1.0, -1.0, 1.0, 1.0, 1.0], FLT_EPSILON);
+});
+
+it('ShapeApplyWindWakeTest', function (): void {
+    $worldDef = b3DefaultWorldDef();
+    $worldDef->gravity = b3Vec3_zero();
+    $worldId = b3CreateWorld($worldDef);
+
+    $bodyDef = b3DefaultBodyDef();
+    $bodyDef->type = b3_dynamicBody;
+    $bodyDef->isAwake = false;
+    $bodyId = b3CreateBody($worldId, $bodyDef);
+
+    $shapeId = b3CreateHullShape($bodyId, b3DefaultShapeDef(), b3MakeBoxHull(0.25, 0.25, 0.25));
+
+    b3World_Step($worldId, 1.0 / 60.0, 4);
+    expect(b3Body_IsAwake($bodyId))->toBeFalse();
+
+    b3Shape_ApplyWind($shapeId, v3(20.0, 0.0, 0.0), 1.0, 0.0, false);
+    expect(b3Body_IsAwake($bodyId))->toBeFalse();
+
+    b3Shape_ApplyWind($shapeId, v3(20.0, 0.0, 0.0), 1.0, 0.0, true);
+    expect(b3Body_IsAwake($bodyId))->toBeTrue();
+
+    b3World_Step($worldId, 1.0 / 60.0, 4);
+    expect(b3Body_GetLinearVelocity($bodyId)->x)->toBeGreaterThan(0.0);
+
+    b3DestroyWorld($worldId);
+});
+
+it('ShapeWindStabilityTest', function (): void {
+    $worldDef = b3DefaultWorldDef();
+    $worldDef->gravity = b3Vec3_zero();
+    $worldId = b3CreateWorld($worldDef);
+
+    $bodyDef = b3DefaultBodyDef();
+    $bodyDef->type = b3_dynamicBody;
+    $bodyDef->linearDamping = 0.0;
+    $bodyDef->angularDamping = 0.0;
+
+    $shapeDef = b3DefaultShapeDef();
+    $shapeDef->density = 1.0;
+
+    $bodyDef->position = v3(0.0, 0.0, 0.0);
+    $sphereBodyId = b3CreateBody($worldId, $bodyDef);
+    $sphereShapeId = b3CreateSphereShape($sphereBodyId, $shapeDef, new b3Sphere(v3(0.0, 0.0, 0.0), 0.1));
+
+    $bodyDef->position = v3(0.0, 2.0, 0.0);
+    $boxBodyId = b3CreateBody($worldId, $bodyDef);
+    $thinBox = b3MakeBoxHull(0.025, 0.125, 0.125);
+    $boxShapeId = b3CreateHullShape($boxBodyId, $shapeDef, $thinBox);
+
+    $bodyDef->position = v3(0.0, 4.0, 0.0);
+    $bodyDef->angularVelocity = v3(100.0, 10.0, 50.0);
+    $spinBodyId = b3CreateBody($worldId, $bodyDef);
+    $lightShapeDef = b3DefaultShapeDef();
+    $lightShapeDef->density = 0.05;
+    $spinShapeId = b3CreateHullShape($spinBodyId, $lightShapeDef, $thinBox);
+
+    b3World_Step($worldId, 1.0 / 60.0, 1);
+
+    $initialSpinSpeed = b3Length(b3Body_GetAngularVelocity($spinBodyId));
+    $wind = v3(20.0, 0.0, 0.0);
+    $bodyIds = [$sphereBodyId, $boxBodyId];
+    for ($i = 0; $i < 120; ++$i) {
+        b3Shape_ApplyWind($sphereShapeId, $wind, 1.0, 0.0, true);
+        b3Shape_ApplyWind($boxShapeId, $wind, 1.0, 0.0, true);
+        b3Shape_ApplyWind($spinShapeId, b3Vec3_zero(), 1.0, 0.0, true);
+        b3World_Step($worldId, 1.0 / 60.0, 1);
+
+        foreach ($bodyIds as $id) {
+            $v = b3Body_GetLinearVelocity($id);
+            expect($v->x)->toBeLessThanOrEqual(1.0001 * $wind->x)
+                ->and($v->y)->toEqualWithDelta(0.0, 0.001)
+                ->and($v->z)->toEqualWithDelta(0.0, 0.001);
+        }
+
+        $w = b3Body_GetAngularVelocity($spinBodyId);
+        expect(b3IsValidVec3($w))->toBeTrue()
+            ->and(b3Length($w))->toBeLessThanOrEqual(1.001 * $initialSpinSpeed);
+    }
+
+    expect(b3Body_GetLinearVelocity($sphereBodyId)->x)->toBeGreaterThan(19.0)
+        ->and(b3Body_GetLinearVelocity($boxBodyId)->x)->toBeGreaterThan(19.0)
+        ->and(b3Length(b3Body_GetAngularVelocity($spinBodyId)))->toBeLessThan(0.9 * $initialSpinSpeed);
+
+    b3DestroyWorld($worldId);
+});
+
+it('ShapeApplyBuoyancyTest', function (): void {
+    $worldId = b3CreateWorld(b3DefaultWorldDef());
+
+    $bodyDef = b3DefaultBodyDef();
+    $bodyDef->type = b3_dynamicBody;
+    $shapeDef = b3DefaultShapeDef();
+    $shapeDef->density = 1.0;
+
+    $bodyDef->position = v3(-4.0, 2.0, 0.0);
+    $sphereBodyId = b3CreateBody($worldId, $bodyDef);
+    $sphereShapeId = b3CreateSphereShape($sphereBodyId, $shapeDef, new b3Sphere(v3(0.0, 0.0, 0.0), 0.5));
+
+    $bodyDef->position = v3(0.0, 2.0, 0.0);
+    $boxBodyId = b3CreateBody($worldId, $bodyDef);
+    $boxShapeId = b3CreateHullShape($boxBodyId, $shapeDef, b3MakeBoxHull(1.0, 0.25, 1.0));
+
+    $bodyDef->position = v3(4.0, 2.0, 0.0);
+    $capsuleBodyId = b3CreateBody($worldId, $bodyDef);
+    $capsuleShapeId = b3CreateCapsuleShape($capsuleBodyId, $shapeDef, new b3Capsule(v3(-0.5, 0.0, 0.0), v3(0.5, 0.0, 0.0), 0.25));
+
+    $bodyDef->position = v3(8.0, 2.0, 0.0);
+    $cylinderBodyId = b3CreateBody($worldId, $bodyDef);
+    $cylinder = b3CreateCylinder(0.5, 1.0, -0.25, 32);
+    $cylinderShapeId = b3CreateHullShape($cylinderBodyId, $shapeDef, $cylinder);
+    b3DestroyHull($cylinder);
+
+    $up = v3(0.0, 1.0, 0.0);
+    $waterPosition = v3(0.0, 0.0, 0.0);
+    $shapeIds = [$sphereShapeId, $boxShapeId, $capsuleShapeId, $cylinderShapeId];
+    $bodyIds = [$sphereBodyId, $boxBodyId, $capsuleBodyId, $cylinderBodyId];
+
+    for ($i = 0; $i < 600; ++$i) {
+        foreach ($shapeIds as $shapeId) {
+            b3Shape_ApplyBuoyancy($shapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 2.0, 1.0, true);
+        }
+        b3World_Step($worldId, 1.0 / 60.0, 4);
+    }
+
+    foreach ($bodyIds as $id) {
+        expect(b3Body_GetPosition($id)->y)->toEqualWithDelta(0.0, 0.002)
+            ->and(b3Length(b3Body_GetLinearVelocity($id)))->toEqualWithDelta(0.0, 0.01);
+    }
+
+    b3Body_SetAwake($boxBodyId, false);
+    b3Shape_ApplyBuoyancy($boxShapeId, $up, v3(0.0, -10.0, 0.0), 2.0, b3Vec3_zero(), 2.0, 1.0, true);
+    expect(b3Body_IsAwake($boxBodyId))->toBeFalse();
+
+    b3Shape_ApplyBuoyancy($boxShapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 2.0, 1.0, false);
+    expect(b3Body_IsAwake($boxBodyId))->toBeFalse();
+
+    b3Shape_ApplyBuoyancy($boxShapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 2.0, 1.0, true);
+    expect(b3Body_IsAwake($boxBodyId))->toBeTrue();
+
+    b3Body_Disable($boxBodyId);
+    b3Shape_ApplyBuoyancy($boxShapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 2.0, 1.0, true);
+    b3Shape_ApplyWind($boxShapeId, v3(10.0, 0.0, 0.0), 1.0, 1.0, true);
+    expect(b3Body_IsEnabled($boxBodyId))->toBeFalse();
+
+    b3DestroyWorld($worldId);
+});
+
+it('ShapeBuoyancyDragStabilityTest', function (): void {
+    $worldDef = b3DefaultWorldDef();
+    $worldDef->gravity = b3Vec3_zero();
+    $worldId = b3CreateWorld($worldDef);
+
+    $bodyDef = b3DefaultBodyDef();
+    $bodyDef->type = b3_dynamicBody;
+    $bodyDef->linearVelocity = v3(5.0, 0.0, 0.0);
+    $bodyDef->angularVelocity = v3(0.0, 6.0, 8.0);
+    $bodyDef->linearDamping = 0.0;
+    $bodyDef->angularDamping = 0.0;
+    $bodyId = b3CreateBody($worldId, $bodyDef);
+
+    $shapeDef = b3DefaultShapeDef();
+    $shapeDef->density = 0.01;
+    $shapeId = b3CreateHullShape($bodyId, $shapeDef, b3MakeBoxHull(0.5, 0.5, 0.5));
+
+    b3World_Step($worldId, 1.0 / 60.0, 1);
+
+    $up = v3(0.0, 1.0, 0.0);
+    $waterPosition = v3(0.0, 10.0, 0.0);
+
+    for ($i = 0; $i < 120; ++$i) {
+        b3Shape_ApplyBuoyancy($shapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 5.0, 5.0, true);
+        b3World_Step($worldId, 1.0 / 60.0, 1);
+
+        expect(b3Length(b3Body_GetLinearVelocity($bodyId)))->toBeLessThanOrEqual(5.0)
+            ->and(b3Length(b3Body_GetAngularVelocity($bodyId)))->toBeLessThanOrEqual(10.0);
+    }
+
+    expect(b3Length(b3Body_GetLinearVelocity($bodyId)))->toEqualWithDelta(0.0, 0.001)
+        ->and(b3Length(b3Body_GetAngularVelocity($bodyId)))->toEqualWithDelta(0.0, 0.001);
+
+    b3DestroyWorld($worldId);
+});
+
+it('ShapeBuoyancyContinuityTest', function (): void {
+    $worldId = b3CreateWorld(b3DefaultWorldDef());
+    b3World_Step($worldId, 1.0 / 60.0, 1);
+
+    $tiltedCapsule = new b3Capsule(v3(-0.5, 0.1, 0.2), v3(0.4, -0.2, -0.1), 0.3);
+    $boxRotation = b3MakeQuatFromAxisAngle(b3Normalize(v3(1.0, 2.0, 3.0)), 0.4);
+    $offsetBox = b3MakeTransformedBoxHull(0.6, 0.2, 0.3, new b3Transform(v3(0.1, 0.2, -0.1), $boxRotation));
+    $rotation = b3MakeQuatFromAxisAngle(b3Normalize(v3(0.3, -1.0, 0.5)), 0.7);
+    $angularVelocity = v3(2.0, -1.0, 0.5);
+
+    for ($type = 0; $type < 2; ++$type) {
+        $velocities = [];
+        $angularDeltas = [];
+        for ($pass = 0; $pass < 2; ++$pass) {
+            $bodyDef = b3DefaultBodyDef();
+            $bodyDef->type = b3_dynamicBody;
+            $bodyDef->gravityScale = 0.0;
+            $bodyDef->position = v3(3.0 * $type, 0.0, 0.0);
+            $bodyDef->rotation = $rotation;
+            $bodyDef->angularVelocity = $angularVelocity;
+            $bodyId = b3CreateBody($worldId, $bodyDef);
+
+            $shapeDef = b3DefaultShapeDef();
+            $shapeDef->density = 1.0;
+            $xf = new b3Transform(v3(3.0 * $type, 0.0, 0.0), $rotation);
+            $top = -PHP_FLOAT_MAX;
+            if ($type === 0) {
+                $shapeId = b3CreateCapsuleShape($bodyId, $shapeDef, $tiltedCapsule);
+                $top = b3MaxFloat(b3TransformPoint($xf, $tiltedCapsule->center1)->y, b3TransformPoint($xf, $tiltedCapsule->center2)->y) + $tiltedCapsule->radius;
+            } else {
+                $shapeId = b3CreateHullShape($bodyId, $shapeDef, $offsetBox);
+                foreach (b3GetHullPoints($offsetBox) as $point) {
+                    $top = b3MaxFloat($top, b3TransformPoint($xf, $point)->y);
+                }
+            }
+
+            $offset = $pass === 0 ? $top + 0.01 : $top - 0.0001;
+            b3Shape_ApplyBuoyancy($shapeId, v3(0.0, 1.0, 0.0), v3(0.0, $offset, 0.0), 2.0, b3Vec3_zero(), 0.0, 1.0, true);
+
+            b3World_Step($worldId, 1.0 / 60.0, 1);
+            $velocities[$pass] = b3Body_GetLinearVelocity($bodyId)->y;
+            $angularDeltas[$pass] = b3Sub(b3Body_GetAngularVelocity($bodyId), $angularVelocity);
+            b3DestroyBody($bodyId);
+        }
+
+        expect($velocities[0])->toBeGreaterThan(0.0)
+            ->and($velocities[1] / $velocities[0] - 1.0)->toEqualWithDelta(0.0, 0.0001);
+
+        $angularScale = b3Length($angularDeltas[0]);
+        expect($angularScale)->toBeGreaterThan(0.0)
+            ->and(b3Length(b3Sub($angularDeltas[1], $angularDeltas[0])) / $angularScale)->toEqualWithDelta(0.0, 0.0001);
+    }
+
+    b3DestroyWorld($worldId);
+});
+
+it('ShapeBuoyancyRightingTest', function (): void {
+    $worldId = b3CreateWorld(b3DefaultWorldDef());
+
+    $log = new b3Capsule(v3(-1.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), 0.25);
+    $plate = b3MakeBoxHull(1.0, 0.1, 0.6);
+
+    $axes = [v3(1.0, 2.0, 0.5), v3(-0.3, 0.2, 1.0), v3(0.0, 1.0, 0.0), v3(1.0, -1.0, 1.0)];
+    $angles = [1.2, 0.9, 2.0, 2.5];
+    $count = count($angles);
+
+    $bodyIds = [];
+    $shapeIds = [];
+    for ($i = 0; $i < $count; ++$i) {
+        for ($type = 0; $type < 2; ++$type) {
+            $bodyDef = b3DefaultBodyDef();
+            $bodyDef->type = b3_dynamicBody;
+            $bodyDef->position = v3(4.0 * $i, 1.0, 4.0 * $type);
+            $bodyDef->rotation = b3MakeQuatFromAxisAngle(b3Normalize($axes[$i]), $angles[$i]);
+            $bodyDef->enableSleep = false;
+            $bodyId = b3CreateBody($worldId, $bodyDef);
+
+            $shapeDef = b3DefaultShapeDef();
+            $shapeDef->density = $type === 0 ? 1.0 : 0.6;
+            $shapeId = $type === 0
+                ? b3CreateCapsuleShape($bodyId, $shapeDef, $log)
+                : b3CreateHullShape($bodyId, $shapeDef, $plate);
+            $bodyIds[2 * $i + $type] = $bodyId;
+            $shapeIds[2 * $i + $type] = $shapeId;
+        }
+    }
+
+    $up = v3(0.0, 1.0, 0.0);
+    $waterPosition = v3(0.0, 0.0, 0.0);
+
+    for ($step = 0; $step < 1200; ++$step) {
+        foreach ($shapeIds as $shapeId) {
+            b3Shape_ApplyBuoyancy($shapeId, $up, $waterPosition, 2.0, b3Vec3_zero(), 1.0, 1.0, true);
+        }
+        b3World_Step($worldId, 1.0 / 60.0, 4);
+    }
+
+    for ($i = 0; $i < $count; ++$i) {
+        $q = b3Body_GetRotation($bodyIds[2 * $i]);
+        $axis = b3RotateVector($q, b3Vec3_axisX());
+        expect(b3Dot($axis, $up))->toEqualWithDelta(0.0, 0.02);
+
+        $q = b3Body_GetRotation($bodyIds[2 * $i + 1]);
+        $thin = b3RotateVector($q, b3Vec3_axisY());
+        expect(b3AbsFloat(b3Dot($thin, $up)))->toBeGreaterThan(0.999);
+    }
+
+    b3DestroyWorld($worldId);
 });
 
 it('RayCastShapeTest', function (): void {
