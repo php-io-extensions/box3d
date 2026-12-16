@@ -2131,11 +2131,19 @@ final class b3ContactHitEvent
 
     public float $approachSpeed = 0.0;
 
+    public b3Vec3 $linearVelocityA;
+
+    public b3Vec3 $angularVelocityA;
+
+    public b3Vec3 $linearVelocityB;
+
+    public b3Vec3 $angularVelocityB;
+
     public int $userMaterialIdA = 0;
 
     public int $userMaterialIdB = 0;
 
-    public function __construct(b3ShapeId $shapeIdA = new b3ShapeId(), b3ShapeId $shapeIdB = new b3ShapeId(), b3ContactId $contactId = new b3ContactId(), b3Vec3 $point = new b3Vec3(), b3Vec3 $normal = new b3Vec3(), float $approachSpeed = 0.0, int $userMaterialIdA = 0, int $userMaterialIdB = 0) {}
+    public function __construct(b3ShapeId $shapeIdA = new b3ShapeId(), b3ShapeId $shapeIdB = new b3ShapeId(), b3ContactId $contactId = new b3ContactId(), b3Vec3 $point = new b3Vec3(), b3Vec3 $normal = new b3Vec3(), float $approachSpeed = 0.0, b3Vec3 $linearVelocityA = new b3Vec3(), b3Vec3 $angularVelocityA = new b3Vec3(), b3Vec3 $linearVelocityB = new b3Vec3(), b3Vec3 $angularVelocityB = new b3Vec3(), int $userMaterialIdA = 0, int $userMaterialIdB = 0) {}
 }
 
 final class b3ContactEvents

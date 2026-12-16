@@ -56,8 +56,20 @@ it('copies contact, hit, body, sensor, and joint events that stay readable after
 
     expect($began)->not->toBeEmpty()
         ->and($began[0])->toBeInstanceOf(b3ContactBeginTouchEvent::class)
-        ->and($hits)->not->toBeEmpty()
-        ->and($hits[0]->approachSpeed)->toBeGreaterThan(1.0)
+        ->and($hits)->not->toBeEmpty();
+
+    $hit = $hits[0];
+    $sphereIsA = B3_ID_EQUALS(b3Shape_GetBody($hit->shapeIdA), $ball);
+    $sphereLin = $sphereIsA ? $hit->linearVelocityA : $hit->linearVelocityB;
+    $groundLin = $sphereIsA ? $hit->linearVelocityB : $hit->linearVelocityA;
+
+    expect($hit->approachSpeed)->toBeGreaterThan(1.0)
+        ->and($hit->linearVelocityA)->toBeInstanceOf(b3Vec3::class)
+        ->and($hit->angularVelocityA)->toBeInstanceOf(b3Vec3::class)
+        ->and($hit->linearVelocityB)->toBeInstanceOf(b3Vec3::class)
+        ->and($hit->angularVelocityB)->toBeInstanceOf(b3Vec3::class)
+        ->and($sphereLin->y)->toBeLessThan(-1.0)
+        ->and(b3Length($groundLin))->toEqualWithDelta(0.0, 0.01)
         ->and($moves)->not->toBeEmpty()
         ->and($moves[0])->toBeInstanceOf(b3BodyMoveEvent::class)
         ->and($sensed)->not->toBeEmpty()

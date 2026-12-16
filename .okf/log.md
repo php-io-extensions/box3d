@@ -9,3 +9,7 @@
 ## 2026-12-15
 
 * Nightly sync to Box3D main `acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a` (`b3GetVersion()` 0.2.0), one commit past `c49bcc6`: buoyancy for convex shapes and internal wind clamping. Header members 776 → 777 (`b3Shape_ApplyBuoyancy`); `b3Shape_ApplyWind` dropped `maxSpeed`. Bound 774 → 775; still unbound `b3SetAllocator` and `b3SetAssertFcn`. Classes 119, constants 278. `b3World_DumpShapeBounds` remains declared with no upstream definition; `src/world.c` supplies a no-op so the module links. Suite 390 passed, 6 skipped (probe tests) on PHP 8.4 NTS Linux. [bindings](api/bindings.md), [library](architecture/library.md).
+
+## 2026-12-16
+
+* Nightly sync to Box3D main `804557eb957ae77454c33f09b34a23bd4ffb0708` (`b3GetVersion()` 0.2.0), one commit past `acf1467`: hit event velocities. `b3ContactHitEvent` gains `linearVelocityA`, `angularVelocityA`, `linearVelocityB`, `angularVelocityB` (pre-solver CoM linear/angular; zero for a static body). Header member count unchanged (777); bound 775 / 777; still unbound `b3SetAllocator` and `b3SetAssertFcn`. Classes 119, constants 278. `b3World_DumpShapeBounds` remains declared with no upstream definition; `src/world.c` supplies a no-op so the module links. Suite 390 passed, 6 skipped (probe tests) on PHP 8.4 NTS Linux. [bindings](api/bindings.md), [library](architecture/library.md).

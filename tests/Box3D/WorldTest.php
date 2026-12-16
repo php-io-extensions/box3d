@@ -360,6 +360,7 @@ it('TestHitEvents', function (): void {
     $bodyDef->gravityScale = 0.0;
     $bodyDef->position = v3(0.0, 2.0, 0.0);
     $bodyDef->linearVelocity = v3(0.0, -30.0, 0.0);
+    $bodyDef->angularVelocity = v3(0.0, 0.0, 5.0);
     $sphereBodyId = b3CreateBody($worldId, $bodyDef);
     $shapeDef = b3DefaultShapeDef();
     $shapeDef->density = 1.0;
@@ -369,12 +370,24 @@ it('TestHitEvents', function (): void {
 
     $hitCount = 0;
     $hit = null;
+    $sphereLinearVelocity = null;
+    $sphereAngularVelocity = null;
+    $groundLinearVelocity = null;
     for ($i = 0; $i < 30; ++$i) {
         b3World_Step($worldId, 1.0 / 60.0, 4);
 
         $events = b3World_GetContactEvents($worldId);
         if ($events->hitCount > 0 && $hitCount === 0) {
             $hit = $events->hitEvents[0];
+            if (B3_ID_EQUALS(b3Shape_GetBody($hit->shapeIdA), $sphereBodyId)) {
+                $sphereLinearVelocity = $hit->linearVelocityA;
+                $sphereAngularVelocity = $hit->angularVelocityA;
+                $groundLinearVelocity = $hit->linearVelocityB;
+            } else {
+                $sphereLinearVelocity = $hit->linearVelocityB;
+                $sphereAngularVelocity = $hit->angularVelocityB;
+                $groundLinearVelocity = $hit->linearVelocityA;
+            }
         }
         $hitCount += $events->hitCount;
     }
@@ -386,7 +399,10 @@ it('TestHitEvents', function (): void {
         // Head-on vertical impact: the normal lies along Y.
         ->and($hit->normal->x)->toEqualWithDelta(0.0, 0.01)
         ->and($hit->normal->z)->toEqualWithDelta(0.0, 0.01)
-        ->and(in_array(7, [$hit->userMaterialIdA, $hit->userMaterialIdB], true))->toBeTrue();
+        ->and(in_array(7, [$hit->userMaterialIdA, $hit->userMaterialIdB], true))->toBeTrue()
+        ->and($sphereLinearVelocity->y + 30.0)->toEqualWithDelta(0.0, 0.01)
+        ->and($sphereAngularVelocity->z - 5.0)->toEqualWithDelta(0.0, 0.01)
+        ->and(b3Length($groundLinearVelocity))->toEqualWithDelta(0.0, 0.01);
 });
 
 it('TestCompoundHitEvents', function (): void {

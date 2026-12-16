@@ -2842,6 +2842,10 @@ zend_result box3d_b3ContactHitEvent_from_zval(zval *zv, b3ContactHitEvent *s, bo
 	if (box3d_prop_struct(o, ZEND_STRL("point"), box3d_from_slot_b3Vec3, &s->point, frame) == FAILURE) return FAILURE;
 	if (box3d_prop_struct(o, ZEND_STRL("normal"), box3d_from_slot_b3Vec3, &s->normal, frame) == FAILURE) return FAILURE;
 	if (box3d_prop_f32(o, ZEND_STRL("approachSpeed"), &s->approachSpeed) == FAILURE) return FAILURE;
+	if (box3d_prop_struct(o, ZEND_STRL("linearVelocityA"), box3d_from_slot_b3Vec3, &s->linearVelocityA, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_struct(o, ZEND_STRL("angularVelocityA"), box3d_from_slot_b3Vec3, &s->angularVelocityA, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_struct(o, ZEND_STRL("linearVelocityB"), box3d_from_slot_b3Vec3, &s->linearVelocityB, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_struct(o, ZEND_STRL("angularVelocityB"), box3d_from_slot_b3Vec3, &s->angularVelocityB, frame) == FAILURE) return FAILURE;
 	if (box3d_prop_u64(o, ZEND_STRL("userMaterialIdA"), &s->userMaterialIdA) == FAILURE) return FAILURE;
 	if (box3d_prop_u64(o, ZEND_STRL("userMaterialIdB"), &s->userMaterialIdB) == FAILURE) return FAILURE;
 	return SUCCESS;
@@ -2857,6 +2861,10 @@ zend_result box3d_b3ContactHitEvent_to_zval(const b3ContactHitEvent *s, zval *zv
 	if (box3d_put_struct(o, ZEND_STRL("point"), box3d_to_slot_b3Vec3, &s->point) == FAILURE) goto fail;
 	if (box3d_put_struct(o, ZEND_STRL("normal"), box3d_to_slot_b3Vec3, &s->normal) == FAILURE) goto fail;
 	box3d_put_f32(o, ZEND_STRL("approachSpeed"), s->approachSpeed);
+	if (box3d_put_struct(o, ZEND_STRL("linearVelocityA"), box3d_to_slot_b3Vec3, &s->linearVelocityA) == FAILURE) goto fail;
+	if (box3d_put_struct(o, ZEND_STRL("angularVelocityA"), box3d_to_slot_b3Vec3, &s->angularVelocityA) == FAILURE) goto fail;
+	if (box3d_put_struct(o, ZEND_STRL("linearVelocityB"), box3d_to_slot_b3Vec3, &s->linearVelocityB) == FAILURE) goto fail;
+	if (box3d_put_struct(o, ZEND_STRL("angularVelocityB"), box3d_to_slot_b3Vec3, &s->angularVelocityB) == FAILURE) goto fail;
 	box3d_put_u64(o, ZEND_STRL("userMaterialIdA"), s->userMaterialIdA);
 	box3d_put_u64(o, ZEND_STRL("userMaterialIdB"), s->userMaterialIdB);
 	return SUCCESS;

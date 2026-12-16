@@ -1299,10 +1299,14 @@ ZEND_METHOD(b3ContactHitEvent, __construct)
 	zval *point_zv = NULL;
 	zval *normal_zv = NULL;
 	zval *approachSpeed_zv = NULL;
+	zval *linearVelocityA_zv = NULL;
+	zval *angularVelocityA_zv = NULL;
+	zval *linearVelocityB_zv = NULL;
+	zval *angularVelocityB_zv = NULL;
 	zval *userMaterialIdA_zv = NULL;
 	zval *userMaterialIdB_zv = NULL;
 
-	ZEND_PARSE_PARAMETERS_START(0, 8)
+	ZEND_PARSE_PARAMETERS_START(0, 12)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL(shapeIdA_zv)
 		Z_PARAM_ZVAL(shapeIdB_zv)
@@ -1310,6 +1314,10 @@ ZEND_METHOD(b3ContactHitEvent, __construct)
 		Z_PARAM_ZVAL(point_zv)
 		Z_PARAM_ZVAL(normal_zv)
 		Z_PARAM_ZVAL(approachSpeed_zv)
+		Z_PARAM_ZVAL(linearVelocityA_zv)
+		Z_PARAM_ZVAL(angularVelocityA_zv)
+		Z_PARAM_ZVAL(linearVelocityB_zv)
+		Z_PARAM_ZVAL(angularVelocityB_zv)
 		Z_PARAM_ZVAL(userMaterialIdA_zv)
 		Z_PARAM_ZVAL(userMaterialIdB_zv)
 	ZEND_PARSE_PARAMETERS_END();
@@ -1320,6 +1328,10 @@ ZEND_METHOD(b3ContactHitEvent, __construct)
 	box3d_ctor_set_struct(o, ZEND_STRL("point"), point_zv, box3d_ce_b3Vec3);
 	box3d_ctor_set_struct(o, ZEND_STRL("normal"), normal_zv, box3d_ce_b3Vec3);
 	box3d_ctor_set(o, ZEND_STRL("approachSpeed"), approachSpeed_zv);
+	box3d_ctor_set_struct(o, ZEND_STRL("linearVelocityA"), linearVelocityA_zv, box3d_ce_b3Vec3);
+	box3d_ctor_set_struct(o, ZEND_STRL("angularVelocityA"), angularVelocityA_zv, box3d_ce_b3Vec3);
+	box3d_ctor_set_struct(o, ZEND_STRL("linearVelocityB"), linearVelocityB_zv, box3d_ce_b3Vec3);
+	box3d_ctor_set_struct(o, ZEND_STRL("angularVelocityB"), angularVelocityB_zv, box3d_ce_b3Vec3);
 	box3d_ctor_set(o, ZEND_STRL("userMaterialIdA"), userMaterialIdA_zv);
 	box3d_ctor_set(o, ZEND_STRL("userMaterialIdB"), userMaterialIdB_zv);
 }

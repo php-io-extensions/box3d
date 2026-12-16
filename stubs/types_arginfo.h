@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 43c5cd0514a053dc528127445d37c0f680caeb16 */
+ * Stub hash: e0806374fc78897b076d2f24df12238bf37449d6 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_emptyDistanceCache, 0, 0, b3SimplexCache, 0)
 ZEND_END_ARG_INFO()
@@ -453,6 +453,10 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3ContactHitEvent___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, point, b3Vec3, 0, "new b3Vec3()")
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, normal, b3Vec3, 0, "new b3Vec3()")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, approachSpeed, IS_DOUBLE, 0, "0.0")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, linearVelocityA, b3Vec3, 0, "new b3Vec3()")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, angularVelocityA, b3Vec3, 0, "new b3Vec3()")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, linearVelocityB, b3Vec3, 0, "new b3Vec3()")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, angularVelocityB, b3Vec3, 0, "new b3Vec3()")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, userMaterialIdA, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, userMaterialIdB, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
@@ -3853,6 +3857,34 @@ static zend_class_entry *register_class_b3ContactHitEvent(void)
 	zend_string *property_approachSpeed_name = zend_string_init("approachSpeed", sizeof("approachSpeed") - 1, 1);
 	zend_declare_typed_property(class_entry, property_approachSpeed_name, &property_approachSpeed_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_DOUBLE));
 	zend_string_release(property_approachSpeed_name);
+
+	zval property_linearVelocityA_default_value;
+	ZVAL_UNDEF(&property_linearVelocityA_default_value);
+	zend_string *property_linearVelocityA_name = zend_string_init("linearVelocityA", sizeof("linearVelocityA") - 1, 1);
+	zend_string *property_linearVelocityA_class_b3Vec3 = zend_string_init("b3Vec3", sizeof("b3Vec3")-1, 1);
+	zend_declare_typed_property(class_entry, property_linearVelocityA_name, &property_linearVelocityA_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_linearVelocityA_class_b3Vec3, 0, 0));
+	zend_string_release(property_linearVelocityA_name);
+
+	zval property_angularVelocityA_default_value;
+	ZVAL_UNDEF(&property_angularVelocityA_default_value);
+	zend_string *property_angularVelocityA_name = zend_string_init("angularVelocityA", sizeof("angularVelocityA") - 1, 1);
+	zend_string *property_angularVelocityA_class_b3Vec3 = zend_string_init("b3Vec3", sizeof("b3Vec3")-1, 1);
+	zend_declare_typed_property(class_entry, property_angularVelocityA_name, &property_angularVelocityA_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_angularVelocityA_class_b3Vec3, 0, 0));
+	zend_string_release(property_angularVelocityA_name);
+
+	zval property_linearVelocityB_default_value;
+	ZVAL_UNDEF(&property_linearVelocityB_default_value);
+	zend_string *property_linearVelocityB_name = zend_string_init("linearVelocityB", sizeof("linearVelocityB") - 1, 1);
+	zend_string *property_linearVelocityB_class_b3Vec3 = zend_string_init("b3Vec3", sizeof("b3Vec3")-1, 1);
+	zend_declare_typed_property(class_entry, property_linearVelocityB_name, &property_linearVelocityB_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_linearVelocityB_class_b3Vec3, 0, 0));
+	zend_string_release(property_linearVelocityB_name);
+
+	zval property_angularVelocityB_default_value;
+	ZVAL_UNDEF(&property_angularVelocityB_default_value);
+	zend_string *property_angularVelocityB_name = zend_string_init("angularVelocityB", sizeof("angularVelocityB") - 1, 1);
+	zend_string *property_angularVelocityB_class_b3Vec3 = zend_string_init("b3Vec3", sizeof("b3Vec3")-1, 1);
+	zend_declare_typed_property(class_entry, property_angularVelocityB_name, &property_angularVelocityB_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_angularVelocityB_class_b3Vec3, 0, 0));
+	zend_string_release(property_angularVelocityB_name);
 
 	zval property_userMaterialIdA_default_value;
 	ZVAL_LONG(&property_userMaterialIdA_default_value, 0);

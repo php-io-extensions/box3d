@@ -20,7 +20,7 @@ A 3D scene that has things fall, roll, stack and collide needs the same machiner
 
 <b>Box3D</b> is that solver. It's Erin Catto's 3D engine, from the author of Box2D and written the same way, in portable C17: a world holds bodies, bodies carry shapes (spheres, capsules, convex hulls, triangle meshes, height fields), joints tie bodies together, and one step per frame moves everything forward with continuous collision, contact events, sensors and island sleep. It spreads that step across threads and SIMD lanes.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.11.x-nightly` that copy is Box3D **main** (currently `acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.11.x-nightly` that copy is Box3D **main** (currently `804557eb957ae77454c33f09b34a23bd4ffb0708`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
 
 ## Basic usage
 
@@ -67,7 +67,7 @@ $ php falling-box.php
 |---|---|
 | OS | Linux or macOS. `composer.json` lists those two families. |
 | PHP | 8.4 or newer, NTS or ZTS. |
-| Libraries | None. Box3D ships inside the extension. Nightly vendors upstream **main** (commit `acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a`) into `lib/box3d/` unchanged and compiles it into the module. On Linux the module links `pthread` for Box3D's scheduler and `m` for its math. |
+| Libraries | None. Box3D ships inside the extension. Nightly vendors upstream **main** (commit `804557eb957ae77454c33f09b34a23bd4ffb0708`) into `lib/box3d/` unchanged and compiles it into the module. On Linux the module links `pthread` for Box3D's scheduler and `m` for its math. |
 
 To build it you need a C compiler and the development files of the PHP you intend to load it into:
 
@@ -126,7 +126,7 @@ box3d
 box3d support => enabled
 Version => 0.11.0
 Box3D version => 0.2.0
-Box3D commit => acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a
+Box3D commit => 804557eb957ae77454c33f09b34a23bd4ffb0708
 ```
 
 ## API
@@ -188,7 +188,7 @@ Point your agent at the repo and it has the same context the maintainer has. Poi
 ## Resources
 
 * [Box3D documentation](https://github.com/erincatto/box3d/tree/main/docs): the manual for every call this extension binds, in the upstream repository; this README only adds what PHP changes.
-* [Box3D main](https://github.com/erincatto/box3d/tree/acf14675405ef8071bdbfbf054b4d7ebb5a5bd1a): the upstream commit vendored in [`lib/box3d/`](lib/box3d), unchanged. Release branches vendor a published tag.
+* [Box3D main](https://github.com/erincatto/box3d/tree/804557eb957ae77454c33f09b34a23bd4ffb0708): the upstream commit vendored in [`lib/box3d/`](lib/box3d), unchanged. Release branches vendor a published tag.
 * [PIE](https://github.com/php/pie): the PHP Foundation's extension installer.
 * [`gen_stub.php`](https://github.com/php/php-src/blob/master/build/gen_stub.php): the php-src stub format. [`stubs/`](stubs) holds the API declarations; each `*_arginfo.h` is generated from its stub.
 * [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md): the spec the [`.okf/`](.okf/) bundle follows.
