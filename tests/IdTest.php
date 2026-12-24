@@ -64,6 +64,23 @@ it('compares the index, world, and generation of any two ids as the macro does, 
     b3DestroyWorld($world);
 });
 
+it('loads a stored id from its decimal string, the form a 32-bit PHP is given', function (): void {
+    $stored = PHP_INT_SIZE === 4 ? '81985529216486895' : 81985529216486895;
+
+    expect(b3StoreBodyId(b3LoadBodyId('81985529216486895')))->toBe($stored)
+        ->and(b3StoreShapeId(b3LoadShapeId('81985529216486895')))->toBe($stored)
+        ->and(b3StoreJointId(b3LoadJointId('81985529216486895')))->toBe($stored)
+        ->and(b3GetMilliseconds((string) b3GetTicks()))->toBeFloat();
+    expect(fn () => b3LoadBodyId('12x'))
+        ->toThrow(ValueError::class, 'b3LoadBodyId(): Argument #1 ($x) must be an unsigned 64-bit decimal integer');
+    expect(fn () => b3LoadShapeId(''))
+        ->toThrow(ValueError::class, 'b3LoadShapeId(): Argument #1 ($x) must be an unsigned 64-bit decimal integer');
+    expect(fn () => b3LoadJointId('18446744073709551616'))
+        ->toThrow(ValueError::class, 'b3LoadJointId(): Argument #1 ($x) must be an unsigned 64-bit decimal integer');
+    expect(fn () => b3LoadBodyId(1.5))
+        ->toThrow(TypeError::class, 'b3LoadBodyId(): Argument #1 ($x) must be of type int|string, float given');
+});
+
 it('refuses an object that is no id, as the declared union type does', function (): void {
     expect(fn () => B3_IS_NULL(new stdClass()))
         ->toThrow(TypeError::class, 'B3_IS_NULL(): Argument #1 ($id) must be of type b3WorldId|b3BodyId|b3ShapeId|b3JointId|b3ContactId, stdClass given');

@@ -71,17 +71,17 @@ function b3StoreWorldId(b3WorldId $id): int {}
 
 function b3LoadWorldId(int $x): b3WorldId {}
 
-function b3StoreBodyId(b3BodyId $id): int {}
+function b3StoreBodyId(b3BodyId $id): int|string {}
 
-function b3LoadBodyId(int $x): b3BodyId {}
+function b3LoadBodyId(int|string $x): b3BodyId {}
 
-function b3StoreShapeId(b3ShapeId $id): int {}
+function b3StoreShapeId(b3ShapeId $id): int|string {}
 
-function b3LoadShapeId(int $x): b3ShapeId {}
+function b3LoadShapeId(int|string $x): b3ShapeId {}
 
-function b3StoreJointId(b3JointId $id): int {}
+function b3StoreJointId(b3JointId $id): int|string {}
 
-function b3LoadJointId(int $x): b3JointId {}
+function b3LoadJointId(int|string $x): b3JointId {}
 
 function B3_IS_NULL(b3WorldId|b3BodyId|b3ShapeId|b3JointId|b3ContactId $id): bool {}
 

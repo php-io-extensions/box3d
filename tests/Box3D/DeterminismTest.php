@@ -8,7 +8,7 @@ declare(strict_types=1);
 require_once __DIR__.'/Shared/determinism.php';
 
 const EXPECTED_SLEEP_STEP = 306;
-const EXPECTED_HASH = 0xACFD7F3B;
+define('EXPECTED_HASH', u32(0xACFD, 0x7F3B));
 
 function singleMultithreadingTest(int $workerCount): FallingRagdollData
 {

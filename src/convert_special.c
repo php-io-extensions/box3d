@@ -7,11 +7,11 @@
 #include "config.h"
 #endif
 
+#include "classes.h"
 #include "gen_convert.h"
 #include "handles.h"
 
-#include "zend_closures.h"
-
+#include <stddef.h>
 #include <string.h>
 
 /* b3MeshNode.data: the union's 32 bits as one int. */
@@ -252,51 +252,112 @@ zend_result box3d_b3Mesh_to_zval_for_shape(const b3Mesh *mesh, b3ShapeId shape, 
 	return SUCCESS;
 }
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_box3d_task_invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, context)
-ZEND_END_ARG_INFO()
+/* b3TaskCallback: the C function a b3Task names, in an object PHP calls with the task's context. */
+typedef struct box3d_task_callback {
+	b3TaskCallback *fcn;
+	void *context;
+	b3WorldId world;
+	zend_object std;
+} box3d_task_callback;
 
-static ZEND_FUNCTION(box3d_task_invoke)
+static zend_object_handlers box3d_task_callback_handlers;
+
+static box3d_task_callback *box3d_task_callback_from(zend_object *o)
+{
+	return (box3d_task_callback *) ((char *) o - offsetof(box3d_task_callback, std));
+}
+
+static zend_object *box3d_task_callback_create(zend_class_entry *ce)
+{
+	box3d_task_callback *callback = zend_object_alloc(sizeof(box3d_task_callback), ce);
+
+	callback->fcn = NULL;
+	callback->context = NULL;
+	callback->world = b3_nullWorldId;
+	zend_object_std_init(&callback->std, ce);
+	callback->std.handlers = &box3d_task_callback_handlers;
+	return &callback->std;
+}
+
+void box3d_class_is_task_callback(zend_class_entry *ce)
+{
+	ce->ce_flags |= ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE;
+	ce->create_object = box3d_task_callback_create;
+	memcpy(&box3d_task_callback_handlers, &std_object_handlers, sizeof(zend_object_handlers));
+	box3d_task_callback_handlers.offset = offsetof(box3d_task_callback, std);
+	box3d_task_callback_handlers.clone_obj = NULL;
+}
+
+/* Private: only a b3Task read back from Box3D carries one. */
+ZEND_METHOD(b3TaskCallback, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+}
+
+ZEND_METHOD(b3TaskCallback, __invoke)
 {
 	zval *context;
-	b3TaskCallback *fcn;
+	box3d_task_callback *callback = box3d_task_callback_from(Z_OBJ_P(ZEND_THIS));
 	void *ctx = NULL;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(context)
 	ZEND_PARSE_PARAMETERS_END();
 
-	fcn = (b3TaskCallback *) execute_data->func->internal_function.reserved[0];
 	if (Z_TYPE_P(context) == IS_LONG) {
 		ctx = (void *) (uintptr_t) Z_LVAL_P(context);
 	}
-	if (fcn != NULL) {
-		fcn(ctx);
+	/* The context points into the world's step: once the world is destroyed it is freed memory. */
+	if (!BOX3D_PROBE_OFF("box3d-task-world") && !b3World_IsValid(callback->world)) {
+		zend_throw_error(NULL, "the world this task steps is gone"); /* binding:box3d-task-world */
+		RETURN_THROWS();
 	}
+	/* Box3D's task function reads through the context it is given: any other value is a wild pointer. */
+	if (!BOX3D_PROBE_OFF("box3d-task-context") && ctx != callback->context) {
+		zend_throw_error(NULL, "the context is not the one this task was handed out with"); /* binding:box3d-task-context */
+		RETURN_THROWS();
+	}
+	callback->fcn(ctx);
 }
 
-static zend_function box3d_task_invoke_fn;
-static bool box3d_task_invoke_ready = false;
-
-static void box3d_task_invoke_init(void)
+/* Ties each task of a batch b3World_BeginStep or b3World_ContinueStep returned to the world it steps. */
+static void box3d_task_list_bind(zend_object *batch, const char *name, size_t name_len, b3WorldId world)
 {
-	if (box3d_task_invoke_ready) {
+	zval rv;
+	zval *list = zend_read_property(batch->ce, batch, name, name_len, 1, &rv);
+	zval *task;
+
+	ZVAL_DEREF(list);
+	if (Z_TYPE_P(list) != IS_ARRAY) {
 		return;
 	}
-	memset(&box3d_task_invoke_fn, 0, sizeof(box3d_task_invoke_fn));
-	box3d_task_invoke_fn.type = ZEND_INTERNAL_FUNCTION;
-	box3d_task_invoke_fn.common.fn_flags = ZEND_ACC_CLOSURE | ZEND_ACC_PUBLIC;
-	box3d_task_invoke_fn.common.function_name = zend_string_init_interned("b3TaskCallback", sizeof("b3TaskCallback") - 1, 1);
-	box3d_task_invoke_fn.common.num_args = 1;
-	box3d_task_invoke_fn.common.required_num_args = 1;
-	box3d_task_invoke_fn.internal_function.arg_info = (zend_internal_arg_info *) arginfo_box3d_task_invoke;
-	box3d_task_invoke_fn.internal_function.handler = ZEND_FN(box3d_task_invoke);
-	box3d_task_invoke_ready = true;
+	ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(list), task) {
+		zval task_rv;
+		zval *fcn;
+
+		ZVAL_DEREF(task);
+		if (Z_TYPE_P(task) != IS_OBJECT) {
+			continue;
+		}
+		fcn = zend_read_property(Z_OBJCE_P(task), Z_OBJ_P(task), ZEND_STRL("fcn"), 1, &task_rv);
+		ZVAL_DEREF(fcn);
+		if (Z_TYPE_P(fcn) == IS_OBJECT) {
+			box3d_task_callback_from(Z_OBJ_P(fcn))->world = world;
+		}
+	} ZEND_HASH_FOREACH_END();
+}
+
+void box3d_task_batch_bind(zval *batch, b3WorldId world)
+{
+	box3d_task_list_bind(Z_OBJ_P(batch), ZEND_STRL("tasks"), world);
+	box3d_task_list_bind(Z_OBJ_P(batch), ZEND_STRL("joinTasks"), world);
 }
 
 zend_result box3d_b3Task_from_zval(zval *zv, b3Task *s, box3d_frame *frame)
 {
 	zend_object *o;
+	zval *fcn;
+	zval rv;
 	int32_t type;
 
 	if (box3d_expect(zv, box3d_ce_b3Task) == FAILURE) {
@@ -311,22 +372,28 @@ zend_result box3d_b3Task_from_zval(zval *zv, b3Task *s, box3d_frame *frame)
 		return FAILURE;
 	}
 	s->type = (b3TaskType) type;
-	s->fcn = NULL;
+	fcn = zend_read_property(o->ce, o, ZEND_STRL("fcn"), 1, &rv);
+	ZVAL_DEREF(fcn);
+	s->fcn = Z_TYPE_P(fcn) == IS_OBJECT ? box3d_task_callback_from(Z_OBJ_P(fcn))->fcn : NULL;
 	return SUCCESS;
 }
 
 zend_result box3d_b3Task_to_zval(const b3Task *s, zval *zv)
 {
 	zend_object *o;
-	zval closure;
+	zval callback;
 
 	object_init_ex(zv, box3d_ce_b3Task);
 	o = Z_OBJ_P(zv);
-	box3d_task_invoke_init();
-	box3d_task_invoke_fn.internal_function.reserved[0] = (void *) s->fcn;
-	zend_create_closure(&closure, &box3d_task_invoke_fn, NULL, NULL, NULL);
-	zend_update_property(o->ce, o, ZEND_STRL("fcn"), &closure);
-	zval_ptr_dtor(&closure);
+	if (s->fcn == NULL) {
+		ZVAL_NULL(&callback);
+	} else {
+		object_init_ex(&callback, box3d_ce_b3TaskCallback);
+		box3d_task_callback_from(Z_OBJ(callback))->fcn = s->fcn;
+		box3d_task_callback_from(Z_OBJ(callback))->context = s->context;
+	}
+	zend_update_property(o->ce, o, ZEND_STRL("fcn"), &callback);
+	zval_ptr_dtor(&callback);
 	box3d_put_userdata(o, ZEND_STRL("context"), s->context);
 	box3d_put_i32(o, ZEND_STRL("type"), (int) s->type);
 	box3d_put_bool(o, ZEND_STRL("deferred"), s->deferred);

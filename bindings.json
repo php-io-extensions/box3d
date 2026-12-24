@@ -21,7 +21,14 @@
     "b3_emptyDistanceCache": {"forwards": "the header's static const b3_emptyDistanceCache, returned as a new b3SimplexCache"},
     "b3WorldDef": {"methods": ["__construct"], "forwards": "b3WorldDef without enqueueTask, finishTask and userTaskContext: the extension sets those to its own worker pool"},
     "b3ConvertBytesToCompound": {"forwards": "bytes as a string: Box3D rewrites its input in place and the compound lives in it, so the extension copies the string into a Box3D allocation the returned b3CompoundData owns"},
-    "b3LoadContactId": {"forwards": "values as a list of three ints: Box3D only reads uint32_t values[3]"}
+    "b3LoadContactId": {"forwards": "values as a list of three ints: Box3D only reads uint32_t values[3]"},
+    "b3Counters": {"methods": ["__construct"], "forwards": "struct b3Counters, one parameter per field in field order"},
+    "b3ContactData": {"methods": ["__construct"], "forwards": "struct b3ContactData, one parameter per field in field order"},
+    "b3SimplexCache": {"methods": ["__construct"], "forwards": "struct b3SimplexCache, one parameter per field in field order"},
+    "b3Simplex": {"methods": ["__construct"], "forwards": "struct b3Simplex, one parameter per field in field order"},
+    "b3TreeNode": {"methods": ["__construct"], "forwards": "struct b3TreeNode, one parameter per field in field order"},
+    "b3Manifold": {"methods": ["__construct"], "forwards": "struct b3Manifold, one parameter per field in field order"},
+    "b3TaskCallback": {"methods": ["__construct", "__invoke"], "forwards": "the C function pointer the object holds, called with the context: Box3D has no function that runs a task"}
   },
   "helpers": {
     "marshal": [
@@ -31,7 +38,7 @@
       "box3d_arg_capacity", "box3d_callable_keep", "box3d_bool_result", "box3d_float_result", "box3d_query_bool",
       "box3d_query_float", "box3d_world_query_bool", "box3d_cast_fcn", "box3d_handle_of", "box3d_handle_in_use",
       "box3d_destroy_owned", "box3d_replay_bytes", "box3d_not_live", "box3d_check_index", "box3d_check_min",
-      "box3d_check_proxy", "box3d_world_callback", "box3d_id_fields", "box3d_tree_writable_of"
+      "box3d_check_proxy", "box3d_world_callback", "box3d_id_fields", "box3d_tree_writable_of", "box3d_arg_u64"
     ],
     "translate": ["box3d_assert_throw", "box3d_pool_assert_throw"]
   },
@@ -60,7 +67,11 @@
     "box3d-create-world": {"kind": "translate"},
     "box3d-pool-start": {"kind": "translate"},
     "box3d-pool-restart": {"kind": "translate"},
-    "box3d-pool-resize": {"kind": "translate"}
+    "box3d-pool-resize": {"kind": "translate"},
+    "box3d-task-world": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/TaskTest.php"},
+    "box3d-task-context": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/TaskTest.php"},
+    "box3d-pool-restart-begin-step": {"kind": "translate"},
+    "box3d-pool-restart-continue-step": {"kind": "translate"}
   },
   "typemap": {
     "b3Pos": ["b3Vec3"],
@@ -79,6 +90,7 @@
     "b3ContactEndTouchEvent*": ["array"], "b3ContactHitEvent*": ["array"], "b3BodyMoveEvent*": ["array"],
     "b3JointEvent*": ["array"], "b3CompoundCapsuleDef*": ["array"], "b3CompoundHullDef*": ["array"],
     "b3CompoundMeshDef*": ["array"], "b3CompoundSphereDef*": ["array"],
+    "b3Manifold*": ["array"], "b3Point2D*": ["array"], "b3Task*": ["array"], "b3TaskCallback*": ["Closure"], "uint64_t": ["string"],
     "int*": ["array"], "int32_t*": ["array"], "uint32_t*": ["array"], "float*": ["array"], "uint8_t*": ["array", "string"]
   }
 }

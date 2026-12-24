@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 992904259e87afb5fe2e9f194cecf49074690c4f */
+ * Stub hash: ff0195f6863fc3109c84d615f8f8b6b2f770229c */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetByteCount, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -24,14 +24,15 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_b3IsAVX2Available arginfo_b3IsDoublePrecision
 
-#define arginfo_b3GetTicks arginfo_b3GetByteCount
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_b3GetTicks, 0, 0, MAY_BE_LONG|MAY_BE_STRING)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetMilliseconds, 0, 1, IS_DOUBLE, 0)
-	ZEND_ARG_TYPE_INFO(0, ticks, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, ticks, MAY_BE_LONG|MAY_BE_STRING, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3GetMillisecondsAndReset, 0, 1, IS_DOUBLE, 0)
-	ZEND_ARG_TYPE_INFO(1, ticks, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(1, ticks, MAY_BE_LONG|MAY_BE_STRING, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_b3Yield, 0, 0, IS_VOID, 0)

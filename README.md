@@ -20,7 +20,7 @@ A 3D scene that has things fall, roll, stack and collide needs the same machiner
 
 <b>Box3D</b> is that solver. It's Erin Catto's 3D engine, from the author of Box2D and written the same way, in portable C17: a world holds bodies, bodies carry shapes (spheres, capsules, convex hulls, triangle meshes, height fields), joints tie bodies together, and one step per frame moves everything forward with continuous collision, contact events, sensors and island sleep. It spreads that step across threads and SIMD lanes.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.11.x-nightly` that copy is Box3D **main** (currently `c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds Box3D one to one under the C names, with the library compiled into the module from an unchanged copy of upstream. On `0.12.x-nightly` that copy is Box3D **main** (currently `c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3`, `b3GetVersion()` 0.2.0); release branches vendor a published tag. There is nothing to install from the system and nothing for a package manager to version-skew. Structs are typed classes, ids are checked live before Box3D sees them, Box3D's assertions become exceptions instead of aborts, and a world can step on its own thread pool while your callbacks stay on the PHP thread. No defaults, no composites, no opinions: what Box3D's headers declare is what you call.
 
 ## Basic usage
 
@@ -124,14 +124,14 @@ $ php --ri box3d
 box3d
 
 box3d support => enabled
-Version => 0.11.0
+Version => 0.12.0
 Box3D version => 0.2.0
 Box3D commit => c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3
 ```
 
 ## API
 
-Function, struct, enum and constant names are the C names, so [Box3D's documentation](https://github.com/erincatto/box3d/tree/main/docs) is the reference: 794 functions, 119 classes and 278 constants, one stub per Box3D header in [`stubs/`](stubs) (`base`, `id`, `math_functions`, `collision`, `types`, `constants`, `box3d`), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists all 776 functions the headers declare and which are bound.
+Function, struct, enum and constant names are the C names, so [Box3D's documentation](https://github.com/erincatto/box3d/tree/main/docs) is the reference: 794 functions, 120 classes and 278 constants, one stub per Box3D header in [`stubs/`](stubs) (`base`, `id`, `math_functions`, `collision`, `types`, `constants`, `box3d`), each declared with its PHP types. [SUPPORT.md](SUPPORT.md) lists all 776 functions the headers declare and which are bound.
 
 | Header | Functions | What it covers |
 |---|---|---|
@@ -153,7 +153,8 @@ The only differences from C:
 - A struct is a `final` class of the same name with one typed property per field, in field order; the constructor takes every field, zero by default, with nested structs fresh. Ids (`b3WorldId`, `b3BodyId` …) are struct classes. `b3Pos` is `b3Vec3`, since Box3D is built in single precision.
 - A fixed C array in a struct is a list. A `const T*` argument is a `T` object; a scalar out-parameter is by-reference; an in/out struct is updated in place; an input array with a count is `array, int`; an output array with a capacity is `?array &$list, int $capacity`, returning the count.
 - Byte blobs (compound bytes, recordings, binary files, `b3Hash()`'s input) are `string`. `uint64_t` bits are PHP `int` with the same 64 bits. Narrow integers are range-checked.
-- A callback is a `callable` with its `mixed $context` passed through unchanged. Struct fields holding callbacks (`b3WorldDef::$frictionCallback`, `b3DebugDraw::$DrawShapeFcn` …) are `?Closure`. `b3WorldDef`'s task fields are not exposed: the extension sets them to its own worker pool.
+- Where a PHP int is 32 bits, a `uint32_t` passes by its bits, so a value from 2³¹ up is a negative int. A tick count and a stored body, shape or joint id are whole `uint64_t` values, typed `int|string`: an int on a 64-bit PHP, a decimal string on a 32-bit one. Both forms are accepted back on either.
+- A callback is a `callable` with its `mixed $context` passed through unchanged. Struct fields holding callbacks (`b3WorldDef::$frictionCallback`, `b3DebugDraw::$DrawShapeFcn` …) are `?Closure`. `b3Task::$fcn` is the other way round, a C function Box3D hands to PHP: it is a `?b3TaskCallback`, an object only the extension makes, called as `($task->fcn)($task->context)`. `b3WorldDef`'s task fields are not exposed: the extension sets them to its own worker pool.
 - Static values are functions returning a fresh instance.
 - Data Box3D allocates (`b3HullData`, `b3MeshData`, `b3HeightFieldData`, `b3CompoundData`, `b3DynamicTree`, `b3Recording`, `b3RecPlayer`) is an opaque handle, freed by its `b3Destroy*()` call or, if that never ran, when its last reference goes. A handle read back from a shape or a compound borrows that memory and answers only while its owner still holds it.
 
@@ -195,7 +196,7 @@ Point your agent at the repo and it has the same context the maintainer has. Poi
 
 ## Running the test suite
 
-The suite is Pest v4. It runs on Linux and macOS. Build the module, then enable it through an ini scan directory rather than `-d`, so every PHP process the suite starts loads it:
+The suite is Pest v5. It runs on Linux and macOS. Build the module, then enable it through an ini scan directory rather than `-d`, so every PHP process the suite starts loads it:
 
 ```bash
 git clone https://github.com/php-io-extensions/box3d.git
@@ -207,11 +208,11 @@ PHP_INI_SCAN_DIR=":/tmp/box3d-ini" php -d memory_limit=128M vendor/bin/pest
 ```
 
 ```console
-Tests:    6 skipped, 385 passed (15086 assertions)
+Tests:    385 passed (15145 assertions)
 Duration: 8.96s
 ```
 
-The six skipped tests are in [`tests/Probes`](tests/Probes): they run only against a probe build (`./configure --enable-box3d --enable-box3d-probes`), which can turn each refusal off to show the crash it prevents. Never install a probe build for use. [`tests/Box3D`](tests/Box3D) is Box3D's own test suite from `src/test/` at the tag, ported to Pest through the binding: every subtest that calls only what Box3D's public headers declare. Eight subtests call Box3D's private headers (`aabb.h`, `compound.h`, `shape.h`, `recording.h`), and the port file says which; `test_allocator`, `test_bitset`, `test_container` and `test_table` test Box3D's internal containers and have no port.
+[`tests/Probes`](tests/Probes) is left out of that run. Its eight tests are run by path, `vendor/bin/pest tests/Probes`, and only against a probe build (`./configure --enable-box3d --enable-box3d-probes`), which can turn each refusal off to show the crash it prevents. Never install a probe build for use. [`tests/Box3D`](tests/Box3D) is Box3D's own test suite from `src/test/` at the tag, ported to Pest through the binding: every subtest that calls only what Box3D's public headers declare. Eight subtests call Box3D's private headers (`aabb.h`, `compound.h`, `shape.h`, `recording.h`), and the port file says which; `test_allocator`, `test_bitset`, `test_container` and `test_table` test Box3D's internal containers and have no port.
 
 The leading `:` keeps your PHP's own scan directory and adds the second one. If that PHP already loads an installed `box3d.so`, the suite warns `Module "box3d" is already loaded` and tests the installed one instead; copy the scan directory somewhere, replace its box3d ini with the line above, and point `PHP_INI_SCAN_DIR` at the copy without the colon. A module only loads in the PHP whose `phpize` built it: for Homebrew's ZTS build, run `phpize` and pass `--with-php-config` from `/opt/homebrew/opt/php@8.4-zts/bin`.
 

@@ -220,7 +220,8 @@ ZEND_FUNCTION(b3StoreBodyId)
 	box3d_result = b3StoreBodyId(id);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
-	RETURN_LONG((zend_long) box3d_result);
+	box3d_write_u64(return_value, box3d_result);
+	return;
 
 fail:
 	box3d_frame_free(&frame);
@@ -229,16 +230,18 @@ fail:
 
 ZEND_FUNCTION(b3LoadBodyId)
 {
-	zend_long x_in;
+	zval *x_zv;
+	uint64_t x;
 	box3d_frame frame;
 	b3BodyId box3d_result;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(x_in)
+		Z_PARAM_ZVAL(x_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
 	box3d_frame_init(&frame);
-	box3d_result = b3LoadBodyId((uint64_t) x_in);
+	if (box3d_arg_u64(x_zv, 1, &x) == FAILURE) goto fail;
+	box3d_result = b3LoadBodyId(x);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
 	if (box3d_b3BodyId_to_zval(&box3d_result, return_value) == FAILURE) RETURN_THROWS();
@@ -265,7 +268,8 @@ ZEND_FUNCTION(b3StoreShapeId)
 	box3d_result = b3StoreShapeId(id);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
-	RETURN_LONG((zend_long) box3d_result);
+	box3d_write_u64(return_value, box3d_result);
+	return;
 
 fail:
 	box3d_frame_free(&frame);
@@ -274,16 +278,18 @@ fail:
 
 ZEND_FUNCTION(b3LoadShapeId)
 {
-	zend_long x_in;
+	zval *x_zv;
+	uint64_t x;
 	box3d_frame frame;
 	b3ShapeId box3d_result;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(x_in)
+		Z_PARAM_ZVAL(x_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
 	box3d_frame_init(&frame);
-	box3d_result = b3LoadShapeId((uint64_t) x_in);
+	if (box3d_arg_u64(x_zv, 1, &x) == FAILURE) goto fail;
+	box3d_result = b3LoadShapeId(x);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
 	if (box3d_b3ShapeId_to_zval(&box3d_result, return_value) == FAILURE) RETURN_THROWS();
@@ -310,7 +316,8 @@ ZEND_FUNCTION(b3StoreJointId)
 	box3d_result = b3StoreJointId(id);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
-	RETURN_LONG((zend_long) box3d_result);
+	box3d_write_u64(return_value, box3d_result);
+	return;
 
 fail:
 	box3d_frame_free(&frame);
@@ -319,16 +326,18 @@ fail:
 
 ZEND_FUNCTION(b3LoadJointId)
 {
-	zend_long x_in;
+	zval *x_zv;
+	uint64_t x;
 	box3d_frame frame;
 	b3JointId box3d_result;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(x_in)
+		Z_PARAM_ZVAL(x_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
 	box3d_frame_init(&frame);
-	box3d_result = b3LoadJointId((uint64_t) x_in);
+	if (box3d_arg_u64(x_zv, 1, &x) == FAILURE) goto fail;
+	box3d_result = b3LoadJointId(x);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
 	if (box3d_b3JointId_to_zval(&box3d_result, return_value) == FAILURE) RETURN_THROWS();

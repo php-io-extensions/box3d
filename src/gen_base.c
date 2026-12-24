@@ -99,7 +99,8 @@ ZEND_FUNCTION(b3GetTicks)
 	box3d_result = b3GetTicks();
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
-	RETURN_LONG((zend_long) box3d_result);
+	box3d_write_u64(return_value, box3d_result);
+	return;
 
 fail:
 	box3d_frame_free(&frame);
@@ -108,16 +109,18 @@ fail:
 
 ZEND_FUNCTION(b3GetMilliseconds)
 {
-	zend_long ticks_in;
+	zval *ticks_zv;
+	uint64_t ticks;
 	box3d_frame frame;
 	float box3d_result;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(ticks_in)
+		Z_PARAM_ZVAL(ticks_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
 	box3d_frame_init(&frame);
-	box3d_result = b3GetMilliseconds((uint64_t) ticks_in);
+	if (box3d_arg_u64(ticks_zv, 1, &ticks) == FAILURE) goto fail;
+	box3d_result = b3GetMilliseconds(ticks);
 	if (box3d_call_failed()) goto fail;
 	box3d_frame_free(&frame);
 	RETURN_DOUBLE((double) box3d_result);
@@ -130,6 +133,7 @@ fail:
 ZEND_FUNCTION(b3GetMillisecondsAndReset)
 {
 	zval *ticks_zv;
+	zval ticks_out;
 	uint64_t ticks;
 	box3d_frame frame;
 	float box3d_result;
@@ -139,10 +143,11 @@ ZEND_FUNCTION(b3GetMillisecondsAndReset)
 	ZEND_PARSE_PARAMETERS_END();
 
 	box3d_frame_init(&frame);
-	ticks = (uint64_t) box3d_ref_long(ticks_zv);
+	if (box3d_arg_u64(ticks_zv, 1, &ticks) == FAILURE) goto fail;
 	box3d_result = b3GetMillisecondsAndReset(&ticks);
 	if (box3d_call_failed()) goto fail;
-	ZEND_TRY_ASSIGN_REF_LONG(ticks_zv, (zend_long) ticks);
+	box3d_write_u64(&ticks_out, ticks);
+	ZEND_TRY_ASSIGN_REF_TMP(ticks_zv, &ticks_out);
 	box3d_frame_free(&frame);
 	RETURN_DOUBLE((double) box3d_result);
 

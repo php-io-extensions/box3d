@@ -5,7 +5,7 @@ description: What ext-box3d checks before a Box3D call, how Box3D's assertions b
 resource: src/runtime.c
 tags: [box3d, errors]
 status: draft
-generated: { by: cursor-grok/4.6, at: 2026-12-05T16:00:00Z }
+generated: { by: claude-fable-5-2, at: 2026-12-23T21:00:00Z }
 sources:
   - id: runtime
     resource: src/runtime.c
@@ -28,6 +28,7 @@ sources:
 - Index inside what it indexes (`box3d-index-range`); row counts not negative for `b3CreateGrid`, `b3CreateWave` (`box3d-index-min`); a proxy id the tree made (`box3d-tree-proxy`).
 - Byte counts inside their string: compound bytes, `b3Hash`, `b3CreatePlayer` (`box3d-*-length`).
 - A world a `b3RecPlayer` replays into is the player's: destroying it, setting its callbacks, or recording it → `Error` (`box3d-*-player-world`).
+- A task of the pull model (`b3World_BeginStep`, `b3World_ContinueStep`): its `b3TaskCallback` holds the context and the world it came with. A call after that world is destroyed → `Error` (`box3d-task-world`); a call with any other context → `Error` (`box3d-task-context`). A task called twice, or after its step moved on in a live world, shows no fault under the guard-page allocator and passes through.
 - Handles: see [handles](handles.md).
 
 Each refusal is asserted in RefusalTest.[^refusals] Narrow ints range-checked → `ValueError`.

@@ -218,7 +218,7 @@ static HashTable *box3d_handle_get_properties(zend_object *o)
 void box3d_handles_register(void)
 {
 	memcpy(&box3d_handle_handlers, &std_object_handlers, sizeof(zend_object_handlers));
-	box3d_handle_handlers.offset = XtOffsetOf(box3d_handle, std);
+	box3d_handle_handlers.offset = offsetof(box3d_handle, std);
 	box3d_handle_handlers.free_obj = box3d_handle_free;
 	box3d_handle_handlers.clone_obj = NULL;
 	box3d_handle_handlers.get_gc = box3d_handle_gc;
@@ -357,13 +357,15 @@ void box3d_handle_borrow_bytes(int kind, void *ptr, zend_string *bytes, zval *ou
 static void box3d_handle_add_shape(box3d_handle *h, b3ShapeId shape)
 {
 	zval seen;
+	uint64_t stored = b3StoreShapeId(shape);
 
 	if (h->shapes == NULL) {
 		ALLOC_HASHTABLE(h->shapes);
 		zend_hash_init(h->shapes, 1, NULL, NULL, 0);
 	}
 	ZVAL_TRUE(&seen);
-	zend_hash_index_update(h->shapes, (zend_ulong) b3StoreShapeId(shape), &seen);
+	/* The key is the stored id's eight bytes: a hash index is 32 bits where a PHP int is. */
+	zend_hash_str_update(h->shapes, (const char *) &stored, sizeof(stored), &seen);
 }
 
 void box3d_handle_borrow_shape(int kind, void *ptr, b3ShapeId shape, zval *out)
@@ -434,9 +436,12 @@ static bool box3d_handle_live(box3d_handle *h)
 		return box3d_handle_live(h->owner);
 	}
 	if (h->from_shape) {
-		zend_ulong key;
-		ZEND_HASH_FOREACH_NUM_KEY(h->shapes, key) {
-			b3ShapeId shape = b3LoadShapeId((uint64_t) key);
+		zend_string *key;
+		ZEND_HASH_FOREACH_STR_KEY(h->shapes, key) {
+			uint64_t stored;
+			b3ShapeId shape;
+			memcpy(&stored, ZSTR_VAL(key), sizeof(stored));
+			shape = b3LoadShapeId(stored);
 			if (box3d_shape_holds(shape, h->kind) == h->ptr) {
 				return true;
 			}

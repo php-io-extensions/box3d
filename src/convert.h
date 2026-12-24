@@ -91,6 +91,8 @@ void box3d_copy_props(zend_object *dst, zend_object *src);
 /* Function arguments: narrowed integers, counts and lists. argn is the 1-based argument number. */
 zend_result box3d_arg_i32(zend_long value, uint32_t argn, int32_t *out);
 zend_result box3d_arg_u32(zend_long value, uint32_t argn, uint32_t *out);
+zend_result box3d_arg_u64(zval *zv, uint32_t argn, uint64_t *out);
+void box3d_write_u64(zval *out, uint64_t value);
 zend_result box3d_arg_size(zend_long value, uint32_t argn, size_t *out);
 /* A list argument of exactly count elements, read into frame memory. count is the raw argument. */
 zend_result box3d_arg_list(zval *list, uint32_t argn, zend_long count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame);
@@ -101,7 +103,6 @@ zend_result box3d_list_store(zval *list, int count, const void *src, size_t stri
 /* An output list assigned to a by-reference argument: count elements, clamped to 0..capacity. */
 zend_result box3d_ref_list(zval *ref, int count, zend_long capacity, const void *src, size_t stride, box3d_to_fn to);
 double box3d_ref_double(zval *ref);
-zend_long box3d_ref_long(zval *ref);
 
 /* The struct b3LocalManifold of a b3Collide* call: points room for capacity, in frame memory. */
 zend_result box3d_local_manifold_open(zval *zv, b3LocalManifold *manifold, zend_long capacity, uint32_t argn, box3d_frame *frame);

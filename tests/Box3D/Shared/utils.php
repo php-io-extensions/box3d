@@ -14,13 +14,11 @@ final class RandomSeed
 
 function randomInt(): int
 {
-    $x = RandomSeed::$value;
-    $x ^= ($x << 13) & 0xFFFFFFFF;
-    $x ^= $x >> 17;
-    $x ^= ($x << 5) & 0xFFFFFFFF;
+    $x = xorShift32(RandomSeed::$value);
     RandomSeed::$value = $x;
 
-    return $x % (RAND_LIMIT + 1);
+    // RAND_LIMIT + 1 is a power of two, so the mask is C's x % (RAND_LIMIT + 1) on the uint32.
+    return $x & RAND_LIMIT;
 }
 
 function randomFloatRange(float $lo, float $hi): float

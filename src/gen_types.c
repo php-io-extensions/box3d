@@ -12,6 +12,7 @@
 #include "../stubs/types_arginfo.h"
 
 
+zend_class_entry *box3d_ce_b3TaskCallback;
 zend_class_entry *box3d_ce_b3Task;
 zend_class_entry *box3d_ce_b3TaskBatch;
 zend_class_entry *box3d_ce_b3Capacity;
@@ -3232,6 +3233,8 @@ ZEND_FUNCTION(b3_emptyDistanceCache)
 
 void box3d_register_types(int module_number)
 {
+	box3d_ce_b3TaskCallback = register_class_b3TaskCallback();
+	box3d_class_is_task_callback(box3d_ce_b3TaskCallback);
 	box3d_ce_b3Task = register_class_b3Task();
 	box3d_class_is_value(box3d_ce_b3Task);
 	box3d_ce_b3TaskBatch = register_class_b3TaskBatch();

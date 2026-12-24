@@ -41,11 +41,11 @@ function b3GetMaxManifoldPoints(): int {}
 
 function b3IsAVX2Available(): bool {}
 
-function b3GetTicks(): int {}
+function b3GetTicks(): int|string {}
 
-function b3GetMilliseconds(int $ticks): float {}
+function b3GetMilliseconds(int|string $ticks): float {}
 
-function b3GetMillisecondsAndReset(int &$ticks): float {}
+function b3GetMillisecondsAndReset(int|string &$ticks): float {}
 
 function b3Yield(): void {}
 

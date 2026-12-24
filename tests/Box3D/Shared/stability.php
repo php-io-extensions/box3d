@@ -31,7 +31,7 @@ function createMeshDrop(b3WorldId $worldId, b3Vec3 $origin): b3MeshData
     $shapeDef->filter->categoryBits = 2;
     $shapeDef->filter->maskBits = 1;
 
-    RandomSeed::$value = 3963634789;
+    RandomSeed::$value = u32(0xEC40, 0x4465);      // 3963634789
 
     $gridCount = MESH_DROP_GRID_COUNT;
     for ($i = 0; $i < $gridCount; ++$i) {

@@ -47,7 +47,7 @@ typedef struct box3d_handle {
 
 static inline box3d_handle *box3d_handle_from(zend_object *o)
 {
-	return (box3d_handle *) ((char *) o - XtOffsetOf(box3d_handle, std));
+	return (box3d_handle *) ((char *) o - offsetof(box3d_handle, std));
 }
 
 zend_object *box3d_handle_create(zend_class_entry *ce);

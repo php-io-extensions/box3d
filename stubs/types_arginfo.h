@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 43c5cd0514a053dc528127445d37c0f680caeb16 */
+ * Stub hash: 36c63a7c509577b9e56bcfc9e36047f70a714774 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_emptyDistanceCache, 0, 0, b3SimplexCache, 0)
 ZEND_END_ARG_INFO()
@@ -80,8 +80,15 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3DefaultDebugDraw, 0, 0, b3DebugDraw, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3TaskCallback___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_b3TaskCallback___invoke, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, context, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3Task___construct, 0, 0, 0)
-	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, fcn, Closure, 1, "null")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, fcn, b3TaskCallback, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, context, IS_MIXED, 0, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, type, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, deferred, _IS_BOOL, 0, "false")
@@ -649,8 +656,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3TreeProxy___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, next, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3DynamicTree___construct, 0, 0, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_b3DynamicTree___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3TreeStats___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, nodeVisits, IS_LONG, 0, "0")
@@ -719,9 +725,9 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_b3HullFace___construct arginfo_class_b3HullVertex___construct
 
-#define arginfo_class_b3HullData___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3HullData___construct arginfo_class_b3TaskCallback___construct
 
-#define arginfo_class_b3BoxHull___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3BoxHull___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3MeshDef___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, vertices, IS_ARRAY, 0, "[]")
@@ -743,9 +749,9 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3MeshTriangle___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, index3, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3MeshNode___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3MeshNode___construct arginfo_class_b3TaskCallback___construct
 
-#define arginfo_class_b3MeshData___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3MeshData___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3Mesh___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, data, b3MeshData, 1, "null")
@@ -763,7 +769,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3HeightFieldDef___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, clockwiseWinding, _IS_BOOL, 0, "false")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3HeightFieldData___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3HeightFieldData___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundCapsuleDef___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, capsule, b3Capsule, 0, "new b3Capsule()")
@@ -800,7 +806,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundDef___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, sphereCount, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3CompoundData___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3CompoundData___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundCapsule___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, capsule, b3Capsule, 0, "new b3Capsule()")
@@ -815,7 +821,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundHull___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, padding, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3CompoundMesh___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3CompoundMesh___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundSphere___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, sphere, b3Sphere, 0, "new b3Sphere()")
@@ -823,7 +829,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3CompoundSphere___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, padding, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3ChildShape___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3ChildShape___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3ManifoldPoint___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, anchorA, b3Vec3, 0, "new b3Vec3()")
@@ -882,9 +888,9 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3LocalManifold___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, feature, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_b3DebugShape___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3DebugShape___construct arginfo_class_b3TaskCallback___construct
 
-#define arginfo_class_b3DebugDraw___construct arginfo_class_b3DynamicTree___construct
+#define arginfo_class_b3DebugDraw___construct arginfo_class_b3TaskCallback___construct
 
 ZEND_FUNCTION(b3_emptyDistanceCache);
 ZEND_FUNCTION(b3GetTaskTypeName);
@@ -911,6 +917,8 @@ ZEND_FUNCTION(b3DefaultQueryFilter);
 ZEND_FUNCTION(b3MakeDebugColor);
 ZEND_FUNCTION(b3GetGraphColor);
 ZEND_FUNCTION(b3DefaultDebugDraw);
+ZEND_METHOD(b3TaskCallback, __construct);
+ZEND_METHOD(b3TaskCallback, __invoke);
 ZEND_METHOD(b3Task, __construct);
 ZEND_METHOD(b3TaskBatch, __construct);
 ZEND_METHOD(b3Capacity, __construct);
@@ -1035,6 +1043,12 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(b3MakeDebugColor, arginfo_b3MakeDebugColor)
 	ZEND_FE(b3GetGraphColor, arginfo_b3GetGraphColor)
 	ZEND_FE(b3DefaultDebugDraw, arginfo_b3DefaultDebugDraw)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_b3TaskCallback_methods[] = {
+	ZEND_ME(b3TaskCallback, __construct, arginfo_class_b3TaskCallback___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(b3TaskCallback, __invoke, arginfo_class_b3TaskCallback___invoke, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1759,6 +1773,16 @@ static void register_types_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("b3_debugMaterialMetallic", b3_debugMaterialMetallic, CONST_PERSISTENT);
 }
 
+static zend_class_entry *register_class_b3TaskCallback(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "b3TaskCallback", class_b3TaskCallback_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
 static zend_class_entry *register_class_b3Task(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -1769,8 +1793,8 @@ static zend_class_entry *register_class_b3Task(void)
 	zval property_fcn_default_value;
 	ZVAL_NULL(&property_fcn_default_value);
 	zend_string *property_fcn_name = zend_string_init("fcn", sizeof("fcn") - 1, 1);
-	zend_string *property_fcn_class_Closure = zend_string_init("Closure", sizeof("Closure")-1, 1);
-	zend_declare_typed_property(class_entry, property_fcn_name, &property_fcn_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_fcn_class_Closure, 0, MAY_BE_NULL));
+	zend_string *property_fcn_class_b3TaskCallback = zend_string_init("b3TaskCallback", sizeof("b3TaskCallback")-1, 1);
+	zend_declare_typed_property(class_entry, property_fcn_name, &property_fcn_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_fcn_class_b3TaskCallback, 0, MAY_BE_NULL));
 	zend_string_release(property_fcn_name);
 
 	zval property_context_default_value;

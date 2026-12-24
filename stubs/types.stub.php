@@ -1401,9 +1401,16 @@ const b3_debugMaterialGlossy = UNKNOWN;
  */
 const b3_debugMaterialMetallic = UNKNOWN;
 
+final class b3TaskCallback
+{
+    private function __construct() {}
+
+    public function __invoke(mixed $context): void {}
+}
+
 final class b3Task
 {
-    public ?Closure $fcn = null;
+    public ?b3TaskCallback $fcn = null;
 
     public mixed $context = null;
 
@@ -1411,7 +1418,7 @@ final class b3Task
 
     public bool $deferred = false;
 
-    public function __construct(?Closure $fcn = null, mixed $context = null, int $type = 0, bool $deferred = false) {}
+    public function __construct(?b3TaskCallback $fcn = null, mixed $context = null, int $type = 0, bool $deferred = false) {}
 }
 
 final class b3TaskBatch

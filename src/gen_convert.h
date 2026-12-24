@@ -21,6 +21,7 @@ extern zend_class_entry *box3d_ce_b3ShapeId;
 extern zend_class_entry *box3d_ce_b3JointId;
 extern zend_class_entry *box3d_ce_b3ContactId;
 extern zend_class_entry *box3d_ce_b3Point2D;
+extern zend_class_entry *box3d_ce_b3TaskCallback;
 extern zend_class_entry *box3d_ce_b3Task;
 extern zend_class_entry *box3d_ce_b3TaskBatch;
 extern zend_class_entry *box3d_ce_b3Capacity;
@@ -227,6 +228,8 @@ zend_result box3d_slot_store_b3Point2D(const void *in, zval *zv);
 zend_result box3d_b3Task_from_zval(zval *zv, b3Task *s, box3d_frame *frame);
 zend_result box3d_b3Task_to_zval(const b3Task *s, zval *zv);
 zend_result box3d_b3Task_store(const b3Task *s, zval *zv);
+/* Ties each task of a batch a step returned to the world it steps. */
+void box3d_task_batch_bind(zval *batch, b3WorldId world);
 zend_result box3d_from_slot_b3Task(zval *zv, void *out, box3d_frame *frame);
 zend_result box3d_to_slot_b3Task(const void *in, zval *out);
 zend_result box3d_slot_store_b3Task(const void *in, zval *zv);

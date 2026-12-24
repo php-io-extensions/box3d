@@ -147,9 +147,16 @@ zend_result box3d_prop_u16(zend_object *o, const char *name, size_t name_len, ui
 zend_result box3d_prop_u32(zend_object *o, const char *name, size_t name_len, uint32_t *out)
 {
 	zend_long value;
+#if SIZEOF_ZEND_LONG > 4
 	if (box3d_prop_narrow(o, name, name_len, 0, (zend_long) UINT32_MAX, "uint32", &value) == FAILURE) {
 		return FAILURE;
 	}
+#else
+	/* Where a PHP int is 32 bits it holds every uint32 by its bits. */
+	if (box3d_prop_long(o, name, name_len, &value) == FAILURE) {
+		return FAILURE;
+	}
+#endif
 	*out = (uint32_t) value;
 	return SUCCESS;
 }
@@ -465,9 +472,16 @@ zend_result box3d_from_slot_u32(zval *zv, void *out, box3d_frame *frame)
 {
 	zend_long value;
 	(void) frame;
+#if SIZEOF_ZEND_LONG > 4
 	if (box3d_slot_long(zv, 0, (zend_long) UINT32_MAX, "uint32", &value) == FAILURE) {
 		return FAILURE;
 	}
+#else
+	/* Where a PHP int is 32 bits it holds every uint32 by its bits. */
+	if (box3d_slot_long(zv, ZEND_LONG_MIN, ZEND_LONG_MAX, "uint32", &value) == FAILURE) {
+		return FAILURE;
+	}
+#endif
 	*(uint32_t *) out = (uint32_t) value;
 	return SUCCESS;
 }
@@ -576,12 +590,58 @@ zend_result box3d_arg_i32(zend_long value, uint32_t argn, int32_t *out)
 
 zend_result box3d_arg_u32(zend_long value, uint32_t argn, uint32_t *out)
 {
+#if SIZEOF_ZEND_LONG > 4
 	if (value < 0 || value > (zend_long) UINT32_MAX) {
 		zend_argument_value_error(argn, "must be between 0 and %u", UINT32_MAX);
 		return FAILURE;
 	}
+#else
+	/* Where a PHP int is 32 bits it holds every uint32 by its bits. */
+	(void) argn;
+#endif
 	*out = (uint32_t) value;
 	return SUCCESS;
+}
+
+/* A whole uint64_t: a PHP int by its bits, or the decimal string a 32-bit PHP gets from box3d_write_u64. */
+zend_result box3d_arg_u64(zval *zv, uint32_t argn, uint64_t *out)
+{
+	uint64_t value = 0;
+	size_t i;
+
+	ZVAL_DEREF(zv);
+	if (Z_TYPE_P(zv) == IS_LONG) {
+		*out = (uint64_t) Z_LVAL_P(zv);
+		return SUCCESS;
+	}
+	if (Z_TYPE_P(zv) != IS_STRING) {
+		zend_argument_type_error(argn, "must be of type int|string, %s given", zend_zval_value_name(zv));
+		return FAILURE;
+	}
+	if (Z_STRLEN_P(zv) == 0) {
+		zend_argument_value_error(argn, "must be an unsigned 64-bit decimal integer");
+		return FAILURE;
+	}
+	for (i = 0; i < Z_STRLEN_P(zv); i++) {
+		unsigned digit = (unsigned) (Z_STRVAL_P(zv)[i] - '0');
+		if (digit > 9 || value > (UINT64_MAX - digit) / 10) {
+			zend_argument_value_error(argn, "must be an unsigned 64-bit decimal integer");
+			return FAILURE;
+		}
+		value = value * 10 + digit;
+	}
+	*out = value;
+	return SUCCESS;
+}
+
+/* A whole uint64_t out: a PHP int where it has 64 bits, its decimal string where it has 32. */
+void box3d_write_u64(zval *out, uint64_t value)
+{
+#if SIZEOF_ZEND_LONG > 4
+	ZVAL_LONG(out, (zend_long) value);
+#else
+	ZVAL_STR(out, strpprintf(0, "%llu", (unsigned long long) value));
+#endif
 }
 
 zend_result box3d_arg_size(zend_long value, uint32_t argn, size_t *out)
@@ -662,12 +722,6 @@ double box3d_ref_double(zval *ref)
 {
 	ZVAL_DEREF(ref);
 	return zval_get_double(ref);
-}
-
-zend_long box3d_ref_long(zval *ref)
-{
-	ZVAL_DEREF(ref);
-	return zval_get_long(ref);
 }
 
 zend_result box3d_local_manifold_open(zval *zv, b3LocalManifold *manifold, zend_long capacity, uint32_t argn, box3d_frame *frame)

@@ -162,6 +162,31 @@ it('refuses a call that changes the world a player replays into', function (Clos
     'box3d-record-player-world' => [fn (b3WorldId $world) => b3World_StartRecording($world, b3CreateRecording(1 << 16))],
 ]);
 
+it('refuses a task called with a context it was not handed out with, or after its world is destroyed', function (): void {
+    $world = b3CreateWorld(b3DefaultWorldDef());
+    b3CreateHullShape(b3CreateBody($world, b3DefaultBodyDef()), b3DefaultShapeDef(), b3MakeBoxHull(20.0, 0.5, 20.0));
+    sphereOn(dynamicBody($world, new b3Vec3(0.0, 4.0, 0.0)));
+    $batch = b3World_BeginStep($world, 1.0 / 60.0, 4);
+    $first = [...$batch->joinTasks, ...$batch->tasks][0];
+
+    expect(fn () => ($first->fcn)(0))
+        ->toThrow(Error::class, 'the context is not the one this task was handed out with');      // box3d-task-context
+    expect(fn () => ($first->fcn)('context'))
+        ->toThrow(Error::class, 'the context is not the one this task was handed out with');
+
+    $stages = 0;
+    while ($stages++ < 1024 && ($batch->count > 0 || $batch->joinCount > 0)) {
+        foreach ([...$batch->joinTasks, ...$batch->tasks] as $task) {
+            ($task->fcn)($task->context);
+        }
+        $batch = b3World_ContinueStep($world);
+    }
+    b3DestroyWorld($world);
+
+    expect(fn () => ($first->fcn)($first->context))
+        ->toThrow(Error::class, 'the world this task steps is gone');      // box3d-task-world
+});
+
 it('refuses to destroy a recording a world still writes (box3d-recording-in-use)', function (): void {
     $world = b3CreateWorld(b3DefaultWorldDef());
     $recording = b3CreateRecording(1 << 16);

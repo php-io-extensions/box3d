@@ -2,26 +2,23 @@
 
 declare(strict_types=1);
 
-// Sites box3d-handle-released, box3d-handle-in-use and box3d-destroy-borrowed (outcome 1): Box3D uses
-// memory that was freed, which faults for certain under the guard-page allocator. Sites
+// Sites box3d-handle-in-use and box3d-destroy-borrowed (outcome 1): Box3D uses memory that was
+// freed, which faults for certain under the guard-page allocator. Sites box3d-handle-released,
 // box3d-compound-bytes-borrowed and box3d-query-mesh-data (outcome 1): Box3D reads through a null
 // pointer. Every kept refusal is asserted without a probe build in tests/RefusalTest.php.
 
 beforeEach(fn () => requireProbeBuild());
 
-it('refuses a released hull, which Box3D reads after it was freed (SIGSEGV) without the refusal', function (): void {
-    requireGuardPages();
+it('refuses a released hull, which Box3D reads through a null pointer (SIGSEGV) without the refusal', function (): void {
+    // b3CreateHullShape checks its hull for NULL itself and asserts; b3ComputeHullAABB reads it.
     $code = <<<'PHP'
         $hull = b3CreateHull([new b3Vec3(0, 0, 0), new b3Vec3(1, 0, 0), new b3Vec3(0, 1, 0), new b3Vec3(0, 0, 1)], 4, 16);
         b3DestroyHull($hull);
-        $world = b3CreateWorld(b3DefaultWorldDef());
-        $def = b3DefaultBodyDef();
-        $def->type = b3_dynamicBody;
-        b3CreateHullShape(b3CreateBody($world, $def), b3DefaultShapeDef(), $hull);
+        b3ComputeHullAABB($hull, new b3Transform(new b3Vec3(), new b3Quat(new b3Vec3(), 1.0)));
         PHP;
 
-    $kept = box3dProbe($code, null, freedFaults: true);
-    $off = box3dProbe($code, 'box3d-handle-released', freedFaults: true);
+    $kept = box3dProbe($code, null);
+    $off = box3dProbe($code, 'box3d-handle-released');
 
     expect($kept['signal'])->toBeNull()
         ->and($kept['stdout'])->toContain('REFUSED Error: b3HullData no longer holds Box3D data')

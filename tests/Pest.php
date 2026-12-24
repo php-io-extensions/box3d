@@ -50,7 +50,11 @@ function box3dProbe(string $code, ?string $siteOff, bool $freedFaults = false): 
         $env['DYLD_INSERT_LIBRARIES'] = PROBE_GUARD_PAGES;
     }
 
-    return box3dChild("try {\n".$code."\n} catch (Throwable \$t) {\n    echo 'REFUSED ', get_class(\$t), ': ', \$t->getMessage(), \"\\n\";\n}\necho \"SURVIVED\\n\";", $env);
+    // A child inherits an ignored signal, and a fault whose signal is ignored repeats for ever: a parent
+    // that loads ext-parallel ignores SIGSEGV. The child takes both signals back before it probes.
+    $reset = "if (function_exists('pcntl_signal')) {\n    pcntl_signal(SIGSEGV, SIG_DFL);\n    pcntl_signal(SIGBUS, SIG_DFL);\n}\n";
+
+    return box3dChild($reset."try {\n".$code."\n} catch (Throwable \$t) {\n    echo 'REFUSED ', get_class(\$t), ': ', \$t->getMessage(), \"\\n\";\n}\necho \"SURVIVED\\n\";", $env);
 }
 
 /**
@@ -94,6 +98,26 @@ const FLT_EPSILON = 1.1920928955078125e-7;
 function f32(float $value): float
 {
     return unpack('g', pack('g', $value))[1];
+}
+
+/**
+ * A uint32 from its two 16-bit halves, as the PHP int that holds its bits: the value itself where
+ * a PHP int is 64 bits, negative from 0x80000000 up where it is 32.
+ */
+function u32(int $high, int $low): int
+{
+    return ($high << 16) | $low;
+}
+
+/** One XorShift32 step on a uint32 held by its bits: the same sequence whatever the size of a PHP int. */
+function xorShift32(int $x): int
+{
+    $all = u32(0xFFFF, 0xFFFF);
+    $x ^= ($x << 13) & $all;
+    $x ^= ($x >> 17) & 0x7FFF;
+    $x ^= ($x << 5) & $all;
+
+    return $x;
 }
 
 function v3(float $x, float $y, float $z): b3Vec3

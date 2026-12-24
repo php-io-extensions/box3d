@@ -210,7 +210,7 @@ ZEND_FUNCTION(b3World_BeginStep)
 		RETURN_THROWS();
 	}
 	if (ctx != NULL && ctx->pool_dead && box3d_pool_restart(ctx) == FAILURE) {
-		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart */
+		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart-begin-step */
 		RETURN_THROWS();
 	}
 	previous = box3d_world_push(ctx);
@@ -223,6 +223,7 @@ ZEND_FUNCTION(b3World_BeginStep)
 	if (box3d_b3TaskBatch_to_zval(&batch, return_value) == FAILURE) {
 		RETURN_THROWS();
 	}
+	box3d_task_batch_bind(return_value, id);
 }
 
 ZEND_FUNCTION(b3World_ContinueStep)
@@ -241,7 +242,7 @@ ZEND_FUNCTION(b3World_ContinueStep)
 		RETURN_THROWS();
 	}
 	if (ctx != NULL && ctx->pool_dead && box3d_pool_restart(ctx) == FAILURE) {
-		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart */
+		zend_throw_error(NULL, "worker pool did not start"); /* binding:box3d-pool-restart-continue-step */
 		RETURN_THROWS();
 	}
 	previous = box3d_world_push(ctx);
@@ -254,6 +255,7 @@ ZEND_FUNCTION(b3World_ContinueStep)
 	if (box3d_b3TaskBatch_to_zval(&batch, return_value) == FAILURE) {
 		RETURN_THROWS();
 	}
+	box3d_task_batch_bind(return_value, id);
 }
 
 ZEND_FUNCTION(b3World_Draw)

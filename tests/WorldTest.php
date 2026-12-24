@@ -153,18 +153,26 @@ it('steps a world through the pull-model task batches', function (): void {
 
     $batch = b3World_BeginStep($world, 1.0 / 60.0, 4);
     $stages = 0;
+    $callbacks = [];
     while ($stages < 1024 && ($batch->count > 0 || $batch->joinCount > 0)) {
         $stages++;
         foreach ($batch->joinTasks as $task) {
+            $callbacks[] = $task->fcn;
             ($task->fcn)($task->context);
         }
         foreach ($batch->tasks as $task) {
+            $callbacks[] = $task->fcn;
             ($task->fcn)($task->context);
         }
         $batch = b3World_ContinueStep($world);
     }
 
     expect($stages)->toBeGreaterThan(0)
+        ->and($callbacks)->not->toBeEmpty()->each->toBeInstanceOf(b3TaskCallback::class)
         ->and(b3Body_GetPosition($ball)->y)->toBeLessThan(4.0);
+    expect(fn () => new b3TaskCallback())
+        ->toThrow(Error::class, 'Call to private b3TaskCallback::__construct() from scope');
+    expect(fn () => clone $callbacks[0])
+        ->toThrow(Error::class, 'Trying to clone an uncloneable object of class b3TaskCallback');
     b3DestroyWorld($world);
 });

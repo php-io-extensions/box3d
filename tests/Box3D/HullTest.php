@@ -34,9 +34,7 @@ function hullContents(b3HullData $hull): array
 /** test_hull.c's XorShift32 step, on 32 bits. */
 function hullXorShift(int &$seed): float
 {
-    $seed ^= ($seed << 13) & 0xFFFFFFFF;
-    $seed ^= $seed >> 17;
-    $seed ^= ($seed << 5) & 0xFFFFFFFF;
+    $seed = xorShift32($seed);
 
     return ($seed & 32767) / 32767;
 }
@@ -249,7 +247,7 @@ it('CreateHullSphereReductionTest', function (): void {
 });
 
 it('CreateHullSphereStressTest', function (): void {
-    foreach ([12345, 1, 0xdeadbeef, 0xcafef00d] as $seed) {
+    foreach ([12345, 1, u32(0xdead, 0xbeef), u32(0xcafe, 0xf00d)] as $seed) {
         $points = hullSphereSample(512, $seed);
 
         foreach ([16, 24, 32, 40] as $m) {
@@ -266,7 +264,7 @@ it('CreateHullSphereStressTest', function (): void {
 it('CreateHullMergeChurnStressTest', function (): void {
     $n = 4096;
 
-    foreach ([12345, 0xdeadbeef] as $seed) {
+    foreach ([12345, u32(0xdead, 0xbeef)] as $seed) {
         $points = hullCubeSample($n, $seed);
 
         for ($c = 0; $c < 8; ++$c) {
