@@ -131,10 +131,22 @@ function recordingQueryAll(b3WorldId $world, b3Vec3 $origin, b3Vec3 $translation
     b3World_CollideMover($world, $origin, $mover, $filter, recordingPlane(), null);
 }
 
-/** A u64 field of b3RecHeader, read from its byte offset the way test_recording.c's memcpy does. */
+/**
+ * A u64 field of b3RecHeader, read from its byte offset the way test_recording.c's memcpy does,
+ * as two little-endian halves: unpack() has no 64-bit code where a PHP int is 32 bits. The fields
+ * read here are offsets into the recording, which fit an int wherever the recording fits memory.
+ */
 function recordingHeaderU64(string $data, int $offset): int
 {
-    return unpack('P', substr($data, $offset, 8))[1];
+    ['low' => $low, 'high' => $high] = unpack('Vlow/Vhigh', substr($data, $offset, 8));
+    if (PHP_INT_SIZE === 8) {
+        return $high << 32 | $low;
+    }
+    if ($high !== 0 || $low < 0) {
+        throw new OverflowException("The u64 at offset {$offset} does not fit a 32-bit int");
+    }
+
+    return $low;
 }
 
 it('SphereRoundTrip', function (): void {

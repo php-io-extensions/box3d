@@ -89,7 +89,8 @@ for series in $SERIES_LIST; do
             php="php$series"
             phpize="phpize$series"
             config="/usr/bin/php-config$series"
-            packages="php$series-cli php$series-dev php$series-mbstring php$series-xml php$series-curl"
+            # mbstring, xml and curl for the suite; intl for the release's Composer, which calls Normalizer.
+            packages="php$series-cli php$series-dev php$series-mbstring php$series-xml php$series-curl php$series-intl"
             if [[ -z "$(apt-cache search --names-only "^php${series}-dev\$")" ]]; then
                 printf '| %s nts | | | not packaged for %s on this CPU |\n' "$series" "$VERSION_CODENAME" >> "$SUMMARY"
                 continue
