@@ -131,7 +131,10 @@ for series in $SERIES_LIST; do
             tree="$WORK/tree-$series-$ts"
             mkdir -p "$tree"
             tar -C "$SOURCE" --exclude=./.git --exclude=./vendor -cf - . | tar -C "$tree" -xf -
+            # A pointer of the wrong type is an error on every system here, as it is where a newer
+            # compiler already says so: one that only warns builds a module that reads the wrong memory.
             if ! (cd "$tree" && "$phpize" && ./configure "--enable-$EXTENSION" --with-php-config="$config" \
+                CFLAGS="-g -O2 -Werror=incompatible-pointer-types" \
                 && make -j"$(nproc)") > "$WORK/build-$series-$ts.log" 2>&1; then
                 tail -60 "$WORK/build-$series-$ts.log" >&2
                 echo "The build failed for PHP $series $ts" >&2

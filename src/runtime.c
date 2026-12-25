@@ -285,12 +285,17 @@ zend_result box3d_callable_keep(zval *callable, zval *out)
 	if (error != NULL) {
 		efree(error);
 	}
+	/* PHP 8.6 takes the bound object itself; before it, a zval holding it. */
+#if PHP_VERSION_ID >= 80600
+	zend_create_fake_closure(out, fcc.function_handler, fcc.calling_scope, fcc.called_scope, fcc.object);
+#else
 	zval this_zv;
 	ZVAL_UNDEF(&this_zv);
 	if (fcc.object != NULL) {
 		ZVAL_OBJ(&this_zv, fcc.object);
 	}
 	zend_create_fake_closure(out, fcc.function_handler, fcc.calling_scope, fcc.called_scope, fcc.object != NULL ? &this_zv : NULL);
+#endif
 	return SUCCESS;
 }
 

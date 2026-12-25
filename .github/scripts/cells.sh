@@ -69,7 +69,10 @@ for cell in $CELLS; do
         rm -rf "$tree"
         mkdir -p "$tree"
         rsync -a --exclude .git --exclude vendor "$ROOT/" "$tree/"
+        # A pointer of the wrong type is an error on every system here, as it is where a newer
+        # compiler already says so: one that only warns builds a module that reads the wrong memory.
         if ! (cd "$tree" && "$bin/phpize" && ./configure "--enable-$EXTENSION" --with-php-config="$bin/php-config" \
+            CFLAGS="-g -O2 -Werror=incompatible-pointer-types" \
             && make -j"$(sysctl -n hw.ncpu)") > "$WORK/build-$series-$ts.log" 2>&1; then
             tail -60 "$WORK/build-$series-$ts.log" >&2
             echo "The build failed for PHP $series $ts" >&2
