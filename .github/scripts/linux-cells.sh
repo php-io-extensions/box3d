@@ -164,7 +164,9 @@ for series in $SERIES_LIST; do
 
         suite_started=$SECONDS
         result=passed
-        "$php" -d memory_limit=128M vendor/bin/pest --ci || result=failed
+        # The suite takes seconds. One that has not ended in five minutes is hung: it is stopped
+        # here, with its output so far, and does not hold the runner until the job's own limit.
+        timeout --signal=KILL 300 "$php" -d memory_limit=128M vendor/bin/pest --ci || result=failed
         printf '| %s %s | %s | %s s | %s |\n' "$series" "$ts" "$build_note" "$((SECONDS - suite_started))" "$result" >> "$SUMMARY"
         unset PHP_INI_SCAN_DIR
         echo "::endgroup::"
