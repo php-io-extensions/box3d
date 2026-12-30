@@ -53,6 +53,30 @@ it('builds a mesh from vertices and indices and reports its degenerate triangles
     b3DestroyMesh($mesh);
 });
 
+it('builds a mesh from arrays that lie in memory, read at their addresses', function (): void {
+    $corners = pack('g*', 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0);
+    $triangles = pack('V*', 0, 2, 1, 1, 2, 3);
+    $at = array_map(function (string $bytes): int {
+        $address = posi_mem_alloc(strlen($bytes));
+        posi_mem_write($address, $bytes);
+
+        return $address;
+    }, [$corners, $triangles, "\0\1"]);
+    $listed = b3CreateMesh(new b3MeshDef(
+        vertices: [new b3Vec3(0.0, 0.0, 0.0), new b3Vec3(1.0, 0.0, 0.0), new b3Vec3(0.0, 0.0, 1.0), new b3Vec3(1.0, 0.0, 1.0)],
+        indices: [0, 2, 1, 1, 2, 3], materialIndices: [0, 1], vertexCount: 4, triangleCount: 2,
+    ), $degenerate, 0);
+    $mesh = b3CreateMesh(new b3MeshDef(vertices: $at[0], indices: $at[1], materialIndices: $at[2], vertexCount: 4, triangleCount: 2), $degenerate, 0);
+    // Box3D keeps nothing of what it was handed.
+    array_map(posi_mem_free(...), $at);
+
+    expect(b3GetMeshVertices($mesh))->toEqual(b3GetMeshVertices($listed))
+        ->and(b3GetMeshTriangles($mesh))->toEqual(b3GetMeshTriangles($listed))
+        ->and(b3GetMeshMaterialIndices($mesh))->toBe(b3GetMeshMaterialIndices($listed));
+    b3DestroyMesh($mesh);
+    b3DestroyMesh($listed);
+})->skip(! extension_loaded('posi'), 'ext-posi hands out the memory.');
+
 it('queries the triangles of a mesh in a box', function (): void {
     $mesh = new b3Mesh(b3CreateGridMesh(4, 4, 1.0, 1, false), new b3Vec3(1.0, 1.0, 1.0));
 

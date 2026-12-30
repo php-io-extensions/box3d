@@ -284,6 +284,17 @@ zend_result box3d_prop_list(zend_object *o, const char *name, size_t name_len, i
 	return box3d_read_elements(Z_ARRVAL_P(value), (int) held, *dest, stride, from, frame);
 }
 
+/* A list, or the address of the C array itself, which Box3D reads where it lies. The address is trusted. */
+zend_result box3d_prop_list_or_address(zend_object *o, const char *name, size_t name_len, int count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame)
+{
+	zval *value = box3d_prop(o, name, name_len);
+	if (value != NULL && Z_TYPE_P(value) == IS_LONG) {
+		*dest = (void *) (uintptr_t) Z_LVAL_P(value);
+		return SUCCESS;
+	}
+	return box3d_prop_list(o, name, name_len, count, dest, stride, from, frame);
+}
+
 static void box3d_put(zend_object *o, const char *name, size_t name_len, zval *value)
 {
 	zend_update_property(o->ce, o, name, name_len, value);

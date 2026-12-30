@@ -124,7 +124,7 @@ $ php --ri box3d
 box3d
 
 box3d support => enabled
-Version => 0.12.0
+Version => 0.12.1
 Box3D version => 0.2.0
 Box3D commit => c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3
 ```

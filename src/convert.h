@@ -45,6 +45,7 @@ zend_result box3d_prop_struct(zend_object *o, const char *name, size_t name_len,
 zend_result box3d_prop_array(zend_object *o, const char *name, size_t name_len, int length, void *dest, size_t stride, box3d_from_fn from, box3d_frame *frame);
 /* A pointer field with a count field: the property holds exactly count elements, read into frame memory. */
 zend_result box3d_prop_list(zend_object *o, const char *name, size_t name_len, int count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame);
+zend_result box3d_prop_list_or_address(zend_object *o, const char *name, size_t name_len, int count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame);
 
 void box3d_put_f32(zend_object *o, const char *name, size_t name_len, float value);
 void box3d_put_f64(zend_object *o, const char *name, size_t name_len, double value);

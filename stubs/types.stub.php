@@ -2708,13 +2708,16 @@ final class b3BoxHull extends b3HullData
 
 final class b3MeshDef
 {
-    public array $vertices = [];
+    /** The b3Vec3 list, or the address of the C array. An address is trusted to hold vertexCount of them. */
+    public array|int $vertices = [];
 
     public int $stride = 0;
 
-    public array $indices = [];
+    /** Three int for each triangle, or the address of the int32_t array. */
+    public array|int $indices = [];
 
-    public array $materialIndices = [];
+    /** One int for each triangle, or the address of the uint8_t array, 0 being none. */
+    public array|int $materialIndices = [];
 
     public float $weldTolerance = 0.0;
 
@@ -2730,7 +2733,7 @@ final class b3MeshDef
 
     public bool $clockWiseWinding = false;
 
-    public function __construct(array $vertices = [], int $stride = 0, array $indices = [], array $materialIndices = [], float $weldTolerance = 0.0, int $vertexCount = 0, int $triangleCount = 0, bool $weldVertices = false, bool $useMedianSplit = false, bool $identifyEdges = false, bool $clockWiseWinding = false) {}
+    public function __construct(array|int $vertices = [], int $stride = 0, array|int $indices = [], array|int $materialIndices = [], float $weldTolerance = 0.0, int $vertexCount = 0, int $triangleCount = 0, bool $weldVertices = false, bool $useMedianSplit = false, bool $identifyEdges = false, bool $clockWiseWinding = false) {}
 }
 
 final class b3MeshTriangle
