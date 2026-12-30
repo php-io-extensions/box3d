@@ -26,7 +26,7 @@ Not bound: `b3SetAllocator` and `b3SetAssertFcn`. The extension installs both ho
 # Translations (only these)
 
 - Struct → `final class`, typed property per field, field order, ctor takes every field, zero defaults, nested structs fresh. Ids are structs. `b3Pos` → `b3Vec3` (single precision).
-- Fixed C array → list, filled to its length. Struct pointer lists → list props, count props kept.
+- Fixed C array → list, filled to its length. Struct pointer lists → list props, count props kept. `b3MeshDef::$vertices` and `$indices` also take the address of the C array, `b3Vec3` as three floats (`stride` bytes apart when set) and `int32_t`: Box3D copies them during `b3CreateMesh`.
 - `const T*` in → object. Scalar out → by-ref. In/out struct → updated in place. Input array+count → `array, int`. Output array+capacity → `?array &$list, int $capacity`, returns count.
 - Byte blobs (`uint8_t*` + count, recordings, binary files) → `string`. `uint64_t` → int, same bits. Narrow ints range-checked → `ValueError`.
 - 32-bit PHP int: a `uint32_t` passes by its bits, unchecked. `b3GetTicks`, `b3GetMilliseconds`, `b3GetMillisecondsAndReset`, `b3Store{Body,Shape,Joint}Id` and `b3Load{Body,Shape,Joint}Id` carry a whole `uint64_t` as `int|string`: int where a PHP int is 64 bits, decimal string where it is 32 (`box3d_arg_u64`, `box3d_write_u64` in `src/convert.c`). A string that is not an unsigned 64-bit decimal → `ValueError`.

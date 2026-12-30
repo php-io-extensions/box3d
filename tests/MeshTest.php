@@ -53,29 +53,39 @@ it('builds a mesh from vertices and indices and reports its degenerate triangles
     b3DestroyMesh($mesh);
 });
 
-it('builds a mesh from arrays that lie in memory, read at their addresses', function (): void {
-    $corners = pack('g*', 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0);
-    $triangles = pack('V*', 0, 2, 1, 1, 2, 3);
-    $at = array_map(function (string $bytes): int {
-        $address = posi_mem_alloc(strlen($bytes));
-        posi_mem_write($address, $bytes);
+it('builds the same mesh from the addresses of its vertices and indices as from lists of them', function (int $stride): void {
+    $corners = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.5, 1.0]];
+    $order = [0, 2, 1, 1, 2, 3];
+    $wide = max(3, intdiv($stride, 4));
+    $vertices = FFI::cdef()->new('float['.($wide * 4).']');
+    $indices = FFI::cdef()->new('int32_t[6]');
 
-        return $address;
-    }, [$corners, $triangles, "\0\1"]);
-    $listed = b3CreateMesh(new b3MeshDef(
-        vertices: [new b3Vec3(0.0, 0.0, 0.0), new b3Vec3(1.0, 0.0, 0.0), new b3Vec3(0.0, 0.0, 1.0), new b3Vec3(1.0, 0.0, 1.0)],
-        indices: [0, 2, 1, 1, 2, 3], materialIndices: [0, 1], vertexCount: 4, triangleCount: 2,
+    foreach ($corners as $corner => $axes) {
+        foreach ($axes as $axis => $value) {
+            $vertices[$corner * $wide + $axis] = $value;
+        }
+    }
+
+    foreach ($order as $place => $index) {
+        $indices[$place] = $index;
+    }
+
+    $address = fn (FFI\CData $memory): int => FFI::cdef()->cast('intptr_t', FFI::addr($memory[0]))->cdata;
+    $make = fn (array|int $vertices, int $stride, array|int $indices): b3MeshData => b3CreateMesh(new b3MeshDef(
+        vertices: $vertices, stride: $stride, indices: $indices, materialIndices: [0, 1], vertexCount: 4, triangleCount: 2, identifyEdges: true,
     ), $degenerate, 0);
-    $mesh = b3CreateMesh(new b3MeshDef(vertices: $at[0], indices: $at[1], materialIndices: $at[2], vertexCount: 4, triangleCount: 2), $degenerate, 0);
-    // Box3D keeps nothing of what it was handed.
-    array_map(posi_mem_free(...), $at);
+    $listed = $make(array_map(fn (array $axes): b3Vec3 => new b3Vec3(...$axes), $corners), 0, $order);
+    $addressed = $make($address($vertices), $stride, $address($indices));
 
-    expect(b3GetMeshVertices($mesh))->toEqual(b3GetMeshVertices($listed))
-        ->and(b3GetMeshTriangles($mesh))->toEqual(b3GetMeshTriangles($listed))
-        ->and(b3GetMeshMaterialIndices($mesh))->toBe(b3GetMeshMaterialIndices($listed));
-    b3DestroyMesh($mesh);
+    expect($addressed->triangleCount)->toBe(2)
+        ->and(b3GetMeshVertices($addressed))->toEqual(b3GetMeshVertices($listed))
+        ->and(b3GetMeshTriangles($addressed))->toEqual(b3GetMeshTriangles($listed))
+        ->and(b3GetMeshFlags($addressed))->toBe(b3GetMeshFlags($listed))
+        ->and($addressed->hash)->toEqual($listed->hash);
+
     b3DestroyMesh($listed);
-})->skip(! extension_loaded('posi'), 'ext-posi hands out the memory.');
+    b3DestroyMesh($addressed);
+})->with(['one after another' => [0], 'sixteen bytes apart' => [16]])->skip(fn () => !extension_loaded('ffi'), 'needs ext-ffi for memory of its own');
 
 it('queries the triangles of a mesh in a box', function (): void {
     $mesh = new b3Mesh(b3CreateGridMesh(4, 4, 1.0, 1, false), new b3Vec3(1.0, 1.0, 1.0));

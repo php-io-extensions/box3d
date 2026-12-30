@@ -49,6 +49,15 @@ it('refuses a def whose count is past its list (box3d-prop-list-count)', functio
         ->toThrow(ValueError::class, 'b3CompoundDef::$spheres holds 0 elements, its count says 100000');
 });
 
+it('refuses the address 0 as a list with a count (box3d-prop-list-count)', function (): void {
+    $of = fn (array|int $vertices, array|int $indices): Closure => fn () => b3CreateMesh(
+        new b3MeshDef(vertices: $vertices, indices: $indices, vertexCount: 3, triangleCount: 1), $degenerate, 0,
+    );
+
+    expect($of(0, [0, 1, 2]))->toThrow(ValueError::class, 'b3MeshDef::$vertices holds 0 elements, its count says 3')
+        ->and($of([v3(0.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), v3(0.0, 0.0, 1.0)], 0))->toThrow(ValueError::class, 'b3MeshDef::$indices holds 0 elements, its count says 3');
+});
+
 it('refuses an argument count past its list (box3d-arg-list-count)', function (): void {
     expect(fn () => b3CreateHull([v3(0.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), v3(0.0, 1.0, 0.0), v3(0.0, 0.0, 1.0)], 5, 16))
         ->toThrow(ValueError::class, 'b3CreateHull(): Argument #1 ($points) holds 4 elements, its count is 5');

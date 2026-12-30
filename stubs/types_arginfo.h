@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 72357558294f7034ace1f4d1830760823f86a0cd */
+ * Stub hash: 0b7df11581a00d7c4469fff029740ce575503d3f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_b3_emptyDistanceCache, 0, 0, b3SimplexCache, 0)
 ZEND_END_ARG_INFO()
@@ -733,7 +733,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_b3MeshDef___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_MASK(0, vertices, MAY_BE_ARRAY|MAY_BE_LONG, "[]")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, stride, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_MASK(0, indices, MAY_BE_ARRAY|MAY_BE_LONG, "[]")
-	ZEND_ARG_TYPE_MASK(0, materialIndices, MAY_BE_ARRAY|MAY_BE_LONG, "[]")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, materialIndices, IS_ARRAY, 0, "[]")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, weldTolerance, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, vertexCount, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, triangleCount, IS_LONG, 0, "0")
@@ -5463,7 +5463,7 @@ static zend_class_entry *register_class_b3MeshDef(void)
 	zval property_materialIndices_default_value;
 	ZVAL_EMPTY_ARRAY(&property_materialIndices_default_value);
 	zend_string *property_materialIndices_name = zend_string_init("materialIndices", sizeof("materialIndices") - 1, 1);
-	zend_declare_typed_property(class_entry, property_materialIndices_name, &property_materialIndices_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY|MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_materialIndices_name, &property_materialIndices_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
 	zend_string_release(property_materialIndices_name);
 
 	zval property_weldTolerance_default_value;

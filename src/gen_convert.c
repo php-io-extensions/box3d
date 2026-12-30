@@ -4998,9 +4998,9 @@ zend_result box3d_b3MeshDef_from_zval(zval *zv, b3MeshDef *s, box3d_frame *frame
 	if (box3d_prop_bool(o, ZEND_STRL("useMedianSplit"), &s->useMedianSplit) == FAILURE) return FAILURE;
 	if (box3d_prop_bool(o, ZEND_STRL("identifyEdges"), &s->identifyEdges) == FAILURE) return FAILURE;
 	if (box3d_prop_bool(o, ZEND_STRL("clockWiseWinding"), &s->clockWiseWinding) == FAILURE) return FAILURE;
-	if (box3d_prop_list_or_address(o, ZEND_STRL("vertices"), s->vertexCount, (void **) &s->vertices, sizeof(b3Vec3), box3d_from_slot_b3Vec3, frame) == FAILURE) return FAILURE;
-	if (box3d_prop_list_or_address(o, ZEND_STRL("indices"), s->triangleCount * 3, (void **) &s->indices, sizeof(int32_t), box3d_from_slot_i32, frame) == FAILURE) return FAILURE;
-	if (box3d_prop_list_or_address(o, ZEND_STRL("materialIndices"), s->triangleCount, (void **) &s->materialIndices, sizeof(uint8_t), box3d_from_slot_u8, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_list(o, ZEND_STRL("vertices"), s->vertexCount, (void **) &s->vertices, sizeof(b3Vec3), box3d_from_slot_b3Vec3, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_list(o, ZEND_STRL("indices"), s->triangleCount * 3, (void **) &s->indices, sizeof(int32_t), box3d_from_slot_i32, frame) == FAILURE) return FAILURE;
+	if (box3d_prop_list(o, ZEND_STRL("materialIndices"), s->triangleCount, (void **) &s->materialIndices, sizeof(uint8_t), box3d_from_slot_u8, frame) == FAILURE) return FAILURE;
 	return SUCCESS;
 }
 

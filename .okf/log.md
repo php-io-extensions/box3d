@@ -18,4 +18,4 @@
 
 ## 2026-12-30
 
-* 0.12.1. `b3MeshDef`'s `$vertices`, `$indices` and `$materialIndices` each take the address of the C array in place of a list, so a mesh is made from memory another extension holds with no object for each corner. The address is trusted: 0 with a count above 0 is read through a null pointer. No refusal is written for it: it needs a site in `bindings.json`. [bindings](api/bindings.md).
+* 0.12.1. `b3MeshDef::$vertices` and `$indices` are `array|int`: an int is the address of the C array, for a mesh of many corners with no object for each. The address 0 is refused with a count above 0, by `box3d-prop-list-count`. [bindings](api/bindings.md), [guards](architecture/guards.md).

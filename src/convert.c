@@ -266,12 +266,18 @@ zend_result box3d_prop_array(zend_object *o, const char *name, size_t name_len, 
 zend_result box3d_prop_list(zend_object *o, const char *name, size_t name_len, int count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame)
 {
 	zval *value = box3d_prop(o, name, name_len);
-	if (value == NULL || Z_TYPE_P(value) != IS_ARRAY) {
+	/* A property whose type takes an int holds the C array's own address: Box3D reads count elements there. */
+	if (value != NULL && Z_TYPE_P(value) == IS_LONG && Z_LVAL_P(value) != 0) {
+		*dest = (void *) (uintptr_t) Z_LVAL_P(value);
+		return SUCCESS;
+	}
+	if (value == NULL || (Z_TYPE_P(value) != IS_ARRAY && Z_TYPE_P(value) != IS_LONG)) {
 		zend_type_error("%s::$%s must be an array", ZSTR_VAL(o->ce->name), name);
 		return FAILURE;
 	}
-	/* The list is the C array: Box3D reads count elements of it, so a count past the list reads past the array. */
-	uint32_t held = zend_hash_num_elements(Z_ARRVAL_P(value));
+	/* The list is the C array: Box3D reads count elements of it, so a count past the list reads past the array.
+	 * The address 0 is no array, which holds none. */
+	uint32_t held = Z_TYPE_P(value) == IS_ARRAY ? zend_hash_num_elements(Z_ARRVAL_P(value)) : 0;
 	if (!BOX3D_PROBE_OFF("box3d-prop-list-count") && count > 0 && (uint32_t) count > held) {
 		zend_value_error("%s::$%s holds %u elements, its count says %d", ZSTR_VAL(o->ce->name), name, held, count); /* binding:box3d-prop-list-count */
 		return FAILURE;
@@ -282,17 +288,6 @@ zend_result box3d_prop_list(zend_object *o, const char *name, size_t name_len, i
 	}
 	*dest = box3d_frame_alloc(frame, (size_t) held * stride);
 	return box3d_read_elements(Z_ARRVAL_P(value), (int) held, *dest, stride, from, frame);
-}
-
-/* A list, or the address of the C array itself, which Box3D reads where it lies. The address is trusted. */
-zend_result box3d_prop_list_or_address(zend_object *o, const char *name, size_t name_len, int count, void **dest, size_t stride, box3d_from_fn from, box3d_frame *frame)
-{
-	zval *value = box3d_prop(o, name, name_len);
-	if (value != NULL && Z_TYPE_P(value) == IS_LONG) {
-		*dest = (void *) (uintptr_t) Z_LVAL_P(value);
-		return SUCCESS;
-	}
-	return box3d_prop_list(o, name, name_len, count, dest, stride, from, frame);
 }
 
 static void box3d_put(zend_object *o, const char *name, size_t name_len, zval *value)
